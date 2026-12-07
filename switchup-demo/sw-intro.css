@@ -1,6 +1,6 @@
 /* SWITCH UP 3D intro */
 html.swi-lock{overflow:hidden}
-#intro.swi{position:fixed;inset:0;z-index:9999;display:block;padding:0;gap:0;pointer-events:auto;background:#18191c;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .85s cubic-bezier(.76,0,.24,1)}
+#intro.swi{position:fixed;inset:0;z-index:9999;display:block;padding:0;gap:0;pointer-events:auto;background:#050506;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .85s cubic-bezier(.76,0,.24,1)}
 #intro.swi.out{animation:none;clip-path:polygon(100% 0,100% 0,82% 100%,82% 100%)}
 #intro.swi.gone{display:none}
 #intro.swi canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
