@@ -209,6 +209,28 @@
     }
   });
 
+
+  /* Servizi scrollytelling */
+  const storyItems = [...document.querySelectorAll('[data-story-item]')];
+  if (storyItems.length) {
+    const frames = [...document.querySelectorAll('[data-story-frame]')];
+    const count = document.querySelector('[data-story-count]');
+    const barWrap = document.querySelector('.rv-story-bar');
+    let current = 0;
+    const activate = i => {
+      if (i === current && storyItems[i].classList.contains('is-active')) return;
+      frames.forEach((f, k) => { f.classList.toggle('was-active', k === current && k !== i); f.classList.toggle('is-active', k === i); });
+      storyItems.forEach((it, k) => it.classList.toggle('is-active', k === i));
+      storyItems[i].classList.add('was-seen');
+      current = i;
+      if (count) count.textContent = String(i + 1).padStart(2, '0');
+      if (barWrap) barWrap.style.setProperty('--rv-story', ((i + 1) / storyItems.length).toFixed(3));
+      frames.forEach(f => f.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; }));
+    };
+    const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(+e.target.dataset.storyItem); }), { rootMargin: '-45% 0px -45% 0px' });
+    storyItems.forEach(it => sio.observe(it));
+  }
+
   /* Marquee: duplicate content for a seamless loop */
   if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
 
