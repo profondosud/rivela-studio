@@ -31,10 +31,12 @@
   const car = intro.querySelector('.swi-car'), sharp = intro.querySelector('.swi-sharp'), blur = intro.querySelector('.swi-bl');
   const canvas = intro.querySelector('canvas'), ctx = canvas.getContext('2d');
   const dir = (document.currentScript?.src || location.href).replace(/[^/]*$/, '') + 'images/';
-  const img = n => { const i = new Image(); i.decoding = 'async'; i.src = dir + n; return i.decode().then(() => i); };
-  const imgs = [sharp, blur].map(i => i.decode ? i.decode().catch(() => {}) : 0);
+  const ready = i => new Promise(ok => { if (i.complete && i.naturalWidth) return ok(i); i.addEventListener('load', () => ok(i), { once: true }); i.addEventListener('error', () => ok(i), { once: true }); });
+  const img = n => { const i = new Image(); i.src = dir + n; return ready(i); };
+  const all = Promise.all([img('intro-skid.webp'), img('intro-smoke.webp'), ready(sharp), ready(blur)]);
+  const wait = new Promise(ok => setTimeout(ok, 2500));   // never hold the page hostage
 
-  Promise.all([img('intro-skid.webp'), img('intro-smoke.webp'), ...imgs]).then(([skid, puffImg]) => {
+  Promise.race([all, wait]).then(() => all).then(([skid, puffImg]) => {
     if (finished) return;
     let w, h, lw, lh, cx, cy, mh, my;
     const resize = () => {
