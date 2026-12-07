@@ -1,21 +1,14 @@
 /* SWITCH UP 3D intro */
 html.swi-lock{overflow:hidden}
-#intro.swi{position:fixed;inset:0;z-index:9999;display:block;padding:0;gap:0;pointer-events:auto;background:radial-gradient(ellipse at 50% 46%,#141a06 0%,#08090c 55%,#020203 100%);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .85s cubic-bezier(.76,0,.24,1)}
+#intro.swi{position:fixed;inset:0;z-index:9999;display:block;padding:0;gap:0;pointer-events:auto;background:#18191c;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .85s cubic-bezier(.76,0,.24,1)}
 #intro.swi.out{animation:none;clip-path:polygon(100% 0,100% 0,82% 100%,82% 100%)}
 #intro.swi.gone{display:none}
 #intro.swi canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.swi-fallback{position:absolute;left:50%;top:44%;width:min(70vw,620px);height:auto;transform:translate(-50%,-50%) scale(.9);opacity:0}
-#intro.swi.flat .swi-fallback{animation:swi-in 1.4s cubic-bezier(.22,1,.36,1) forwards}
-#intro.swi.gl .swi-fallback{display:none}
-@keyframes swi-in{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .swi-bottom{position:absolute;left:0;right:0;bottom:12vh;display:grid;justify-items:center;gap:.9rem;text-align:center;padding:0 6vw}
 .swi-tag{font-family:Inter,sans-serif;font-size:clamp(.7rem,1.3vw,.95rem);font-weight:600;letter-spacing:.5em;text-transform:uppercase;color:var(--dim2);opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1),letter-spacing 1.4s cubic-bezier(.22,1,.36,1)}
 .swi-pay{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.3rem,3.2vw,2.4rem);font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:1;color:var(--snow);opacity:0;transform:translateY(14px);transition:opacity .8s ease .25s,transform 1s cubic-bezier(.22,1,.36,1) .25s}
 .swi-pay strong{color:var(--p);font-style:italic;font-weight:900}
 #intro.swi.tag .swi-tag{opacity:1;transform:none;letter-spacing:.32em}
 #intro.swi.tag .swi-pay{opacity:1;transform:none}
-.swi-flash{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--p);box-shadow:0 0 30px 6px rgba(173,222,0,.55);transform:scaleX(0);opacity:0}
-#intro.swi.flash .swi-flash{animation:swi-flash .55s cubic-bezier(.76,0,.24,1) forwards}
-@keyframes swi-flash{0%{opacity:1;transform:scaleX(0)}60%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 .swi-skip{position:absolute;top:22px;right:22px;min-height:44px;padding:10px 16px;background:none;border:1px solid #2a2d33;color:#9ea0ab;font:600 .72rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;z-index:2}
 .swi-skip:hover{border-color:var(--p);color:var(--p)}
