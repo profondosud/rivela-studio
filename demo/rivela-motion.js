@@ -162,8 +162,8 @@
   }
 
   /* Giant word + photo bands: scroll-linked */
-  const big = document.querySelector('[data-bigword]');
-  const bigSteps = big ? [...big.querySelectorAll('.rv-bigword-steps span')] : [];
+  const big = document.querySelector('[data-manifesto]');
+  const bigSteps = big ? [...big.querySelectorAll('.rv-mf-part')] : [];
   const bands = [...document.querySelectorAll('.rv-photo-band>img')];
   if ((big || bands.length) && !reduce) {
     let tk = false;
@@ -172,8 +172,9 @@
       if (big) {
         const r = big.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-        big.style.setProperty('--rv-bw', p.toFixed(4));
-        bigSteps.forEach((s, i) => s.classList.toggle('is-on', p > .45 + i * .17));
+        const n = Math.round(p * 1.15 * bigSteps.length);
+        bigSteps.forEach((s, i) => s.classList.toggle('is-on', i < n));
+        big.classList.toggle('is-done', n >= bigSteps.length);
       }
       bands.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.setProperty('--rv-par', `${(c * -70).toFixed(1)}px`); });
     };
