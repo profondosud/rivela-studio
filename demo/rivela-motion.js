@@ -1,0 +1,226 @@
+/* Rivela motion layer: reveals, hero, rotator, marquee, counters, magnetic buttons, tilt, timeline, FAQ. */
+(() => {
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  root.classList.add('rv-js', 'rv-ready');
+  const isHome = document.body.classList.contains('home');
+  if (!isHome) document.body.classList.add('rv-inner');
+
+  /* Inner pages: opt existing blocks into the motion system */
+  if (!isHome) {
+    const revealSel = '.compact-heading,.section-kicker,.process-heading,.service-price-link,.illustration-note,.pricing-note,.benefits-intro,.benefits-board,.project-launch-copy,.brief-cta .btn,.contact-compact .wrap>*,.page-hero .wrap>*';
+    document.querySelectorAll(revealSel).forEach(el => el.setAttribute('data-reveal', ''));
+    document.querySelectorAll('.offer-grid,.portfolio-grid,.pricing-grid,.process-track,.benefits-outcomes').forEach(el => el.setAttribute('data-reveal-group', ''));
+    document.querySelectorAll('.portfolio-preview').forEach(el => el.setAttribute('data-tilt', ''));
+    document.querySelectorAll('.price-card,.offer,.benefits-outcome').forEach(el => el.setAttribute('data-spotlight', ''));
+  }
+  document.querySelectorAll('.btn').forEach(el => el.setAttribute('data-magnetic', ''));
+
+  /* Scroll progress + header behaviour */
+  const bar = document.createElement('div');
+  bar.className = 'rv-progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+  const header = document.querySelector('.header');
+  let lastY = window.scrollY, ticking = false;
+  const timeline = document.querySelector('[data-timeline]');
+  const steps = timeline ? [...timeline.querySelectorAll('.rv-step')] : [];
+  function onScroll() {
+    ticking = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    root.style.setProperty('--rv-progress', max > 0 ? (y / max).toFixed(4) : 0);
+    if (header && !document.body.classList.contains('menu-open')) {
+      header.classList.toggle('rv-header-scrolled', y > 20);
+      const hide = y > 260 && y > lastY + 4;
+      const show = y < lastY - 4 || y < 260;
+      if (hide) header.classList.add('rv-header-hidden');
+      else if (show) header.classList.remove('rv-header-hidden');
+    }
+    lastY = y;
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const mid = innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      timeline.style.setProperty('--rv-line', p.toFixed(4));
+      steps.forEach(s => s.classList.toggle('rv-lit', s.getBoundingClientRect().top < mid));
+    }
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Reveal on scroll */
+  const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  document.querySelectorAll('[data-reveal]').forEach(el => revealIO ? revealIO.observe(el) : el.classList.add('is-in'));
+  document.querySelectorAll('[data-reveal-group]').forEach(group => {
+    [...group.children].forEach((child, i) => {
+      child.style.setProperty('--rv-delay', `${Math.min(i, 6) * 110}ms`);
+      revealIO ? revealIO.observe(child) : child.classList.add('is-in');
+    });
+  });
+
+  /* Process track on "Come funziona" */
+  const track = document.querySelectorAll('.process-track>li');
+  if (track.length && revealIO) {
+    const litIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rv-lit', e.isIntersecting)), { rootMargin: '-30% 0px -30% 0px' });
+    track.forEach(li => litIO.observe(li));
+  }
+
+  /* Hero entrance (waits for the opening animation if it is playing) */
+  const hero = document.querySelector('.rv-hero');
+  if (hero) {
+    const introPlaying = !!document.querySelector('.rivela-intro');
+    setTimeout(() => hero.classList.add('is-ready'), reduce ? 0 : introPlaying ? 3150 : 120);
+    const rotator = hero.querySelector('[data-rotator]');
+    if (rotator && !reduce) {
+      const items = [...rotator.children];
+      let index = 0;
+      setTimeout(() => setInterval(() => {
+        if (document.hidden) return;
+        const current = items[index];
+        index = (index + 1) % items.length;
+        current.classList.remove('is-active'); current.classList.add('is-leaving');
+        items[index].classList.remove('is-leaving'); items[index].classList.add('is-active');
+        setTimeout(() => current.classList.remove('is-leaving'), 800);
+        hero.dispatchEvent(new CustomEvent('rv-rotate', { detail: index }));
+      }, 4200), introPlaying ? 3600 : 900);
+    }
+    if (finePointer && !reduce) {
+      const screens = [...hero.querySelectorAll('[data-depth]')];
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        hero.style.setProperty('--rv-sx', `${(x * 100).toFixed(1)}%`);
+        hero.style.setProperty('--rv-sy', `${(y * 100).toFixed(1)}%`);
+        screens.forEach(s => { const d = +s.dataset.depth; s.style.setProperty('--rv-px', `${((x - .5) * -d).toFixed(1)}px`); s.style.setProperty('--rv-py', `${((y - .5) * -d).toFixed(1)}px`); });
+      });
+      hero.addEventListener('pointerleave', () => screens.forEach(s => { s.style.setProperty('--rv-px', '0px'); s.style.setProperty('--rv-py', '0px'); }));
+    }
+  }
+
+
+  /* Reveal hero: photos follow the rotating word, a light follows the cursor */
+  const rh = document.querySelector('[data-reveal-hero]');
+  if (rh) {
+    const layers = [...rh.querySelectorAll('.rv-photos')].map(l => [...l.querySelectorAll('.rv-photo')]);
+    const counter = rh.querySelector('[data-counter]');
+    const dots = [...rh.querySelectorAll('.rv-progress-dots i')];
+    rh.addEventListener('rv-rotate', e => {
+      const i = e.detail;
+      layers.forEach(list => list.forEach((img, k) => { if (k === i && img.loading === 'lazy') img.loading = 'eager'; img.classList.toggle('is-active', k === i); }));
+      if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+      dots.forEach((d, k) => { d.classList.remove('is-active'); if (k === i) { void d.offsetWidth; d.classList.add('is-active'); } });
+    });
+    // warm up the next photos once the page has loaded
+    window.addEventListener('load', () => setTimeout(() => layers.forEach(list => list.forEach(img => { img.loading = 'eager'; })), 1200));
+    const introPlaying = !!document.querySelector('.rivela-intro');
+    let tx = .68, ty = .48, cx = tx, cy = ty, active = false, raf = 0;
+    const baseR = () => Math.max(150, Math.min(innerWidth, innerHeight) * (innerWidth < 700 ? .28 : .24));
+    const open = () => { rh.style.setProperty('--rv-r', `${Math.round(baseR() * 1.9)}px`); setTimeout(() => rh.style.setProperty('--rv-r', `${Math.round(baseR())}px`), 1700); };
+    setTimeout(open, reduce ? 0 : introPlaying ? 3300 : 400);
+    const loop = t => {
+      if (!active && !reduce) { tx = .62 + Math.sin(t / 2600) * .2; ty = .5 + Math.cos(t / 3400) * .18; }
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      rh.style.setProperty('--rv-x', `${(cx * 100).toFixed(2)}%`);
+      rh.style.setProperty('--rv-y', `${(cy * 100).toFixed(2)}%`);
+      raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); }));
+    io.observe(rh);
+    if (finePointer) {
+      rh.addEventListener('pointermove', e => { const r = rh.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; active = true; });
+      rh.addEventListener('pointerleave', () => { active = false; });
+    }
+  }
+
+  /* Giant word + photo bands: scroll-linked */
+  const big = document.querySelector('[data-bigword]');
+  const bigSteps = big ? [...big.querySelectorAll('.rv-bigword-steps span')] : [];
+  const bands = [...document.querySelectorAll('.rv-photo-band>img')];
+  if ((big || bands.length) && !reduce) {
+    let tk = false;
+    const update = () => {
+      tk = false;
+      if (big) {
+        const r = big.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+        big.style.setProperty('--rv-bw', p.toFixed(4));
+        bigSteps.forEach((s, i) => s.classList.toggle('is-on', p > .45 + i * .17));
+      }
+      bands.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.setProperty('--rv-par', `${(c * -70).toFixed(1)}px`); });
+    };
+    window.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* Marquee: duplicate content for a seamless loop */
+  if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
+
+  /* Counters */
+  const counters = document.querySelectorAll('[data-count]');
+  if (counters.length && revealIO && !reduce) {
+    const countIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      countIO.unobserve(e.target);
+      const el = e.target, target = +el.dataset.count, start = performance.now(), dur = 1500;
+      const step = now => { const t = Math.min(1, (now - start) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    counters.forEach(c => countIO.observe(c));
+  }
+
+  if (finePointer && !reduce) {
+    /* Magnetic buttons */
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        el.classList.add('rv-magnet-active');
+        el.style.transform = `translate(${(dx * 0.22).toFixed(1)}px, ${(dy * 0.32).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.classList.remove('rv-magnet-active'); el.style.transform = ''; });
+    });
+    /* Tilt */
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.classList.add('rv-tilting');
+        el.style.setProperty('--rv-ry', `${(x * 7).toFixed(2)}deg`);
+        el.style.setProperty('--rv-rx', `${(y * -7).toFixed(2)}deg`);
+      });
+      el.addEventListener('pointerleave', () => { el.classList.remove('rv-tilting'); el.style.setProperty('--rv-rx', '0deg'); el.style.setProperty('--rv-ry', '0deg'); });
+    });
+    /* Spotlight */
+    document.querySelectorAll('[data-spotlight]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--rv-mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--rv-my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  /* FAQ: smooth open and close */
+  document.querySelectorAll('.rv-faq-item').forEach(item => {
+    const summary = item.querySelector('summary'), body = item.querySelector('.rv-faq-body');
+    if (!summary || !body || reduce || !body.animate) return;
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      if (item.dataset.animating) return;
+      item.dataset.animating = '1';
+      if (item.open) {
+        const a = body.animate([{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+        a.onfinish = () => { item.open = false; delete item.dataset.animating; };
+      } else {
+        item.open = true;
+        const h = body.offsetHeight;
+        const a = body.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+        a.onfinish = () => { delete item.dataset.animating; };
+      }
+    });
+  });
+})();

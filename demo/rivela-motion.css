@@ -1,0 +1,77 @@
+/* Rivela motion layer: shared by every page. Progressive: without JS, or with reduced motion, everything stays visible. */
+:root{--rv-bordeaux:#3a1020;--rv-deep:#250a15;--rv-wine:#4b1b2c;--rv-rose:#c9a3b3;--rv-blush:#e9cdd8;--rv-ivory:#f5eadd;--rv-line:#785461;--rv-ease:cubic-bezier(.22,1,.36,1);--rv-sans:Inter,'Helvetica Neue',Arial,sans-serif;--rv-serif:'Cormorant Garamond',Georgia,serif;--rv-display:'Bodoni Moda',Didot,'Times New Roman',serif}
+
+/* Smooth page-to-page transitions (Chrome, Edge, Safari 18+) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:rv-vt-out .35s var(--rv-ease) both}
+::view-transition-new(root){animation:rv-vt-in .55s var(--rv-ease) both}
+@keyframes rv-vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes rv-vt-in{from{opacity:0;transform:translateY(14px)}}
+
+/* Scroll progress bar + header that hides while reading and returns when scrolling up */
+.rv-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1001;transform-origin:0 50%;transform:scaleX(var(--rv-progress,0));background:linear-gradient(90deg,var(--rv-rose),var(--rv-ivory));pointer-events:none}
+.rv-js .header{transition:transform .5s var(--rv-ease),background-color .4s ease,box-shadow .4s ease}
+.rv-js .header.rv-header-hidden{transform:translateY(-102%)}
+.rv-js .header.rv-header-scrolled{box-shadow:0 10px 30px #12030a55;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.menu-open .header{transform:none!important}
+
+/* Reveal on scroll */
+.rv-js [data-reveal],.rv-js [data-reveal-group]>*{opacity:0;transform:translateY(34px);transition:opacity .9s var(--rv-ease),transform 1s var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
+.rv-js [data-reveal].is-in,.rv-js [data-reveal-group]>.is-in{opacity:1;transform:none}
+
+/* Magnetic buttons */
+[data-magnetic]{transition:transform .45s var(--rv-ease),background-color .3s ease,border-color .3s ease,color .3s ease;will-change:transform}
+[data-magnetic].rv-magnet-active{transition:transform .12s linear,background-color .3s ease,border-color .3s ease,color .3s ease}
+
+/* 3D tilt */
+[data-tilt]{transform:perspective(1100px) rotateX(var(--rv-rx,0deg)) rotateY(var(--rv-ry,0deg)) translateZ(0);transition:transform .6s var(--rv-ease)}
+[data-tilt].rv-tilting{transition:transform .1s linear}
+
+/* Mouse spotlight inside cards */
+[data-spotlight]{position:relative;isolation:isolate}
+[data-spotlight]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--rv-mx,50%) var(--rv-my,50%),#e9cdd82e,transparent 60%)}
+[data-spotlight]:hover::after{opacity:1}
+
+/* Generic marquee */
+.rv-marquee{position:relative;overflow:hidden;border-block:1px solid #ffffff1f;background:var(--rv-ivory);color:var(--rv-bordeaux);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-marquee-track{display:flex;align-items:center;gap:38px;width:max-content;animation:rv-marquee 38s linear infinite;padding-right:38px}
+.rv-marquee:hover .rv-marquee-track{animation-play-state:paused}
+.rv-marquee span{font-family:var(--rv-serif);font-style:italic;font-weight:500;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.rv-marquee b{font-size:clamp(.9rem,1.4vw,1.2rem);color:#8a4a62;font-weight:400}
+@keyframes rv-marquee{to{transform:translateX(-50%)}}
+
+/* Focus visibility */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--rv-blush);outline-offset:4px}
+
+/* Inner pages: subtle grain + spotlight background, upgraded cards */
+.rv-inner .page-hero,.rv-inner .compact-section,.rv-inner .portfolio-section,.rv-inner .contact-compact{position:relative}
+.rv-inner .portfolio-card .portfolio-preview{display:block;border-radius:14px;overflow:hidden}
+.rv-inner .portfolio-card .portfolio-preview img{transition:transform 1.2s var(--rv-ease)}
+.rv-inner .portfolio-card:hover .portfolio-preview img{transform:scale(1.045)}
+.rv-inner .offer,.rv-inner .price-card,.rv-inner .benefits-outcome{transition:transform .6s var(--rv-ease),box-shadow .6s var(--rv-ease)}
+.rv-inner .price-card:hover,.rv-inner .benefits-outcome:hover{transform:translateY(-6px);box-shadow:0 24px 50px #12030a66}
+
+/* Process track on "Come funziona": phases light up while scrolling */
+.rv-js .process-track>li{transition:opacity .8s var(--rv-ease),transform .9s var(--rv-ease),border-color .6s ease,box-shadow .6s ease}
+.rv-js .process-track>li.rv-lit{border-color:#e9cdd8aa;box-shadow:0 0 0 1px #e9cdd855,0 26px 60px #12030a70}
+
+/* Typography polish: Inter for labels and numbers */
+.eyebrow,.section-kicker,.menu-overline,.showcase-caption,.portfolio-type{font-family:var(--rv-sans)!important;font-feature-settings:"ss01","tnum"}
+
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .rv-js [data-reveal],.rv-js [data-reveal-group]>*{opacity:1!important;transform:none!important;transition:none!important}
+ .rv-marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+ [data-tilt],[data-magnetic]{transform:none!important}
+ .rv-js .header.rv-header-hidden{transform:none}
+}
+@media(hover:none){[data-tilt]{transform:none}[data-spotlight]::after{display:none}}
+
+/* Servizi: portfolio with four projects in a balanced 2 x 2 grid */
+@media(min-width:701px){
+ #portfolio .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+ #portfolio .portfolio-card,#portfolio .portfolio-card:first-child,#portfolio .portfolio-card:last-child{grid-column:auto!important;grid-row:auto!important;display:flex!important;flex-direction:column}
+ #portfolio .portfolio-card .portfolio-preview,#portfolio .portfolio-card:first-child .portfolio-preview,#portfolio .portfolio-card:not(:first-child) .portfolio-preview{flex:none;min-height:0;padding:22px 22px 0!important}
+ #portfolio .portfolio-card .portfolio-preview img,#portfolio .portfolio-card:not(:first-child) .portfolio-preview img{aspect-ratio:16/9!important;object-fit:cover!important}
+ #portfolio .portfolio-copy,#portfolio .portfolio-card:first-child .portfolio-copy,#portfolio .portfolio-card:last-child .portfolio-copy{padding:24px 26px 28px!important;border:0!important}
+}
