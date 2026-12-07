@@ -1235,23 +1235,22 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 .whatsapp-float:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:560px){.whatsapp-float{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:1.9rem}}
 </style>
-<link rel="stylesheet" href="switchup-motion.css?v=1">
+<link rel="stylesheet" href="switchup-motion.css?v=2">
+<link rel="stylesheet" href="sw-intro.css?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
 </head>
 <body>
 
 <div id="cursor-glow"></div>
 
 <!-- ─── INTRO ────────────────────────────────── -->
-<div id="intro" aria-hidden="true">
-  <div class="intro-scan"></div>
-  <div class="intro-logo-wrap">
-    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="">
-  </div>
-  <div class="intro-divider"></div>
-  <div class="intro-payoff">
-    I Tuoi Sforzi Meritano
-    <strong>Una Vetrina Vera</strong>
-  </div>
+<div id="intro" class="swi" aria-hidden="true">
+  <canvas></canvas>
+  <img class="swi-fallback" src="https://switchup-agency.it/images/logo-switchup-hd.png" alt="">
+  <div class="swi-bottom"><div class="swi-tag">Sport · Visibility · Growth</div><div class="swi-pay"><span data-i18n="intro_payoff">I Tuoi Sforzi Meritano</span> <strong data-i18n="intro_payoff2">Una Vetrina Vera</strong></div></div>
+  <div class="swi-flash"></div>
+  <button class="swi-skip" type="button">Salta intro</button>
 </div>
 
 <!-- ─── NAV ───────────────────────────────────── -->
@@ -1349,7 +1348,7 @@ footer{padding:3.5rem 1.25rem 6.5rem}
       <p class="process-note r d1" data-i18n="process_intro">Tre passaggi chiari, costruiti intorno al tuo progetto.</p>
     </div>
     <div class="steps r d1">
-      <article class="step"><figure class="step-photo"><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=900&q=70&auto=format&fit=crop" alt="Una videochiamata di presentazione" loading="lazy" decoding="async"></figure>
+      <article class="step"><figure class="step-photo"><img src="images/ktm-garage-social-optimized.webp" alt="Il team al lavoro nel box" loading="lazy" decoding="async"></figure>
         <div class="step-top">
           <span class="step-n">01</span>
           <span class="step-icon" aria-hidden="true"><i class="fas fa-comments"></i></span>
@@ -1357,7 +1356,7 @@ footer{padding:3.5rem 1.25rem 6.5rem}
         <h3 data-i18n="service_01_h">Ci conosciamo</h3>
         <p data-i18n="service_01_p">Partiamo da una call di 30 minuti. Ci racconti il tuo percorso, i tuoi obiettivi e gli sponsor che vorresti raggiungere. Poi individuiamo insieme le priorità.</p>
       </article>
-      <article class="step"><figure class="step-photo"><img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?w=900&q=70&auto=format&fit=crop" alt="Progettazione di un sito su laptop" loading="lazy" decoding="async"></figure>
+      <article class="step"><figure class="step-photo"><img src="images/ab39-screenshot.webp" alt="Il sito di Andrea Bettin realizzato da SWITCH UP" loading="lazy" decoding="async"></figure>
         <div class="step-top">
           <span class="step-n">02</span>
           <span class="step-icon" aria-hidden="true"><i class="fas fa-pen-ruler"></i></span>
@@ -1379,7 +1378,7 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 
 <!-- ─── WHY ───────────────────────────────────── -->
 <section class="why sw-why-photo" id="why">
-  <div class="sw-why-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611004061856-ccc3cbe944b2?w=1800&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"></div>
+  <div class="sw-why-bg" aria-hidden="true"><img src="images/foto-end-hero.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="why-inner">
     <div class="s-tag r" data-i18n="why_tag">Perché funziona</div>
     <h2 class="why-h r">
@@ -1412,7 +1411,7 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 
 <!-- ─── STRISCIA LAVORI ───────────────────────── -->
 <section class="sw-strip" aria-label="Cosa costruiamo">
-  <div class="sw-strip-track"><figure class="sw-strip-item"><img src="images/social-canali.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w1">Social</figcaption></figure><figure class="sw-strip-item"><img src="images/slide-valore-sponsor.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w2">Media kit</figcaption></figure><figure class="sw-strip-item"><img src="images/press-example.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w3">Rassegna stampa</figcaption></figure><figure class="sw-strip-item"><img src="images/civ-superbike-2027.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w4">Presentazioni</figcaption></figure><figure class="sw-strip-item"><img src="images/ab39-screenshot.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w5">Siti web</figcaption></figure><figure class="sw-strip-item"><img src="https://images.unsplash.com/photo-1775433379574-c17ef723dca8?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w6">In pista</figcaption></figure></div>
+  <div class="sw-strip-track"><figure class="sw-strip-item"><img src="images/social-canali.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w1">Social</figcaption></figure><figure class="sw-strip-item"><img src="images/slide-valore-sponsor.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w2">Media kit</figcaption></figure><figure class="sw-strip-item"><img src="images/press-example.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w3">Rassegna stampa</figcaption></figure><figure class="sw-strip-item"><img src="images/civ-superbike-2027.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w4">Presentazioni</figcaption></figure><figure class="sw-strip-item"><img src="images/ab39-screenshot.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w5">Siti web</figcaption></figure><figure class="sw-strip-item"><img src="images/foto-home.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w6">In pista</figcaption></figure></div>
 </section>
 
 <!-- ─── PROJECTS — ab39.it style ─────────────── -->
@@ -1623,7 +1622,7 @@ document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY},{passive:tr
 
 /* ── INTRO DISMISS ──────────────────────────── */
 const intro=document.getElementById('intro');
-setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.style.display='none',950)},2600);
+/* intro: see sw-intro.js */
 
 /* ── NAV ────────────────────────────────────── */
 const nav=document.getElementById('nav');
@@ -1642,9 +1641,13 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 
 /* ── HERO TEXT REVEAL ───────────────────────── */
-document.querySelectorAll('.hero-h1 .line').forEach((s,i)=>setTimeout(()=>s.classList.add('v'),i*130+2900));
-setTimeout(()=>document.querySelector('.hero-sub').classList.add('v'),3350);
-setTimeout(()=>document.querySelector('.hero-actions').classList.add('v'),3550);
+let swHeroDone=false;
+function swHeroIn(){if(swHeroDone)return;swHeroDone=true;
+document.querySelectorAll('.hero-h1 .line').forEach((s,i)=>setTimeout(()=>s.classList.add('v'),i*130+250));
+setTimeout(()=>document.querySelector('.hero-sub').classList.add('v'),700);
+setTimeout(()=>document.querySelector('.hero-actions').classList.add('v'),900);}
+window.addEventListener('sw-intro-end',swHeroIn);
+setTimeout(swHeroIn,7000);
 
 /* ── SCROLL REVEAL ──────────────────────────── */
 const io=new IntersectionObserver(entries=>{
@@ -1971,7 +1974,8 @@ contactForm.addEventListener('submit',e=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});
 })();
 </script>
-<script src="switchup-motion.js?v=1"></script>
+<script src="sw-intro.js?v=2"></script>
+<script src="switchup-motion.js?v=2"></script>
 </body>
 </html>
 

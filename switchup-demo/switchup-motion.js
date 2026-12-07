@@ -35,6 +35,15 @@
   const track = document.querySelector('.sw-strip-track');
   if (track && !reduce) [...track.children].forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); track.appendChild(d); });
 
+
+  // logo: back home and the intro plays again
+  document.querySelectorAll('a.nav-logo, .f-brand a, footer a[href="index.html"]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    try { sessionStorage.setItem('sw-intro-replay', '1'); sessionStorage.removeItem('sw-nav'); } catch (err) {}
+    location.href = new URL('index.html', location.href).href;
+  }, true));
+
   // curtain between pages
   if (!reduce) {
     const curtain = document.createElement('div');
