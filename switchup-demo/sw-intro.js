@@ -1,6 +1,7 @@
-/* SWITCH UP intro: under a floodlight on real asphalt, the pieces of the real logo arrive at speed
-   and brake hard into place, laying a rubber skid mark and smoke; a light runs over the logo,
-   then the pieces launch away and the page opens. Once per session; clicking the logo replays it. */
+/* SWITCH UP intro: the real logo arrives at speed and brakes hard onto lit asphalt,
+   laying a tyre-tread skid mark and smoke; the slogan appears and the page fades in.
+   The logo moves as one GPU layer; the canvas only draws the skid mark and the smoke.
+   Once per session; clicking the logo in the nav replays it. */
 (() => {
   const intro = document.getElementById('intro');
   if (!intro) return;
@@ -12,8 +13,8 @@
   try { sessionStorage.setItem('sw-intro', '1'); } catch (e) {}
   document.documentElement.classList.add('swi-lock');
 
-  const D = { arrive: .35, tag: 1.95, sheen: 2.05, launch: 3.35, end: 4.1 };
-  let finished = false, started = false, t0 = 0;
+  const D = { arrive: .3, brake: 1.2, sheen: 1.7, tag: 1.85, out: 3.9 };
+  let finished = false;
   const timers = [];
   const finish = () => {
     if (finished) return; finished = true;
@@ -21,126 +22,64 @@
     intro.classList.add('out');
     document.documentElement.classList.remove('swi-lock');
     endEvt();
-    setTimeout(() => intro.classList.add('gone'), 900);
+    setTimeout(() => intro.classList.add('gone'), 950);
   };
   intro.querySelector('.swi-skip')?.addEventListener('click', finish);
   addEventListener('keydown', e => { if (e.key === 'Escape') finish(); }, { once: true });
-  timers.push(setTimeout(finish, 9000));   // safety net if images never load
+  timers.push(setTimeout(finish, 8000));   // safety net
 
-  const base = (document.currentScript?.src || location.href).replace(/[^/]*$/, '') + 'images/';
-  const load = n => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = base + n; });
-  const SP = {"w": 2400, "h": 474, "p": [{"c": "white", "x": 5, "y": 172, "w": 784, "h": 296, "sx": 0}, {"c": "white", "x": 735, "y": 172, "w": 141, "h": 286, "sx": 786}, {"c": "white", "x": 885, "y": 171, "w": 290, "h": 291, "sx": 929}, {"c": "white", "x": 1124, "y": 171, "w": 330, "h": 291, "sx": 1221}, {"c": "white", "x": 1416, "y": 172, "w": 358, "h": 289, "sx": 1553}, {"c": "white", "x": 1757, "y": 237, "w": 313, "h": 224, "sx": 1913}, {"c": "lime", "x": 1910, "y": 5, "w": 206, "h": 290, "sx": 2228}, {"c": "white", "x": 2055, "y": 171, "w": 340, "h": 294, "sx": 2436}]};
-  const canvas = intro.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+  const car = intro.querySelector('.swi-car'), sharp = intro.querySelector('.swi-sharp'), blur = intro.querySelector('.swi-bl');
+  const canvas = intro.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const dir = (document.currentScript?.src || location.href).replace(/[^/]*$/, '') + 'images/';
+  const img = n => { const i = new Image(); i.decoding = 'async'; i.src = dir + n; return i.decode().then(() => i); };
+  const imgs = [sharp, blur].map(i => i.decode ? i.decode().catch(() => {}) : 0);
 
-  Promise.all(['intro-logo.webp', 'intro-asphalt.jpg', 'intro-skid.webp', 'intro-smoke.webp'].map(load)).then(([sheet, asphaltImg, skid, smokeImg]) => {
+  Promise.all([img('intro-skid.webp'), img('intro-smoke.webp'), ...imgs]).then(([skid, puffImg]) => {
     if (finished) return;
-    const LW = SP.w, LH = SP.h;
-    const parts = SP.p.map(p => ({ ...p, lime: p.c === 'lime' }));
-    const whites = parts.filter(p => !p.lime), arrow = parts.find(p => p.lime);
-    whites.forEach((p, i) => { p.delay = D.arrive + i * .045; p.launch = D.launch + (whites.length - 1 - i) * .035; });
-    arrow.delay = D.arrive + .42; arrow.launch = D.launch - .05;
-
-    let w, h, dpr, sc, ox, oy, mh, grain, asphalt;
+    let w, h, lw, lh, cx, cy, mh, my;
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
-      canvas.width = layer.width = Math.round(w * dpr); canvas.height = layer.height = Math.round(h * dpr);
-      sc = Math.min(w * (w < 700 ? .86 : .58), 1050) / LW; ox = w / 2; oy = h * .42;
-      mh = Math.max(16, Math.min(44, LH * sc * .3));
-      asphalt = ctx.createPattern(asphaltImg, 'repeat');
-      // film grain tile
-      const g = document.createElement('canvas'); g.width = g.height = 160; const gx = g.getContext('2d'), d = gx.createImageData(160, 160);
-      for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 14; }
-      gx.putImageData(d, 0, 0); grain = ctx.createPattern(g, 'repeat');
+      const dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingQuality = 'high';
+      lw = Math.min(w * (w < 700 ? .86 : .58), 1050); lh = lw * 553 / 2800; cx = w / 2; cy = h * .42;
+      mh = Math.max(20, Math.min(56, lh * .34)); my = cy + lh / 2 + mh * 1.05;
     };
     resize(); addEventListener('resize', resize);
-
     const clamp = x => Math.min(Math.max(x, 0), 1);
-    const brake = u => { u = clamp(u); return 1 - Math.pow(1 - u, 3.2); };
-    const accel = u => Math.pow(clamp(u), 2.4);
-    const startOff = () => -(w * .75 + LW * sc * .6);
-    const xAt = (p, t) => {
-      let x = startOff() * (1 - brake((t - p.delay) / 1.05));
-      if (t > p.launch) x += w * 1.6 * accel((t - p.launch) / .75);
-      return x;
-    };
+    const ease = u => 1 - Math.pow(1 - clamp(u), 3.4);     // hard braking
+    const startOff = () => -(w / 2 + lw * .75);
+    const dxAt = t => startOff() * (1 - ease((t - D.arrive) / D.brake));
     const smoke = [];
-    const puff = (x, y, size, vx, n) => { for (let i = 0; i < n; i++) smoke.push({ x: x + (Math.random() - .5) * size * .4, y: y + (Math.random() - .5) * size * .2, s: size * (.6 + Math.random() * .6), vx: vx * (.5 + Math.random() * .6), vy: -(8 + Math.random() * 22), rot: Math.random() * 6.3, vr: (Math.random() - .5) * .6, life: 0, max: 1.6 + Math.random() * 1.2, a: .1 + Math.random() * .1 }); };
+    const puff = (x, y, size, n, vx) => { for (let i = 0; i < n && smoke.length < 46; i++) smoke.push({ x: x + (Math.random() - .5) * size * .5, y: y + (Math.random() - .5) * size * .15, s: size * (.55 + Math.random() * .5), vx: vx * (.4 + Math.random() * .7), vy: -(6 + Math.random() * 16), r: Math.random() * 6.3, vr: (Math.random() - .5) * .5, life: 0, max: 1.8 + Math.random() * 1.4, a: .1 + Math.random() * .08 }); };
 
-    intro.classList.add('gl');
-    started = true; t0 = performance.now();
+    timers.push(setTimeout(() => intro.classList.add('sheen'), D.sheen * 1000));
     timers.push(setTimeout(() => intro.classList.add('tag'), D.tag * 1000));
-    timers.push(setTimeout(finish, D.end * 1000));
-    let last = 0;
+    timers.push(setTimeout(finish, D.out * 1000));
+    const t0 = performance.now(); let last = 0, settled = false;
     const frame = now => {
-      if (intro.classList.contains('gone')) return;
+      if (finished && intro.classList.contains('gone')) return;
       const t = (now - t0) / 1000, dt = Math.min(t - last, .05); last = t;
-      const zoom = 1 + .035 * (1 - Math.pow(1 - clamp(t / 3.4), 2));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.translate(ox, oy); ctx.scale(zoom, zoom); ctx.translate(-ox, -oy);
-      // asphalt
-      ctx.fillStyle = asphalt; ctx.save(); ctx.scale(.5, .5); ctx.fillRect(-w * .2, -h * .2, w * 2.4, h * 2.4); ctx.restore();
-      const myL = oy + LH * sc * .5 + mh * .9;
-      // skid marks laid while braking (main + fainter twin)
-      const lead = whites[whites.length - 1], rear = whites[0];
-      const bt = clamp((t - rear.delay - .28) / .8);
-      if (bt > 0) {
-        const L = ox - LW * sc * .5 - w * .32, R = ox + xAt(rear, Math.min(t, rear.launch)) + (rear.x - LW / 2) * sc + (lead.x + lead.w - rear.x) * sc * .92;
-        ctx.save(); ctx.beginPath(); ctx.rect(L, 0, Math.max(0, R - L), h * 2); ctx.clip();
-        ctx.globalAlpha = .95; ctx.drawImage(skid, L, myL - mh / 2, ox + LW * sc * .46 - L, mh);
-        ctx.globalAlpha = .45; ctx.drawImage(skid, L + w * .08, myL + mh * .55, ox + LW * sc * .3 - L - w * .08, mh * .55);
+      const dx = dxAt(t), v = Math.abs(dx - dxAt(t - .016)) / .016;   // px/s
+      car.style.transform = `translate3d(${dx.toFixed(2)}px,0,0)`;
+      const b = clamp(v / 2600);
+      blur.style.opacity = b.toFixed(3); sharp.style.opacity = (1 - b * .9).toFixed(3);
+      ctx.clearRect(0, 0, w, h);
+      // tyre mark: texture laid over its final span, revealed up to the wheel
+      const u = (t - D.arrive) / D.brake;
+      if (u > .18) {
+        const L = cx - lw * .5 - w * .28, end = cx + lw * .42, R = Math.min(end, end + dx);
+        ctx.save(); ctx.beginPath(); ctx.rect(L, my - mh, Math.max(0, R - L), mh * 2); ctx.clip();
+        ctx.globalAlpha = .95; ctx.drawImage(skid, L, my - mh / 2, end - L, mh);
         ctx.restore();
+        if (u < 1 && Math.random() < .55) puff(R - mh * .3, my - mh * .25, mh * 3.4, 1, -50);
       }
-      if (t > D.launch) {   // burnout streak as it launches
-        const u = clamp((t - D.launch) / .7), L = ox - LW * sc * .2;
-        ctx.save(); ctx.globalAlpha = .9; ctx.beginPath(); ctx.rect(L, 0, (w - L + 60) * accel(u * 1.3) + 1, h * 2); ctx.clip();
-        ctx.translate(L + (w - L + 60), myL - mh * .1); ctx.scale(-1, 1); ctx.drawImage(skid, 0, -mh / 2, w - L + 60, mh); ctx.restore();
+      if (!settled && u >= 1) { settled = true; puff(cx + lw * .42, my - mh * .3, mh * 4, 7, -25); }
+      for (let i = smoke.length - 1; i >= 0; i--) {
+        const s = smoke[i]; s.life += dt; if (s.life > s.max) { smoke.splice(i, 1); continue; }
+        s.x += s.vx * dt; s.vx *= .97; s.y += s.vy * dt; s.s += 30 * dt; s.r += s.vr * dt;
+        ctx.save(); ctx.globalAlpha = s.a * Math.sin(Math.PI * s.life / s.max); ctx.translate(s.x, s.y); ctx.rotate(s.r);
+        ctx.drawImage(puffImg, -s.s / 2, -s.s / 2, s.s, s.s); ctx.restore();
       }
-      // floodlight from above + vignette, switching on at the start
-      ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const on = clamp(t / .5) * (t < .5 ? (.75 + .25 * Math.sin(t * 60)) : 1);
-      const R = Math.max(w, h);
-      const vg = ctx.createRadialGradient(w / 2, h * .38, R * .08, w / 2, h * .42, R * .78);
-      vg.addColorStop(0, `rgba(0,0,0,${.95 * (1 - on)})`); vg.addColorStop(.5, `rgba(0,0,0,${.45 + .5 * (1 - on)})`); vg.addColorStop(1, 'rgba(0,0,0,.96)');
-      ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-      const lg = ctx.createRadialGradient(w / 2, h * .5, 0, w / 2, h * .5, R * .42);
-      lg.addColorStop(0, `rgba(255,248,232,${.16 * on})`); lg.addColorStop(1, 'rgba(255,248,232,0)');
-      ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'source-over'; ctx.restore();
-      // logo layer: pieces with motion blur + soft cast shadow
-      lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, layer.width, layer.height);
-      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const sheenU = clamp((t - D.sheen) / 1.1);
-      parts.forEach(p => {
-        if (t < p.delay - .2) return;
-        let dx = xAt(p, t), dy = 0;
-        const v = (xAt(p, t) - xAt(p, t - 1 / 60)) * 60;   // px/s
-        const shutter = Math.abs(v) / 60 * 1.1;             // blur length ~ 1.1 frame
-        const X = ox + (p.x - LW / 2) * sc, Y = oy + (p.y - LH / 2) * sc + dy;
-        const n = Math.min(18, Math.ceil(shutter / 3));
-        if (n > 1) {
-          for (let i = 0; i < n; i++) { lctx.globalAlpha = 1.6 / n; lctx.drawImage(sheet, p.sx, 0, p.w, p.h, X + dx - Math.sign(v) * shutter * i / n, Y, p.w * sc, p.h * sc); }
-        } else { lctx.globalAlpha = 1; lctx.drawImage(sheet, p.sx, 0, p.w, p.h, X + dx, Y, p.w * sc, p.h * sc); }
-        // smoke from braking / launching tyres
-        const u = (t - p.delay) / 1.05;
-        if (u > .3 && u < .9 && Math.random() < .2) puff(X + dx + p.w * sc * .2, myL - mh * .2, mh * 3, -40, 1);
-        if (t > p.launch && t < p.launch + .35 && Math.random() < .55) puff(X + dx, myL - mh * .3, mh * 3.6, -90, 1);
-      });
-      lctx.globalAlpha = 1;
-      if (sheenU > 0 && sheenU < 1) {   // light running over the logo
-        const sx = ox - LW * sc * .7 + LW * sc * 1.4 * sheenU, bw = LW * sc * .14;
-        const g = lctx.createLinearGradient(sx - bw, 0, sx + bw, 0);
-        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(173,222,0,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        lctx.globalCompositeOperation = 'source-atop'; lctx.fillStyle = g; lctx.fillRect(0, 0, w, h); lctx.globalCompositeOperation = 'source-over';
-      }
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.translate(ox * dpr, oy * dpr); ctx.scale(zoom, zoom); ctx.translate(-ox * dpr, -oy * dpr);
-      ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 28 * dpr; ctx.shadowOffsetY = 14 * dpr;
-      ctx.globalAlpha = .35 + .65 * clamp(t / .5); ctx.drawImage(layer, 0, 0); ctx.restore();
-      // smoke
-      for (let i = smoke.length - 1; i >= 0; i--) { const s = smoke[i]; s.life += dt; if (s.life > s.max) { smoke.splice(i, 1); continue; } s.x += s.vx * dt; s.vx *= .985; s.y += s.vy * dt; s.s += 38 * dt; s.rot += s.vr * dt;
-        ctx.save(); ctx.globalAlpha = s.a * Math.sin(Math.PI * Math.min(1, s.life / s.max)); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.drawImage(smokeImg, -s.s / 2, -s.s / 2, s.s, s.s); ctx.restore(); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.save(); ctx.translate(Math.random() * 160, Math.random() * 160); ctx.fillStyle = grain; ctx.fillRect(-160, -160, w + 320, h + 320); ctx.restore();
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
