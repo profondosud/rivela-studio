@@ -97,7 +97,8 @@
   const hero = document.querySelector('.rv-hero');
   if (hero) {
     const introPlaying = !!document.querySelector('.rivela-intro');
-    setTimeout(() => hero.classList.add('is-ready'), reduce ? 0 : introPlaying ? 2700 : 120);
+    window.addEventListener('rivela-intro-skip', () => setTimeout(() => hero.classList.add('is-ready'), 700), { once: true });
+    setTimeout(() => hero.classList.add('is-ready'), reduce ? 0 : introPlaying ? (window.rivelaIntroOpen || 2600) + 100 : 120);
     const rotator = hero.querySelector('[data-rotator]');
     if (rotator && !reduce) {
       const items = [...rotator.children];
@@ -110,7 +111,7 @@
         items[index].classList.remove('is-leaving'); items[index].classList.add('is-active');
         setTimeout(() => current.classList.remove('is-leaving'), 800);
         hero.dispatchEvent(new CustomEvent('rv-rotate', { detail: index }));
-      }, 4200), introPlaying ? 3600 : 900);
+      }, 4200), introPlaying ? (window.rivelaIntroOpen || 2600) + 1000 : 900);
     }
     if (finePointer && !reduce) {
       const screens = [...hero.querySelectorAll('[data-depth]')];
@@ -142,10 +143,11 @@
     window.addEventListener('load', () => setTimeout(() => layers.forEach(list => list.forEach(img => { img.loading = 'eager'; })), 1200));
     const introPlaying = !!document.querySelector('.rivela-intro');
     let tx = introPlaying ? .5 : .68, ty = introPlaying ? .5 : .48, cx = tx, cy = ty, active = false, raf = 0;
-    const driftFrom = performance.now() + (introPlaying ? 4200 : 0);
+    const driftFrom = performance.now() + (introPlaying ? (window.rivelaIntroOpen || 2600) + 1600 : 0);
     const baseR = () => Math.max(150, Math.min(innerWidth, innerHeight) * (innerWidth < 700 ? .28 : .24));
     const open = () => { rh.style.setProperty('--rv-r', `${Math.round(baseR() * 1.9)}px`); setTimeout(() => rh.style.setProperty('--rv-r', `${Math.round(baseR())}px`), 1700); };
-    setTimeout(open, reduce ? 0 : introPlaying ? 2650 : 400);
+    window.addEventListener('rivela-intro-skip', () => setTimeout(open, 650), { once: true });
+    setTimeout(open, reduce ? 0 : introPlaying ? (window.rivelaIntroOpen || 2600) + 50 : 400);
     const loop = t => {
       if (!active && !reduce && t > driftFrom) { tx = .62 + Math.sin(t / 2600) * .2; ty = .5 + Math.cos(t / 3400) * .18; }
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
