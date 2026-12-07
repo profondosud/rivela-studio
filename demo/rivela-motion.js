@@ -231,6 +231,14 @@
     storyItems.forEach(it => sio.observe(it));
   }
 
+
+  /* Vantaggi panels */
+  const benefits = document.querySelectorAll('[data-benefit]');
+  if (benefits.length) {
+    if (!('IntersectionObserver' in window) || reduce) benefits.forEach(b => b.classList.add('is-in'));
+    else { const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); bio.unobserve(e.target); } }), { threshold: .25 }); benefits.forEach(b => bio.observe(b)); }
+  }
+
   /* Marquee: duplicate content for a seamless loop */
   if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
 
