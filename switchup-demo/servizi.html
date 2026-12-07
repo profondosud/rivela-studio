@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Servizi | SWITCH UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="https://switchup-agency.it/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://switchup-agency.it/images/favicon-512.png">
+<link rel="apple-touch-icon" href="https://switchup-agency.it/images/favicon-180.png">
+<style>
+:root{
+  --p:#ADDE00;--p-lo:rgba(173,222,0,.08);--p-stroke:.022em;
+  --ink:#06060A;--ink2:#0D0D14;--snow:#F2EFF8;
+  --dim:#7A7888;--dim2:#B0AEBF;--line:rgba(255,255,255,.07);
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--snow);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+::selection{background:var(--p);color:#0a0a0a}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.2rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transition:background .4s,backdrop-filter .4s,padding .3s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.s{
+  background:rgba(6,6,10,.92);
+  backdrop-filter:blur(24px);
+  border-color:rgba(173,222,0,.14);
+  padding:.85rem 2.5rem;
+}
+.nav-logo{display:inline-flex;align-items:center;transition:opacity .2s}
+.nav-logo:hover{opacity:.75}
+.nav-logo img{height:70px;width:auto;display:block;object-fit:contain;transition:height .3s}
+nav.s .nav-logo img{height:40px}
+.nav-links{display:flex;gap:1.8rem;align-items:center}
+.nav-links a{
+  font-size:.76rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim2);
+  position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:1px;background:var(--p);transition:width .3s;
+}
+.nav-links a:hover{color:var(--snow)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:.6rem 1.4rem;background:var(--p);color:#0a0a0a;
+  border:none;border-radius:3px;cursor:pointer;
+  font-size:.73rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(173,222,0,.2);
+  transition:box-shadow .25s,transform .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(173,222,0,.4)}
+
+/* HERO */
+.hero{
+  min-height:50vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8rem 2.5rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 50% 60% at 5% 50%,rgba(173,222,0,.07),transparent 65%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.4rem,6vw,5.5rem);
+  font-weight:900;line-height:.9;
+  text-transform:uppercase;letter-spacing:.01em;
+  margin-bottom:1.5rem;
+}
+.hero p{
+  font-size:1rem;color:var(--dim2);
+  max-width:700px;line-height:1.8;margin:0 auto;
+}
+
+/* SERVICE SECTION */
+.service-section{
+  padding:7rem 2.5rem;
+  border-top:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.service-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(173,222,0,.04),transparent 70%);
+  pointer-events:none;
+}
+.service-inner{max-width:1200px;margin:0 auto;position:relative}
+.service-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.5rem,5.5vw,4.8rem);
+  font-weight:900;line-height:1;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  max-width:800px;
+}
+.service-title em{
+  color:transparent;
+  -webkit-text-stroke:.022em var(--p);
+  font-style:italic;display:block;
+}
+.service-intro{
+  font-size:1.05rem;color:var(--dim2);
+  line-height:1.8;max-width:700px;
+  margin-bottom:4rem;
+  border-left:3px solid var(--p);
+  padding-left:1.5rem;
+}
+
+.service-center{display:flex;align-items:center;justify-content:center;margin:4rem 0;position:relative;isolation:isolate}
+.service-center::before{content:'';position:absolute;width:8.5rem;height:8.5rem;border-radius:50%;background:radial-gradient(circle,rgba(173,222,0,.2),rgba(173,222,0,.07) 42%,transparent 72%);box-shadow:0 0 56px rgba(173,222,0,.12);z-index:-1;pointer-events:none;transition:transform .35s,opacity .35s}
+
+.service-center-image,.service-center-gallery{margin:clamp(2.5rem,5vw,4rem) 0}
+.service-center-social{margin:clamp(2.5rem,5vw,4rem) 0}
+.service-center-social::before{display:none}
+.service-social-frame{
+  position:relative;isolation:isolate;width:min(100%,1000px);overflow:hidden;
+  padding:clamp(.3rem,.7vw,.55rem);border:1px solid rgba(173,222,0,.48);
+  border-radius:1.2rem;background:linear-gradient(135deg,rgba(173,222,0,.12),rgba(255,255,255,.015) 42%,rgba(173,222,0,.08));
+  box-shadow:0 28px 72px rgba(0,0,0,.48),0 0 46px rgba(173,222,0,.15),inset 0 1px rgba(255,255,255,.1);
+  transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.service-social-frame::after{
+  content:'';position:absolute;inset:.3rem;z-index:1;border-radius:.95rem;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 28%,transparent 72%,rgba(173,222,0,.07));
+  mix-blend-mode:screen;
+}
+.service-social-image{
+  display:block;width:100%;height:auto;object-fit:contain;border-radius:.9rem;
+}
+.service-center-social:hover .service-social-frame{
+  transform:translateY(-3px);border-color:rgba(173,222,0,.72);
+  box-shadow:0 32px 78px rgba(0,0,0,.52),0 0 58px rgba(173,222,0,.22),inset 0 1px rgba(255,255,255,.14);
+}
+@media(max-width:560px){.service-social-frame{border-radius:.9rem;padding:.25rem}.service-social-image{border-radius:.68rem}.service-social-frame::after{inset:.22rem;border-radius:.72rem}}
+@media(prefers-reduced-motion:reduce){.service-social-frame{transition:none}}
+
+.service-center-image::before,.service-center-gallery::before{display:none}
+.service-story-frame{
+  position:relative;isolation:isolate;width:min(100%,780px);
+  padding:9px;border:2px solid rgba(173,222,0,.62);border-radius:15px;
+  background-color:#08090d;
+  background-image:repeating-linear-gradient(135deg,transparent 0 15px,rgba(173,222,0,.13) 16px 17px,transparent 18px 32px);
+  overflow:hidden;
+  box-shadow:0 18px 48px rgba(0,0,0,.4),0 0 22px rgba(173,222,0,.08);
+}
+.service-story-image{
+  display:block;width:100%;height:auto;object-fit:contain;border-radius:8px;
+  clip-path:none;-webkit-mask-image:none;mask-image:none;
+}
+
+.service-image-gallery{
+  position:relative;isolation:isolate;display:grid;width:min(100%,1100px);
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0;overflow:hidden;
+  border:1px solid rgba(173,222,0,.48);border-radius:1.15rem;
+  background:#080b18;
+  box-shadow:0 28px 72px rgba(0,0,0,.42),0 0 40px rgba(173,222,0,.13);
+}
+.service-image-gallery::before{
+  content:'';position:absolute;z-index:3;top:-10%;bottom:-10%;left:50%;width:3px;
+  transform:rotate(5deg);pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(173,222,0,.72),#efffa9,rgba(173,222,0,.72),transparent);
+  box-shadow:0 0 14px rgba(173,222,0,.9),0 0 34px rgba(173,222,0,.42);
+}
+.service-image-gallery::after{
+  content:'';position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(173,222,0,.11),transparent 24%),linear-gradient(90deg,transparent 43%,rgba(173,222,0,.045) 50%,transparent 57%);
+}
+.service-image-frame{
+  display:grid;place-items:center;min-width:0;aspect-ratio:16/7;overflow:hidden;
+  padding:.45rem;border:0;border-radius:0;
+  background:radial-gradient(ellipse at center,rgba(173,222,0,.065),transparent 72%),#080b18;
+}
+.service-image-frame+.service-image-frame{border-left:1px solid rgba(173,222,0,.22)}
+.service-image-frame img{
+  display:block;width:100%;height:100%;object-fit:contain;border-radius:0;
+  transition:transform .45s cubic-bezier(.2,.75,.25,1);
+}
+.service-image-gallery:hover .service-image-frame img{transform:scale(1.012)}
+@media(max-width:760px){
+  .service-image-gallery{grid-template-columns:1fr}
+  .service-image-frame{aspect-ratio:16/8}
+  .service-image-frame+.service-image-frame{border-left:0;border-top:1px solid rgba(173,222,0,.22)}
+  .service-image-gallery::before{
+    top:50%;right:-8%;bottom:auto;left:-8%;width:auto;height:3px;transform:none;
+    background:linear-gradient(90deg,transparent,rgba(173,222,0,.72),#efffa9,rgba(173,222,0,.72),transparent);
+  }
+}
+@media(max-width:560px){.service-story-image{width:min(100%,480px);border-radius:.85rem}.service-image-gallery{border-radius:.85rem}}
+@media(prefers-reduced-motion:reduce){.service-story-image,.service-image-frame img{transition:none}}
+.service-icon{display:grid;place-items:center;position:relative;width:6.5rem;height:6.5rem;border:1px solid rgba(173,222,0,.45);border-radius:1.8rem;background:linear-gradient(145deg,rgba(173,222,0,.2),rgba(173,222,0,.025) 62%);color:var(--p);font-size:3rem;filter:drop-shadow(0 0 18px rgba(173,222,0,.42));transform:rotate(-5deg);transition:transform .35s,filter .35s,background .35s}
+.service-icon::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none;z-index:-1}
+.service-icon::after{content:'';position:absolute;inset:-.55rem;border:1px solid rgba(173,222,0,.18);border-radius:2rem;transform:rotate(9deg);pointer-events:none;z-index:-1;transition:transform .35s,border-color .35s}
+.service-center:hover::before{transform:scale(1.1)}
+.service-center:hover .service-icon{transform:rotate(0) scale(1.08);filter:drop-shadow(0 0 26px rgba(173,222,0,.65));background:linear-gradient(145deg,rgba(173,222,0,.3),rgba(173,222,0,.06) 68%)}
+.service-center:hover .service-icon::after{transform:rotate(0);border-color:rgba(173,222,0,.42)}
+.service-points{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem}
+.point{text-align:center;position:relative;padding:.2rem .25rem .5rem}
+.point-icon{width:4.25rem;height:4.25rem;margin:0 auto 1.25rem;display:grid;place-items:center;position:relative;isolation:isolate;border:1px solid rgba(173,222,0,.42);border-radius:1.25rem;color:var(--p);font-size:1.65rem;background:linear-gradient(145deg,rgba(173,222,0,.19),rgba(173,222,0,.025) 72%);box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 26px rgba(0,0,0,.22),0 0 24px rgba(173,222,0,.09);transition:transform .3s,border-color .3s,box-shadow .3s}
+.point-icon::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 46%);pointer-events:none}
+.point-icon::after{content:'';position:absolute;inset:-5px;border:1px solid rgba(173,222,0,.12);border-radius:1.5rem;transform:rotate(7deg);pointer-events:none;transition:transform .3s,border-color .3s}
+.point-icon i{position:relative;z-index:1;filter:drop-shadow(0 0 8px rgba(173,222,0,.4))}
+.point:hover .point-icon{transform:translateY(-4px) scale(1.05);border-color:var(--p);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.28),0 0 30px rgba(173,222,0,.2)}
+.point:hover .point-icon::after{transform:rotate(0);border-color:rgba(173,222,0,.3)}
+.point h4{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;color:var(--snow);margin-bottom:.8rem;line-height:1.2;transition:color .25s}
+.point:hover h4{color:#C5FF18}
+.point p{font-size:.9rem;color:var(--dim2);line-height:1.6}
+
+
+@media(prefers-reduced-motion:reduce){.service-icon,.service-center::before,.service-icon::after,.point-icon,.point-icon::after{transition:none}}
+@media(max-width:560px){.service-center{margin:3rem 0}.service-icon{width:5.5rem;height:5.5rem;font-size:2.5rem}.point-icon{width:3.75rem;height:3.75rem;font-size:1.45rem}}
+.visual-case-study{margin:4rem 0;padding:clamp(1.25rem,3vw,3rem);background:linear-gradient(135deg,rgba(173,222,0,.055),rgba(173,222,0,.015));border-left:3px solid var(--p);border-radius:0 1rem 1rem 0}
+.visual-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);align-items:start}
+.visual-example{min-width:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:.8rem;background:rgba(6,6,10,.72);box-shadow:0 18px 44px rgba(0,0,0,.26);transition:transform .3s,border-color .3s,box-shadow .3s}
+.visual-example:hover{transform:translateY(-4px);border-color:rgba(173,222,0,.35);box-shadow:0 24px 52px rgba(0,0,0,.34),0 0 26px rgba(173,222,0,.08)}
+.visual-example-after{border-color:rgba(173,222,0,.3)}
+.visual-example-label{display:flex;align-items:center;gap:.7rem;min-height:3.5rem;padding:.85rem 1rem;color:var(--dim2);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.visual-example-after .visual-example-label{color:#C5FF18}
+.visual-example-index{display:grid;place-items:center;flex:0 0 1.75rem;width:1.75rem;height:1.75rem;border:1px solid rgba(173,222,0,.4);border-radius:50%;color:var(--p);font-size:.75rem;letter-spacing:0}
+.visual-example-after .visual-example-index{background:var(--p);color:var(--ink)}
+.visual-example-image{display:block;width:100%;height:clamp(32rem,42vw,42rem);object-fit:contain;object-position:center;background:radial-gradient(ellipse at 50% 42%,rgba(173,222,0,.07),transparent 65%),#050508}
+.visual-case-copy{max-width:850px;margin:2rem auto 0}
+.visual-case-lead{font-size:1.05rem;color:var(--snow);line-height:1.8;font-weight:600;margin-bottom:1rem}
+.visual-case-copy p:last-child{font-size:.95rem;color:var(--dim2);line-height:1.8}
+@media(max-width:760px){.visual-comparison{grid-template-columns:1fr}.visual-example-image{height:clamp(28rem,88vw,40rem)}}
+@media(max-width:560px){.visual-case-study{margin:3rem 0;padding:1rem}.visual-example-image{height:min(36rem,155vw);min-height:24rem}.visual-example-label{min-height:3.1rem;padding:.7rem .8rem;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.visual-example{transition:none}}
+/* CTA FINALE SERVIZI */
+.services-cta{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(4.5rem,9vw,8rem) 2rem;
+  border-top:1px solid rgba(173,222,0,.16);
+  background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(173,222,0,.12),transparent 70%),linear-gradient(180deg,#0D0D14 0%,#06060A 100%);
+  text-align:center;
+}
+.services-cta::before{
+  content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(58vw,620px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border:1px solid rgba(173,222,0,.09);border-radius:50%;
+  box-shadow:0 0 0 42px rgba(173,222,0,.018),0 0 0 92px rgba(173,222,0,.012);
+  pointer-events:none;
+}
+.services-cta-inner{position:relative;max-width:850px;margin:0 auto}
+.services-cta-kicker{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:1.25rem;color:var(--p);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.services-cta-kicker::before,.services-cta-kicker::after{content:'';width:1.5rem;height:1px;background:var(--p);opacity:.8}
+.services-cta h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,7vw,6rem);font-weight:900;line-height:.95;text-transform:uppercase;color:var(--snow)}
+.services-cta h2 em{display:block;margin-top:.15em;color:transparent;-webkit-text-stroke:.022em var(--p);font-style:italic}
+.services-cta p{max-width:590px;margin:1.4rem auto 2rem;color:var(--dim2);font-size:1rem;line-height:1.8}
+.services-cta-button{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.25rem;padding:.85rem 1.6rem;border:1px solid var(--p);border-radius:3px;background:var(--p);color:#08090a;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 28px rgba(173,222,0,.18);transition:transform .25s,box-shadow .25s,background .25s}
+.services-cta-button:hover{transform:translateY(-3px);background:#c5ff18;box-shadow:0 12px 36px rgba(173,222,0,.32)}
+.services-cta-button i{font-size:.9rem}
+@media(max-width:560px){.services-cta{padding:4.5rem 1.25rem}.services-cta p{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.services-cta-button{transition:none}}
+
+/* FOOTER */
+footer{
+  position:relative;overflow:hidden;
+  padding:clamp(3.5rem,7vw,6rem) 2.5rem 1.5rem;
+  border-top:1px solid rgba(173,222,0,.2);
+  background:radial-gradient(ellipse 42% 70% at 8% 0%,rgba(173,222,0,.09),transparent 72%),linear-gradient(180deg,#09090E 0%,#030306 100%);
+}
+footer::before{
+  content:'';position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(173,222,0,.62) 18%,rgba(173,222,0,.12) 72%,transparent);
+  pointer-events:none;
+}
+.footer-inner{
+  position:relative;max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(135px,.62fr) minmax(185px,.78fr) minmax(205px,.9fr);
+  gap:clamp(2rem,6vw,6rem);padding-bottom:3.5rem;
+}
+.f-brand{align-self:start}
+.f-brand::before{
+  content:'SWITCH UP  /  DIGITAL PRESENCE';display:block;
+  margin-bottom:1.25rem;color:var(--p);
+  font-size:.62rem;font-weight:700;letter-spacing:.22em;
+}
+.f-tagline{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2rem,3.2vw,3rem);font-weight:800;line-height:.98;
+  letter-spacing:.005em;text-transform:uppercase;color:var(--snow);
+  max-width:390px;margin:0 0 1.25rem;
+}
+.f-tagline span{display:block;color:var(--p)}
+.footer-privacy-link{display:table;margin:-.65rem 0 1rem;color:var(--dim2);font-size:.78rem;transition:color .2s}
+.footer-privacy-link:hover{color:var(--p)}
+.f-brand p:not(.f-tagline){font-size:.9rem;color:var(--dim2);line-height:1.8;max-width:360px;margin:0}
+.f-col{padding-top:.3rem}
+.f-col h4{
+  display:flex;align-items:center;gap:.65rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--snow);margin-bottom:1.35rem;font-weight:700;
+}
+.f-col h4::before{content:'';width:1.1rem;height:1px;background:var(--p)}
+.f-col>a:not(.partner-link){
+  display:table;width:fit-content;font-size:.88rem;color:var(--dim2);
+  margin-bottom:.8rem;transition:color .2s,transform .2s;
+}
+.f-col>a:not(.partner-link):hover{color:var(--p);transform:translateX(4px)}
+.partner-link{
+  width:min(100%,250px);min-height:72px;padding:1rem 1.2rem;
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  display:flex!important;align-items:center;justify-content:flex-start;
+  margin:0 0 .9rem!important;
+  transition:border-color .25s,transform .25s,background .25s,box-shadow .25s!important;
+}
+.partner-link:hover{
+  border-color:rgba(173,222,0,.55);transform:translateY(-3px);
+  background:linear-gradient(135deg,rgba(173,222,0,.1),rgba(255,255,255,.02));
+  box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 28px rgba(173,222,0,.08);
+}
+.partner-link img{
+  display:block;max-width:185px;width:auto;height:auto;max-height:40px;
+  object-fit:contain;object-position:left center;
+}
+.partner-link img[alt="Adattivia"]{max-width:185px;max-height:38px}
+.partner-text-link{margin-top:.5rem!important}
+.footer-contact-list{display:grid;gap:.72rem}
+.footer-contact-list a{
+  display:flex!important;align-items:flex-start;gap:.65rem;width:auto!important;
+  margin:0!important;color:var(--dim2);font-size:.84rem;line-height:1.55;
+  overflow-wrap:anywhere;transition:color .2s,transform .2s;
+}
+.footer-contact-list a:hover{color:var(--p)!important;transform:translateX(3px)}
+.footer-contact-list i{width:1rem;flex:0 0 1rem;margin-top:.18rem;text-align:center;color:var(--p);font-size:.82rem}
+
+.footer-bottom{
+  position:relative;max-width:1200px;margin:0 auto;
+  padding:1.35rem 0 .25rem;border-top:1px solid rgba(255,255,255,.09);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;
+}
+.f-copy{font-size:.74rem;color:var(--dim);line-height:1.6}
+.f-copy a{transition:color .2s}
+.f-copy a:hover{color:#fff!important}
+@media(max-width:900px){
+  .service-points{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:minmax(0,1.3fr) minmax(145px,.7fr);gap:2.75rem 3rem;padding-bottom:2.75rem}
+  .f-brand{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .service-points{grid-template-columns:1fr}
+  footer{padding:3.5rem 1.25rem 6.5rem}
+  .footer-inner{grid-template-columns:1fr;gap:2rem;padding-bottom:2.25rem}
+  .f-brand{grid-column:auto}
+  .f-tagline{font-size:2.25rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
+
+/* MODULO CONTATTI */
+.contact-modal{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .35s;background:rgba(0,0,0,0)}
+.contact-modal.open{pointer-events:auto;opacity:1;background:rgba(0,0,0,.4)}
+.contact-modal.open .contact-modal-content{transform:translateY(0)}
+.contact-modal-content{position:fixed;bottom:0;right:0;background:var(--ink2);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:2rem;width:360px;max-height:85vh;overflow-y:auto;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:10000}
+.contact-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--dim2);font-size:1.8rem;cursor:pointer;transition:color .2s;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.contact-close:hover{color:var(--p)}
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem}
+.form-group{display:flex;flex-direction:column}
+.form-group input,.form-group textarea{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;color:var(--snow);font-family:inherit;font-size:.9rem;transition:border-color .25s,background .25s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--dim)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--p);background:rgba(173,222,0,.06)}
+.form-group.checkbox{flex-direction:row;align-items:center;gap:.6rem;margin-top:.3rem}
+.form-group.checkbox input{margin:0;width:18px;height:18px;cursor:pointer}
+.form-group.checkbox label{font-size:.85rem;color:var(--dim2);cursor:pointer;margin:0}
+.form-group.checkbox label a{color:var(--p);text-decoration:underline}
+.btn-send{padding:.8rem 1.4rem;background:var(--p);color:#000;border:none;border-radius:6px;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 16px rgba(173,222,0,.2);margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(173,222,0,.35)}
+.btn-send:active{transform:translateY(0)}
+.form-status{font-size:.8rem;text-align:center;margin-top:.6rem;min-height:20px;color:var(--dim);transition:color .3s}
+.form-status.success{color:#4ade80}
+.form-status.error{color:#f87171}
+@media(max-width:480px){.contact-modal-content{width:100%;max-width:100%;border-radius:16px 16px 0 0;padding:1.5rem}}
+
+
+/* Contact panel refinement */
+.contact-modal{background:rgba(4,5,10,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.contact-modal.open{background:rgba(4,5,10,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.contact-modal-content{
+  width:min(440px,calc(100vw - 2rem));right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  max-height:min(88svh,800px);padding:clamp(1.4rem,4vw,2.1rem);
+  border:1px solid rgba(173,222,0,.24);border-radius:18px;
+  background:radial-gradient(ellipse 90% 35% at 0 0,rgba(173,222,0,.09),transparent 72%),linear-gradient(155deg,#11121a 0%,#08090e 78%);
+  box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 38px rgba(173,222,0,.08),inset 0 1px rgba(255,255,255,.06);
+}
+.contact-modal-content::before{content:'';position:absolute;left:1.3rem;right:1.3rem;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(173,222,0,.8),rgba(104,125,255,.35),transparent)}
+.contact-modal-header{padding-right:2.2rem;margin-bottom:1.3rem}
+.contact-eyebrow{display:inline-block;margin-bottom:.55rem;color:var(--p);font-size:.62rem;font-weight:800;letter-spacing:.2em}
+.contact-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,6vw,2.2rem);font-weight:900;line-height:1;text-transform:uppercase;color:var(--snow)}
+.contact-modal-desc{margin-top:.55rem;color:var(--dim2);font-size:.84rem;line-height:1.55}
+.contact-close{top:.9rem;right:.9rem;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.04);font-size:1.4rem;width:36px;height:36px}
+.contact-form{gap:.8rem;margin-top:0}
+.form-group input,.form-group textarea{border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(255,255,255,.045);padding:.82rem .95rem;font-size:.88rem}
+.form-group input:hover,.form-group textarea:hover{border-color:rgba(173,222,0,.25)}
+.form-group textarea{min-height:112px;resize:vertical}
+.form-group.checkbox{align-items:flex-start}
+.form-group.checkbox input{accent-color:var(--p);margin-top:.12rem;flex:0 0 18px}
+.form-group.checkbox label{font-size:.78rem;line-height:1.5}
+.form-group.checkbox label a{color:var(--p)}
+.btn-send{min-height:48px;border-radius:9px;background:linear-gradient(110deg,#aede00,#c8f527);box-shadow:0 8px 24px rgba(173,222,0,.18)}
+.btn-send:hover{box-shadow:0 10px 30px rgba(173,222,0,.32)}
+.contact-form-note{font-size:.7rem;color:var(--dim);line-height:1.45;text-align:center;margin-top:-.4rem}
+@media(max-width:480px){.contact-modal-content{width:calc(100vw - 1rem);right:.5rem;bottom:.5rem;max-height:min(90svh,760px);border-radius:16px;padding:1.35rem}}
+@media(prefers-reduced-motion:reduce){.contact-modal-content,.contact-modal{transition:none}}
+
+@media(max-width:900px){
+  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-grid>.serv-card:nth-child(n){grid-column:auto!important}
+}
+.nav-cta-mobile,.mobile-menu-toggle{display:none}
+@media(max-width:680px){
+  nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem;padding:.55rem .75rem}
+  nav.s{padding:.45rem .75rem}
+  .nav-logo{min-width:0}
+  .nav-logo img{height:28px;width:auto}
+  .nav-cta-mobile{display:inline-flex;justify-content:center;white-space:nowrap;padding:.48rem .62rem;font-size:.6rem;letter-spacing:.07em}
+  .mobile-menu-toggle{display:flex;width:36px;height:36px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.035);cursor:pointer}
+  .mobile-menu-toggle span{width:16px;height:2px;border-radius:2px;background:var(--snow);transition:transform .2s,opacity .2s}
+  .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:.75rem;right:.75rem;z-index:1001;flex-direction:column;align-items:stretch;gap:.2rem;padding:.65rem;border:1px solid rgba(173,222,0,.22);border-radius:12px;background:rgba(7,8,12,.98);backdrop-filter:blur(18px);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+  .nav-links.open{display:flex}
+  .nav-links a:not(.nav-cta){display:flex;padding:.72rem .8rem;border-radius:6px;font-size:.78rem}
+  .nav-links a:hover{background:rgba(255,255,255,.055)}
+  .nav-links .nav-cta-desktop{display:none}
+  .service-inner,.service-grid,.service-story-frame,.service-image-gallery,.visual-case-study,.visual-comparison,.visual-example{min-width:0;max-width:100%}
+  .service-grid{grid-template-columns:minmax(0,1fr)}
+  .service-grid>.serv-card:nth-child(n){grid-column:auto!important}
+  .service-story-frame{width:100%;padding:6px}
+  .service-story-image,.service-social-image,.visual-example-image{max-width:100%}
+  .service-image-gallery{width:100%}
+  .services-cta-button{width:min(100%,24rem);min-height:48px;justify-content:center;white-space:normal}
+}
+
+/* Floating WhatsApp contact */
+.whatsapp-float{
+  position:fixed;right:22px;bottom:22px;z-index:5000;
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#25D366;color:#fff;font-size:2rem;
+  box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.16);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.24)}
+.whatsapp-float:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:560px){.whatsapp-float{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:1.9rem}}
+.team-hero{border-top:1px solid rgba(173,222,0,.18)}
+.team-hero .services-cta-kicker{display:block;margin-bottom:1rem}
+</style>
+<link rel="stylesheet" href="switchup-motion.css?v=1">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP">
+  </a>
+  <button class="nav-cta nav-cta-mobile" type="button" data-open-contact>Parliamone</button>
+  <button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="primary-navigation">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#why">Perché Noi</a>
+    <a href="index.html#projects">Progetti</a>
+    <a href="index.html#process">Come Funziona</a>
+    <a href="servizi.html" style="color:var(--p)">Servizi</a>
+    <button class="nav-cta nav-cta-desktop" type="button" data-open-contact>Parliamone</button>
+  </div>
+</nav>
+
+<!-- UFFICIO STAMPA -->
+<section class="service-section">
+  <div class="service-inner">
+    <h2 class="service-title">Creiamo interesse intorno a te<br><em>Siamo noi a creare la notizia</em></h2>
+    <p class="service-intro">Per attirare l’attenzione di uno sponsor conta anche il percorso che c’è dietro ogni risultato. Ti aiutiamo a raccontarlo con contenuti chiari, credibili e adatti ai media.</p>
+    <div class="service-center service-center-image">
+      <div class="service-story-frame">
+        <img class="service-story-image" src="images/press-example.jpg" alt="Esempio di articolo stampa sul titolo Superbike di un pilota" width="1744" height="1496" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-id-card"></i></div>
+        <p>Un profilo aggiornato con biografia, fotografie e risultati, pronto da condividere con redazioni e potenziali partner.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-bullhorn"></i></div>
+        <p>Comunicati per risultati, nuovi accordi e tappe importanti della stagione, preparati per i media di settore.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-microphone-lines"></i></div>
+        <p>Contenuti pensati per presentare il tuo progetto a giornalisti e testate specializzate.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
+        <p>Un posizionamento coerente che valorizza la tua identità sportiva, dentro e fuori dalla pista.</p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- PRESENTAZIONI SPONSOR -->
+<section class="service-section">
+  <div class="service-inner">
+    <h2 class="service-title">Creiamo la presentazione giusta<br><em>Per ogni sponsor</em></h2>
+    <p class="service-intro">Ogni partnership parte da obiettivi diversi: visibilità, esperienze o risultati misurabili. Prepariamo presentazioni e materiali su misura, con dati pertinenti e un linguaggio adatto al partner.</p>
+    <div class="service-center service-center-gallery">
+      <div class="service-image-gallery">
+        <div class="service-image-frame"><img src="images/slide-civ-superbike.jpg" alt="Presentazione CIV Superbike con piloti, case costruttrici e opportunità per i partner" width="1762" height="748" loading="lazy" decoding="async"></div>
+        <div class="service-image-frame"><img src="images/slide-valore-sponsor.jpg" alt="Presentazione del valore per gli sponsor del Dunlop CIV con dati di audience e copertura media" width="1762" height="748" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-person-chalkboard"></i></div>
+        <p>Una presentazione costruita sul progetto e sugli obiettivi del partner, con informazioni e dati organizzati in modo chiaro.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-book-open"></i></div>
+        <p>Brochure, schede sintetiche e media kit, in formato digitale o stampato, con una grafica coordinata.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+        <p>Proposte di partnership preparate in base agli obiettivi e alle esigenze di ciascuna azienda.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
+        <p>Report, infografiche e casi di progetto aiutano a documentare le attività e a condividere i risultati della partnership.</p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- COMUNICAZIONE VISIVA -->
+<section class="service-section" style="background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%)">
+  <div class="service-inner">
+    <h2 class="service-title">L’immagine comunica prima delle parole<br><em>Progettiamola con cura</em></h2>
+    <p class="service-intro">Immagini, colori e impaginazione contribuiscono a raccontare la tua identità. Progettiamo una comunicazione visiva coerente con lo sport, il team e i partner a cui ti rivolgi.</p>
+    
+    <div class="visual-case-study">
+      <div class="visual-comparison" role="group" aria-label="Confronto tra comunicazione visiva non professionale e strategia efficace">
+        <figure class="visual-example visual-example-before">
+          <figcaption class="visual-example-label"><span class="visual-example-index">01</span><span>Esempio da rivedere</span></figcaption>
+          <img class="visual-example-image" src="images/post-da-rivedere.jpg" width="930" height="1690" alt="Annuncio di un nuovo pilota in un post poco curato: NON VA BENE">
+        </figure>
+        <figure class="visual-example visual-example-after">
+          <figcaption class="visual-example-label"><span class="visual-example-index">02</span><span>Esempio di comunicazione coordinata</span></figcaption>
+          <img class="visual-example-image" src="images/post-efficace.jpg" width="930" height="1690" alt="Annuncio di un nuovo pilota con grafica coordinata stile figurina: STRATEGIA EFFICACE">
+        </figure>
+      </div>
+      <div class="visual-case-copy">
+        <p class="visual-case-lead"><strong>La qualità visiva nasce da scelte coerenti, non da un singolo effetto.</strong></p>
+        <p>Un’immagine ben scelta e impaginata valorizza il contenuto e rende riconoscibile il progetto. Cura di luce, composizione, colori e leggibilità aiuta a mantenere un’identità coerente tra sito, social e materiali per i partner.</p>
+      </div>
+    </div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-fingerprint"></i></div>
+        <p>Logo, colori, font, guida stilistica. Coerente su sito, social, merchandise.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-pen-nib"></i></div>
+        <p>Poster, social card, infografiche, sponsor kit. Grafica coerente con l’identità del progetto.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-film"></i></div>
+        <p>Clip, intro, highlights. Video brevi e contenuti dinamici pensati per i canali social.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-camera"></i></div>
+        <p>Scatti professionali in pista e off. Fotografie che documentano persone, preparazione e momenti di gara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA COORDINATION -->
+<section class="service-section" style="background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)">
+  <div class="service-inner">
+    <h2 class="service-title">Fai crescere la tua presenza online<br><em>Mentre sei in pista</em></h2>
+    <p class="service-intro">Sito e social possono lavorare insieme per raccontare il progetto con continuità. Coordiniamo Instagram, TikTok e YouTube con contenuti adatti a ogni canale e uno stile riconoscibile.</p>
+    <div class="service-center service-center-social">
+      <div class="service-social-frame">
+        <img class="service-social-image" src="images/social-canali.jpg" alt="Profilo di un pilota coordinato su Instagram, YouTube e TikTok" width="1600" height="1066" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-share-nodes"></i></div>
+        <p>Sito e profili social coordinati, con contenuti e informazioni coerenti tra i diversi canali.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-comments"></i></div>
+        <p>Un piano editoriale realistico aiuta a pubblicare con regolarità e a coltivare relazioni con pubblico e potenziali partner.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></div>
+        <p>Raccontiamo gare, allenamenti e vita di squadra con una frequenza sostenibile e uno stile coerente.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+        <p>Report con dati disponibili su copertura, interazioni e andamento dei contenuti, organizzati per piattaforma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIZI PER I TEAM -->
+<section class="service-section team-hero">
+  <div class="service-inner">
+    <span class="services-cta-kicker">Per i team</span>
+    <h2 class="service-title">Servizi per i team<br><em>Un'unica vetrina per tutta la squadra</em></h2>
+    <p class="service-intro team-lead">Lavoriamo con il team principal per presentare la squadra, i suoi piloti e i suoi partner con un'immagine coordinata. Dal sito alle presentazioni sponsor, fino ai contenuti realizzati con l'intelligenza artificiale.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-servizi.jpg" alt="Un team moto festeggia nel box con i trofei del CIV" width="1424" height="948" loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
+
+<section class="service-section">
+  <div class="service-inner">
+    <h2 class="service-title">Il sito del team<br><em>La casa di tutto il progetto</em></h2>
+    <p class="service-intro">Un sito che racconta storia, struttura e obiettivi del team, con uno spazio dedicato ai partner.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-sito-web.jpg" alt="Esempio di sito di un team moto su un portatile" width="1412" height="920" loading="lazy" decoding="async"></div></div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-flag-checkered"></i></div>
+        <p>Storia del team, staff tecnico, moto e campionati in cui corre.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+        <p>Schede dei piloti con risultati, calendario e collegamento ai loro siti personali.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+        <p>Area partner con loghi, livelli di sponsorizzazione e visibilità offerta.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-newspaper"></i></div>
+        <p>News, risultati e comunicati di ogni weekend di gara, pronti da condividere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-section" style="background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%)">
+  <div class="service-inner">
+    <h2 class="service-title">Presentazioni sponsor<br><em>Per il team e per ogni pilota</em></h2>
+    <p class="service-intro">Prepariamo la presentazione sponsor del team e quelle personali dei piloti, con dati e proposte adatte a ogni azienda.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-ia-sponsor.jpg" alt="Il team manager presenta il progetto a due sponsor" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-person-chalkboard"></i></div>
+        <p>Presentazione del team con numeri del campionato, pubblico e pacchetti di partnership.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-id-badge"></i></div>
+        <p>Presentazioni personali per ogni pilota, coordinate con lo stile del team.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+        <p>Versioni su misura per settore e obiettivo dello sponsor, in digitale e in stampa.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
+        <p>Report di fine stagione per mostrare ai partner i risultati della collaborazione.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-section">
+  <div class="service-inner">
+    <h2 class="service-title">I siti dei piloti<br><em>Realizzati per conto del team</em></h2>
+    <p class="service-intro">Ogni pilota del team può avere il suo sito personale, gestito da noi per conto del team e coordinato con l'immagine della squadra.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-siti-piloti.jpg" alt="Tre piloti del team seduti a bordo pista con le tute nere e lime" width="1600" height="1066" loading="lazy" decoding="async"></div></div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-display"></i></div>
+        <p>Un sito per ogni pilota con biografia, risultati, foto e media kit.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-palette"></i></div>
+        <p>Stile coordinato con il sito del team, con colori e partner comuni.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-link"></i></div>
+        <p>Collegamenti incrociati tra team e piloti, per far crescere entrambi.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-rotate"></i></div>
+        <p>Aggiornamenti durante la stagione seguiti da noi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-section" style="background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)">
+  <div class="service-inner">
+    <h2 class="service-title">Contenuti con l'intelligenza artificiale<br><em>Per presentare il team come non mai</em></h2>
+    <p class="service-intro">Usiamo l'IA per creare immagini e video che aiutano a presentare il progetto prima ancora che sia in pista.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-ia-rendering.jpg" alt="Rendering IA di una superbike con livrea nera e verde lime" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+        <p>Rendering IA del team: moto, livree, box e divise con i colori degli sponsor.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-video"></i></div>
+        <p>Video IA di presentazione del team principal, per raccontare visione e obiettivi.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <p>Anteprime delle livree con i loghi di un potenziale sponsor, da mostrare in trattativa.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-images"></i></div>
+        <p>Contenuti pronti per sito, social e presentazioni.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-section">
+  <div class="service-inner">
+    <h2 class="service-title">Trovare nuovi piloti<br><em>Una presentazione che convince</em></h2>
+    <p class="service-intro">Prepariamo la presentazione del team per i piloti che vogliono entrare a far parte del progetto.</p>
+    <div class="service-center service-center-social"><div class="service-social-frame"><img class="service-social-image" src="https://switchup-agency.it/images/team-ia-nuovi-piloti.jpg" alt="Il team principal parla con un giovane pilota e suo padre nel box" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+    <div class="service-points">
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-route"></i></div>
+        <p>Programma della stagione, campionati e obiettivi sportivi.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></div>
+        <p>Supporto tecnico, staff e servizi offerti al pilota.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-bullhorn"></i></div>
+        <p>Visibilità e strumenti di comunicazione inclusi per il pilota.</p>
+      </div>
+      <div class="point">
+        <div class="point-icon" aria-hidden="true"><i class="fas fa-file-signature"></i></div>
+        <p>Un documento chiaro da inviare ai piloti e alle loro famiglie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINALE -->
+<section class="services-cta">
+  <div class="services-cta-inner">
+    <span class="services-cta-kicker">Il prossimo passo</span>
+    <h2>Pilota o team, pronto a crescere?<em>Parliamone insieme</em></h2>
+    <p>Parlaci dei tuoi obiettivi: valutiamo insieme come presentare al meglio il tuo progetto sportivo.</p>
+    <button class="services-cta-button" type="button" data-open-contact><i class="fas fa-envelope" aria-hidden="true"></i> Contattaci!</button>
+  </div>
+</section>
+
+<div id="contact-modal" class="contact-modal">
+  <div class="contact-modal-content">
+    <button class="contact-close" aria-label="Chiudi">&times;</button>
+    <div class="contact-modal-header">
+      <span class="contact-eyebrow">SWITCH UP · CONTATTI</span>
+      <h3 class="contact-modal-title">Parliamone</h3>
+      <p class="contact-modal-desc">Raccontaci il tuo progetto. Ti ricontatteremo per capire insieme da dove partire.</p>
+    </div>
+    <form id="contact-form" class="contact-form">
+      <div class="form-group">
+        <input type="text" id="name" name="name" placeholder="Nome" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" name="email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="phone" name="phone" placeholder="Telefono (facoltativo)" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <input type="text" id="sport" name="sport" placeholder="Sport / disciplina">
+      </div>
+      <div class="form-group">
+        <textarea id="message" name="message" placeholder="Messaggio" rows="4"></textarea>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="privacy" name="privacy" required>
+        <label for="privacy">Ho letto e accetto la <a href="#" style="color:var(--p);text-decoration:underline">informativa sulla privacy</a></label>
+      </div>
+      <button type="submit" class="btn-send"><i class="fas fa-paper-plane" aria-hidden="true"></i> Invia mail</button>
+      <p class="contact-form-note">Si aprirà il tuo programma email per completare l’invio.</p>
+      <div id="form-status" class="form-status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <p class="f-tagline">La tua storia merita <span>il palcoscenico giusto</span></p>
+      <a class="footer-privacy-link" href="#">Privacy Policy</a>
+      <p>Una vetrina digitale pensata per trasformare il tuo talento in opportunità concrete con gli sponsor.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigazione</h4>
+      <a href="index.html#why">Perché funziona</a>
+      <a href="index.html#projects">Progetti</a>
+      <a href="servizi.html">Servizi</a>
+    </div>
+    <div class="f-col">
+      <h4>Partner</h4>
+      <a class="partner-link" href="https://www.adattivia.it" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito Adattivia">
+        <img src="images/adattivia.png" alt="Adattivia" loading="lazy">
+      </a>
+    </div>
+    <div class="f-col">
+      <h4>Contatti</h4>
+      <div class="footer-contact-list">
+        <a href="tel:+393802192386"><i class="fas fa-phone" aria-hidden="true"></i><span>+39 380 219 2386</span></a>
+        <a href="tel:+34625273257"><i class="fas fa-phone" aria-hidden="true"></i><span>+34 625 273 257</span></a>
+        <a href="tel:+393519508771"><i class="fas fa-phone" aria-hidden="true"></i><span>+39 351 950 8771</span></a>
+        <a href="mailto:switchup.gass@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i><span>switchup.gass@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2026 SWITCH UP. Your sport. Your brand. Your next level.</span>
+    <span class="f-copy">Powered by <a href="https://www.adattivia.it" target="_blank" rel="noopener" style="color:var(--p)">Adattivia</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>80),{passive:true});
+</script>
+<script>
+(()=> {
+  const menuToggle=document.querySelector('.mobile-menu-toggle');
+  const menu=document.getElementById('primary-navigation');
+  const closeMenu=()=>{if(menuToggle&&menu){menuToggle.setAttribute('aria-expanded','false');menu.classList.remove('open')}};
+  menuToggle?.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menu?.classList.toggle('open',open)});
+  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+  document.addEventListener('click',event=>{if(!document.getElementById('nav')?.contains(event.target))closeMenu()});
+  const modal=document.getElementById('contact-modal');
+  const form=document.getElementById('contact-form');
+  if(!modal||!form)return;
+  const status=document.getElementById('form-status');
+  const open=()=>{closeMenu();modal.classList.add('open');form.reset();status.textContent='';document.getElementById('name').focus()};
+  const close=()=>modal.classList.remove('open');
+  document.querySelectorAll('[data-open-contact]').forEach(button=>button.addEventListener('click',open));
+  modal.querySelector('.contact-close').addEventListener('click',close);
+  modal.addEventListener('click',event=>{if(event.target===modal)close()});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!document.getElementById('privacy').checked){status.textContent='Per continuare, accetta l’informativa sulla privacy.';status.classList.add('error');return}
+    const data=new FormData(form);
+    const subject=encodeURIComponent('Richiesta informazioni — SWITCH UP');
+    const body=encodeURIComponent('Nome: '+data.get('name')+'\\nEmail: '+data.get('email')+'\\nTelefono: '+(data.get('phone')||'Non indicato')+'\\nSport / disciplina: '+(data.get('sport')||'Non indicato')+'\\n\\nMessaggio:\\n'+(data.get('message')||''));
+    status.classList.remove('error','success');
+    status.textContent='Si aprirà il tuo programma email con il messaggio già compilato.';
+    window.location.href='mailto:switchup.gass@gmail.com?subject='+subject+'&body='+body;
+  });
+})();
+</script>
+<a class="whatsapp-float" aria-haspopup="true" href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp" title="Contattaci su WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<div class="wa-pick" id="wa-pick" hidden>
+  <p class="wa-pick-q"></p>
+  <a class="wa-pick-opt" data-wa="393802192386" target="_blank" rel="noopener noreferrer"></a>
+  <a class="wa-pick-opt" data-wa="34655277853" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<style>
+.wa-pick{position:fixed;right:24px;bottom:96px;z-index:1001;width:min(290px,calc(100vw - 32px));padding:16px;border-radius:16px;background:#0b0d12;border:1px solid rgba(173,222,0,.45);box-shadow:0 20px 50px rgba(0,0,0,.6);font-family:Inter,sans-serif}
+.wa-pick[hidden]{display:none}
+.wa-pick-q{margin:0 0 12px;color:#fff;font-weight:700;font-size:.95rem}
+.wa-pick-opt{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:.9rem;transition:border-color .2s,background .2s}
+.wa-pick-opt:hover,.wa-pick-opt:focus-visible{border-color:#25d366;background:rgba(37,211,102,.12)}
+.wa-pick-opt::before{content:'';width:9px;height:9px;border-radius:50%;background:#25d366;flex:none}
+.wa-pick-opt small{color:#9aa0ab;margin-left:auto}
+@media(max-width:560px){.wa-pick{right:16px;bottom:calc(86px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+(()=>{
+  // Nomi da mostrare accanto ai numeri (lascia '' per mostrare solo il numero)
+  const NAMES={'393802192386':'Marco','34655277853':'Andrea'};
+  const NUMS={'393802192386':'+39 380 219 2386','34655277853':'+34 655 277 853'};
+  const Q={it:'Con chi hai parlato?',es:'¿Con quién has hablado?',en:'Who have you been talking to?'};
+  const btn=document.querySelector('.whatsapp-float'),box=document.getElementById('wa-pick');
+  if(!btn||!box)return;
+  const fill=()=>{
+    const l=(document.documentElement.lang||'it').slice(0,2);
+    box.querySelector('.wa-pick-q').textContent=Q[l]||Q.it;
+    box.querySelectorAll('.wa-pick-opt').forEach(a=>{
+      const n=a.dataset.wa;a.href='https://wa.me/'+n;
+      a.innerHTML=NAMES[n]?NAMES[n]+'<small>'+NUMS[n]+'</small>':NUMS[n];
+    });
+  };
+  btn.addEventListener('click',e=>{e.preventDefault();fill();box.hidden=!box.hidden;});
+  box.addEventListener('click',e=>{if(e.target.closest('.wa-pick-opt'))box.hidden=true;});
+  document.addEventListener('click',e=>{if(!box.hidden&&!box.contains(e.target)&&!btn.contains(e.target))box.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});
+})();
+</script>
+<script src="switchup-motion.js?v=1"></script>
+</body>
+</html>

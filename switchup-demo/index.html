@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<!-- Build: 1728698400  2026-10-12T14:00:00Z -->
+<html lang="it">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SWITCH UP | I tuoi risultati meritano una vetrina professionale</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="https://switchup-agency.it/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://switchup-agency.it/images/favicon-512.png">
+<link rel="apple-touch-icon" href="https://switchup-agency.it/images/favicon-180.png">
+
+<style>
+
+/* ─── TOKENS ──────────────────────────────────── */
+:root{
+  --p:#ADDE00;
+  --p-lo:rgba(173,222,0,.08);
+  --p-stroke:.022em;
+  --ink:#06060A;
+  --ink2:#0D0D14;
+  --snow:#F2EFF8;
+  --dim:#7A7888;
+  --dim2:#B0AEBF;
+  --line:rgba(255,255,255,.07);
+  color-scheme:dark;
+  /* Final version - updated 2026-10-01 */
+}
+
+/* ─── RESET ───────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--snow);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+::selection{background:var(--p);color:#0a0a0a}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ─── KEYFRAMES ───────────────────────────────── */
+@keyframes fadeOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 60px rgba(173,222,0,.2)}50%{text-shadow:0 0 120px rgba(173,222,0,.5)}}
+@keyframes revealRight{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0% 0 0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes scanLine{0%{top:-10%}100%{top:110%}}
+
+/* ─── INTRO ───────────────────────────────────── */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.8rem;padding:2rem;
+  pointer-events:none;
+}
+#intro.out{animation:fadeOut .9s ease forwards}
+.intro-logo-wrap{
+  width:min(62vw,360px);
+  animation:fadeIn .7s ease .1s both;
+}
+.intro-logo-wrap img{width:100%;height:auto}
+.intro-divider{
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--p),transparent);
+  animation:lineGrow .7s ease .85s both;
+  width:min(62vw,360px);
+}
+.intro-payoff{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1rem,3vw,1.8rem);
+  font-weight:700;text-transform:uppercase;letter-spacing:.22em;
+  text-align:center;line-height:1;color:var(--dim2);
+  animation:rise .6s ease 1.3s both;
+}
+.intro-payoff strong{
+  display:block;margin-top:.3em;
+  color:var(--p);font-weight:900;font-style:italic;
+  font-size:1.4em;letter-spacing:.04em;
+}
+.intro-scan{
+  position:absolute;left:0;right:0;height:80px;
+  background:linear-gradient(to bottom,transparent,rgba(173,222,0,.08),transparent);
+  animation:scanLine 2.5s ease-in-out .5s infinite;pointer-events:none;
+}
+
+/* ─── NAV ─────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.2rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transition:background .4s,backdrop-filter .4s,padding .3s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.s{
+  background:rgba(6,6,10,.92);
+  backdrop-filter:blur(24px);
+  border-color:rgba(173,222,0,.14);
+  padding:.85rem 2.5rem;
+}
+.nav-logo{display:inline-flex;align-items:center;transition:opacity .2s}
+.nav-logo:hover{opacity:.75}
+.nav-logo img{height:70px;width:auto;display:block;object-fit:contain;transition:height .3s}
+nav.s .nav-logo img{height:40px}
+.nav-links{display:flex;gap:1.8rem;align-items:center}
+.nav-links a{
+  font-size:.76rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim2);
+  position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:1px;background:var(--p);transition:width .3s;
+}
+.nav-links a:hover{color:var(--snow)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:.6rem 1.4rem;background:var(--p);color:#0a0a0a;
+  border:none;border-radius:3px;cursor:pointer;
+  font-size:.73rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(173,222,0,.2);
+  transition:box-shadow .25s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.nav-cta::after{
+  content:'';position:absolute;top:0;bottom:0;
+  left:-100%;width:60%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  animation:shimmer 3s ease 5s infinite;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(173,222,0,.4)}
+
+.nav-cta-mobile,.mobile-menu-toggle{display:none}
+@media(max-width:680px){
+  nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem;padding:.55rem .75rem}
+  nav.s{padding:.45rem .75rem}
+  .nav-logo{min-width:0}
+  .nav-logo img{height:28px;width:auto}
+  .nav-cta-mobile{display:inline-flex;justify-content:center;white-space:nowrap;padding:.48rem .62rem;font-size:.6rem;letter-spacing:.07em}
+  .mobile-menu-toggle{display:flex;width:36px;height:36px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.035);cursor:pointer}
+  .mobile-menu-toggle span{width:16px;height:2px;border-radius:2px;background:var(--snow);transition:transform .2s,opacity .2s}
+  .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:.75rem;right:.75rem;z-index:1001;flex-direction:column;align-items:stretch;gap:.2rem;padding:.65rem;border:1px solid rgba(173,222,0,.22);border-radius:12px;background:rgba(7,8,12,.98);backdrop-filter:blur(18px);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+  .nav-links.open{display:flex}
+  .nav-links a:not(.nav-cta){display:flex;padding:.72rem .8rem;border-radius:6px;font-size:.78rem}
+  .nav-links a:hover{background:rgba(255,255,255,.055)}
+  .nav-links .nav-cta-desktop{display:none}
+  .nav-links .lang-sw{margin:.35rem 0 0;padding:.55rem .75rem 0;border-top:1px solid rgba(255,255,255,.1);gap:.45rem}
+  .nav-links .lang-btn{min-width:40px;padding:.48rem .6rem}
+  .projects-inner,.proj-row,.proj-thumb,.card-img,.service-grid{min-width:0;max-width:100%}
+  .service-grid{grid-template-columns:minmax(0,1fr)}
+  .service-grid>.serv-card:nth-child(n){grid-column:auto!important}
+  .proj-thumb{width:100%;aspect-ratio:16/9}
+  .proj-thumb img{width:100%;height:100%;object-fit:contain}
+  .pilots-img{height:min(120vw,460px);min-height:280px}
+  .pilots-img img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .card-img{padding:2rem 1.25rem}
+  .card-img .biz-card{max-width:440px}
+  .hero-actions{width:100%;gap:.75rem;justify-content:center}
+  .hero-actions>*{max-width:100%;justify-content:center}
+}
+
+@media(max-width:900px){
+  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-grid>.serv-card:nth-child(n){grid-column:auto!important}
+}
+
+/* ─── LANG SWITCHER ───────────────────────────── */
+.lang-sw{display:flex;gap:.3rem;align-items:center;margin-left:.5rem}
+.lang-btn{
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  padding:.3rem .55rem;border-radius:3px;cursor:pointer;
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  color:var(--dim);transition:all .2s;
+}
+.lang-btn:hover{border-color:var(--p);color:var(--p)}
+.lang-btn.active{background:var(--p);border-color:var(--p);color:#0a0a0a}
+
+/* ─── HERO ────────────────────────────────────── */
+.hero{
+  min-height:100svh;
+  display:grid;grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  position:relative;overflow:hidden;
+  padding:0 2.5rem;gap:0;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 5% 50%,rgba(173,222,0,.07),transparent 65%),
+    radial-gradient(ellipse 40% 50% at 95% 80%,rgba(173,222,0,.04),transparent 60%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(173,222,0,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(173,222,0,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 20% 50%,rgba(0,0,0,.5),transparent);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:1;
+  padding:7rem 2.5rem 5rem;max-width:900px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--p);margin-bottom:2.5rem;
+  opacity:0;animation:rise .5s ease .2s both;
+}
+.hero-badge::before{
+  content:'';width:5px;height:5px;background:var(--p);
+  border-radius:50%;box-shadow:0 0 8px var(--p);
+  animation:pulse 2s ease infinite;
+}
+.hero-h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.4rem,6.6vw,7.5rem);
+  font-weight:900;line-height:.86;
+  text-transform:uppercase;letter-spacing:.01em;
+  margin-bottom:2.8rem;
+}
+.hero-h1 em{
+  color:transparent;
+  -webkit-text-stroke:var(--p-stroke) var(--p);
+  font-style:italic;
+}
+.hero-h1 .line:nth-child(4){transition-delay:.34s}
+.hero-h1 .line{
+  display:block;
+  opacity:0;transform:translateY(70px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);
+}
+.hero-h1 .line.v{opacity:1;transform:translateY(0)}
+.hero-h1 .line:nth-child(2){transition-delay:.1s}
+.hero-h1 .line:nth-child(3){transition-delay:.22s}
+.hero-h1 .accent{
+  color:transparent;
+  -webkit-text-stroke:var(--p-stroke) var(--p);
+  font-style:italic;
+}
+.hero-sub{
+  font-size:clamp(.95rem,1.4vw,1.05rem);color:var(--dim2);
+  max-width:480px;line-height:1.8;font-weight:300;
+  margin-bottom:3rem;
+  border-left:2px solid var(--p);padding-left:1.2rem;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .8s ease .5s,transform .8s ease .5s;
+}
+.hero-sub.v{opacity:1;transform:translateY(0)}
+.hero-sub strong{color:var(--snow);font-weight:500}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .8s ease .7s,transform .8s ease .7s;
+}
+.hero-actions.v{opacity:1;transform:translateY(0)}
+.hero-photo{
+  position:relative;z-index:1;
+  align-self:stretch;overflow:hidden;
+  clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);
+  background-image:url('images/foto-end-hero.webp');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.hero-photo img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 15%;
+  filter:brightness(.75) saturate(.85);
+  transition:transform 8s ease;
+  transform:scale(1.05);
+}
+.hero-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--ink) 0%,transparent 30%),
+    linear-gradient(to top,rgba(6,6,10,.5) 0%,transparent 40%);
+}
+.hero-scroll{
+  position:absolute;left:2.5rem;bottom:2.5rem;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  animation:bob 2.5s ease-in-out infinite;
+}
+.scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--p),transparent)}
+.btn-fire{
+  display:inline-flex;align-items:center;gap:.7rem;
+  padding:1rem 2.4rem;background:var(--p);color:#0a0a0a;
+  border-radius:3px;font-weight:800;font-size:.83rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 8px 32px rgba(173,222,0,.25);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.btn-fire::before{
+  content:'';position:absolute;
+  top:-80%;bottom:-80%;left:-40%;width:18%;
+  transform:rotate(20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  transition:left .55s;
+}
+.btn-fire:hover::before{left:140%}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(173,222,0,.45)}
+.btn-line{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:1rem 2rem;color:var(--snow);
+  border:1px solid rgba(255,255,255,.16);border-radius:3px;
+  font-weight:500;font-size:.83rem;letter-spacing:.06em;
+  transition:border-color .25s,color .25s,background .25s;
+}
+.btn-line:hover{border-color:rgba(173,222,0,.5);color:var(--p);background:rgba(173,222,0,.06)}
+
+/* ─── SERVICES CTA ────────────────────────────── */
+.services-cta{padding:5rem 2.5rem;text-align:center;background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);border-top:1px solid var(--line)}
+.services-cta-inner{max-width:1200px;margin:0 auto}
+.btn-services{display:inline-block;padding:1.2rem 3.5rem;border:2px solid var(--p);color:var(--p);background:transparent;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;border-radius:3px;transition:all .3s ease;text-decoration:none;cursor:pointer}
+.btn-services:hover{background:var(--p);color:#0a0a0a;box-shadow:0 10px 40px rgba(173,222,0,.3)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:7rem 2rem 5rem}
+  .hero-photo{display:none}
+  .hero-content{max-width:100%}
+  .end-hero{background-attachment:scroll}
+}
+
+/* ─── SHARED SECTION LABEL ────────────────────── */
+.s-tag{
+  font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--p);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;
+}
+.s-tag::before{content:'';width:24px;height:1px;background:var(--p)}
+
+/* ─── STATEMENT ───────────────────────────────── */
+.statement{
+  padding:9rem 2.5rem;border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.statement::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 65% at 50% 55%,rgba(173,222,0,.05),transparent 68%);
+  pointer-events:none;
+}
+.statement-inner{max-width:1100px;margin:0 auto;position:relative}
+.statement-h{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3rem,7vw,6.5rem);font-weight:900;
+  line-height:.9;text-transform:uppercase;margin-bottom:3.5rem;
+}
+.statement-h .lo{
+  color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);font-style:italic;
+}
+.statement-cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.statement-cols p{color:var(--dim2);font-size:1rem;line-height:1.85}
+.statement-cols p strong{color:var(--snow);font-weight:600}
+@media(max-width:768px){.statement-cols{grid-template-columns:1fr;gap:1.5rem}}
+
+/* ─── PILOTS STRIP ─────────────────────────────── */
+.pilots-strip{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:68vh;border-top:1px solid var(--line);
+}
+.pilots-img{position:relative}
+.pilots-img img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  transition:transform 1.2s cubic-bezier(.16,1,.3,1);
+  filter:brightness(.8) saturate(.85);
+}
+.pilots-img:hover img{transform:scale(1.04)}
+.pilots-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 40%,rgba(6,6,10,.9) 100%);
+}
+.pilots-names{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem;background:radial-gradient(circle at 20% 30%,rgba(173,222,0,.12),transparent 60%),var(--ink);
+}
+.pilots-names .pn-kicker{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--p);margin-bottom:1.6rem}
+.pilots-names .pn-name{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:clamp(3.2rem,7vw,6.5rem);line-height:.88;color:var(--snow);
+}
+.pilots-names .pn-amp{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;
+  font-size:clamp(2.4rem,5vw,4.5rem);line-height:1;color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);margin:.3rem 0
+}
+.pilots-names .pn-role{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim2);font-size:1rem;line-height:1.6;max-width:26rem}
+.pilots-names .pn-role b{color:var(--snow)}
+.pilots-text{
+  background:var(--ink2);display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem;border-left:1px solid var(--line);
+}
+.pilots-text h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;line-height:.9;margin-bottom:2rem;
+}
+.pilots-text h2 em{
+  color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);
+  font-style:italic;display:block;
+}
+.pilots-text p{color:var(--dim2);font-size:.97rem;line-height:1.8;margin-bottom:1.2rem}
+.pilots-text p strong{color:var(--snow);font-weight:600}
+.pilots-stat{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:2.8rem;border-top:1px solid var(--line);padding-top:2.5rem;
+}
+.p-stat .n{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:3.2rem;font-weight:900;
+  color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);
+  line-height:1;
+}
+.p-stat:hover .n{color:var(--p);-webkit-text-stroke:0}
+.p-stat .l{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:.4rem;line-height:1.4}
+@media(max-width:900px){
+  .pilots-strip{grid-template-columns:1fr}
+  .pilots-text{border-left:none;border-top:1px solid var(--line);padding:3.5rem 2.5rem}
+  .pilots-img{min-height:55vw}
+  .pilots-names{padding:3.5rem 2.5rem}
+  .pilots-img::after{background:linear-gradient(to top,rgba(6,6,10,.7),transparent)}
+}
+
+.mini-pillars{margin-top:.6rem;border-top:1px solid var(--line)}
+.mp{display:grid;grid-template-columns:52px 1fr;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
+.mp:hover{padding-left:.5rem}
+.mp .pn{
+  font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:.02em var(--p);
+}
+.mp h3{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;
+  text-transform:uppercase;line-height:1;margin-bottom:.35rem;
+}
+.pilots-text .mp p{font-size:.86rem;line-height:1.6;margin:0}
+.pilots-text .pilots-stat{margin-top:2rem;padding-top:2rem}
+
+/* ─── WHY: cosa compra uno sponsor ─────────────── */
+.why{
+  padding:8rem 2.5rem;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--ink),var(--ink2));
+  position:relative;overflow:hidden;
+}
+.why::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(173,222,0,.06),transparent 70%);
+}
+.why-inner{max-width:1200px;margin:0 auto;position:relative}
+.why-h{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.6rem,6vw,5.2rem);font-weight:900;
+  text-transform:uppercase;line-height:.92;margin-bottom:4.5rem;max-width:950px;
+}
+.why-h .lo{display:block;color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);font-style:italic}
+.flow{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;gap:1rem;margin-bottom:5rem;
+}
+.flow-node{
+  border:1px solid var(--line);border-radius:12px;
+  padding:2rem 1.4rem;text-align:center;background:rgba(255,255,255,.015);
+  transition:transform .35s,border-color .35s;
+}
+.flow-node:hover{transform:translateY(-4px);border-color:rgba(173,222,0,.35)}
+.flow-node i{font-size:1.6rem;color:var(--dim2);margin-bottom:1rem;display:block}
+.flow-node b{
+  display:block;font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.5rem,2.4vw,2rem);font-weight:900;text-transform:uppercase;line-height:1;
+}
+.flow-node small{
+  display:block;margin-top:.5rem;font-size:.66rem;color:var(--dim);
+  letter-spacing:.18em;text-transform:uppercase;
+}
+.flow-node.main{
+  border-color:var(--p);background:var(--p-lo);
+  box-shadow:0 0 60px rgba(173,222,0,.14);
+  animation:glowBox 3.5s ease-in-out infinite;
+}
+.flow-node.main i,.flow-node.main b{color:var(--p)}
+@keyframes glowBox{0%,100%{box-shadow:0 0 40px rgba(173,222,0,.1)}50%{box-shadow:0 0 80px rgba(173,222,0,.24)}}
+.flow-arrow{width:clamp(40px,7vw,110px);height:2px;background:rgba(173,222,0,.15);position:relative}
+.flow-arrow::before{
+  content:'';position:absolute;inset:0;background:var(--p);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .9s cubic-bezier(.16,1,.3,1) .4s;
+}
+.flow-arrow.a2::before{transition-delay:1.1s}
+.flow-arrow::after{
+  content:'';position:absolute;right:-1px;top:50%;width:10px;height:10px;
+  border-top:2px solid var(--p);border-right:2px solid var(--p);
+  transform:translateY(-50%) rotate(45deg);opacity:0;transition:opacity .3s 1.2s;
+}
+.flow-arrow.a2::after{transition-delay:1.9s}
+.flow.in .flow-arrow::before{transform:scaleX(1)}
+.flow.in .flow-arrow::after{opacity:1}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.value{
+  position:relative;padding:2.4rem 1.8rem 2.1rem;
+  border:1px solid var(--line);border-radius:12px;background:var(--ink);
+  overflow:hidden;transition:transform .35s,border-color .35s,background .35s;
+}
+.value::before{
+  content:'';position:absolute;left:0;top:0;height:3px;width:0;
+  background:var(--p);transition:width .5s cubic-bezier(.16,1,.3,1);
+}
+.value:hover{transform:translateY(-6px);border-color:rgba(173,222,0,.35);background:rgba(173,222,0,.03)}
+.value:hover::before{width:100%}
+.value .v-n{
+  position:absolute;right:1.2rem;top:.5rem;
+  font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:.02em rgba(173,222,0,.2);
+}
+.value i{font-size:1.5rem;color:var(--p);margin-bottom:1.4rem;display:block}
+.value h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.9rem;font-weight:900;text-transform:uppercase;margin-bottom:.6rem;line-height:1;
+}
+.value p{color:var(--dim2);font-size:.88rem;line-height:1.65}
+.why-close{
+  margin-top:4.5rem;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:800;text-transform:uppercase;line-height:1.1;
+}
+.why-close span{color:var(--p)}
+@media(max-width:900px){.values{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .why{padding:6rem 1.5rem}
+  .flow{grid-template-columns:1fr;gap:.6rem}
+  .flow-arrow{width:2px;height:40px;justify-self:center}
+  .flow-arrow::before{transform:scaleY(0);transform-origin:top}
+  .flow.in .flow-arrow::before{transform:scaleY(1)}
+  .flow-arrow::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
+}
+@media(max-width:520px){.values{grid-template-columns:1fr}}
+
+/* ─── PILLARS (chi siamo) ─────────────────────── */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.pillar{position:relative;padding-top:2.2rem;border-top:1px solid var(--line)}
+.pillar::before{
+  content:'';position:absolute;left:0;top:-1px;height:2px;width:0;
+  background:var(--p);transition:width 1s cubic-bezier(.16,1,.3,1) .3s;
+}
+.pillar.in::before{width:70px}
+.pillar .pn{
+  font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:.02em var(--p);margin-bottom:1rem;
+}
+.pillar h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:2rem;font-weight:900;text-transform:uppercase;line-height:.95;margin-bottom:.9rem;
+}
+.pillar p{color:var(--dim2);font-size:.95rem;line-height:1.75}
+.pillar p strong{color:var(--snow);font-weight:600}
+@media(max-width:800px){.pillars{grid-template-columns:1fr;gap:2rem}}
+
+/* ─── PROJECTS — ab39.it style ────────────────── */
+.projects{
+  padding:8rem 2.5rem;
+  border-top:1px solid var(--line);
+}
+.projects-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3.5rem)}
+.projects-top{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;gap:2rem;flex-wrap:wrap;
+  grid-column:1 / -1;
+}
+.projects-top h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.8rem,6vw,4.8rem);
+  font-weight:900;text-transform:uppercase;line-height:.9;
+}
+.projects-top p{color:var(--dim2);font-size:.9rem;max-width:320px;line-height:1.7}
+.projects-top p.quote{font-style:italic;color:var(--snow);font-size:.95rem;letter-spacing:.03em;font-weight:300;max-width:480px}
+
+/* each project row */
+.proj-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(1rem,2vw,1.5rem);
+  align-items:start;
+  padding:clamp(1.5rem,3vw,2rem);
+  border-bottom:none;
+  border:1px solid var(--line);
+  border-radius:8px;
+  text-decoration:none;color:inherit;
+  position:relative;
+  transition:background .3s;border-radius:6px;
+  overflow:hidden;
+}
+.proj-row::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--p);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.proj-row:hover::before{transform:scaleX(1)}
+.proj-row:hover{background:rgba(173,222,0,.03)}
+.proj-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(60px,7vw,108px);
+  font-weight:900;line-height:.84;
+  letter-spacing:-.02em;
+  color:transparent;
+  -webkit-text-stroke:.022em rgba(173,222,0,.28);
+  transition:-webkit-text-stroke .4s,color .4s;
+  padding-top:.05em;
+}
+.proj-row:hover .proj-num{
+  color:var(--p);
+  -webkit-text-stroke:0;
+}
+.proj-info{padding-top:.2em}
+.proj-cat{
+  font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--p);margin-bottom:.5rem;
+}
+.proj-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:900;text-transform:uppercase;
+  line-height:.95;margin-bottom:.8rem;letter-spacing:-.01em;
+}
+.proj-desc{
+  color:var(--dim2);font-size:.86rem;line-height:1.65;max-width:38em;
+  padding-left:16px;border-left:2px solid var(--p);
+}
+.proj-thumb{
+  position:relative;overflow:hidden;
+  border-radius:8px;aspect-ratio:2/1;
+  border:1px solid var(--line);
+  align-self:center;
+  opacity:.55;transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1);
+}
+.proj-row:hover .proj-thumb{opacity:1;transform:scale(1.03)}
+.proj-thumb img{
+  width:100%;height:100%;object-fit:cover;object-position:center center;
+  filter:brightness(.75) saturate(.8);
+  transition:filter .4s;
+}
+.proj-row:hover .proj-thumb img{filter:brightness(.9) saturate(1)}
+.proj-thumb-link{
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:flex-start;
+  padding:.8rem;
+  opacity:0;transition:opacity .3s;
+}
+.proj-thumb-fallback{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
+  background:radial-gradient(ellipse at 50% 30%,rgba(173,222,0,.1),transparent 70%),var(--ink2);
+}
+.proj-thumb-fallback i{font-size:1.6rem;color:var(--p);opacity:.85}
+.proj-thumb-fallback span{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:1.1rem;letter-spacing:.04em;color:var(--dim2);text-transform:uppercase;
+}
+.proj-row:hover .proj-thumb-link{opacity:1}
+.proj-row.add{grid-column:1 / -1;grid-template-columns:1fr auto;align-items:center;justify-content:space-between;border-radius:8px}
+.proj-thumb-link span{
+  font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--p);padding:.3rem .7rem;
+  background:rgba(6,6,10,.75);border-radius:3px;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+@media(max-width:900px){
+  .projects-inner{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .projects-inner{grid-template-columns:1fr}
+}
+
+/* last row — CTA row */
+.proj-row.add{
+  grid-template-columns:1fr;
+  border-bottom:none;border:1px dashed rgba(173,222,0,.2);
+  border-radius:10px;margin-top:1.2rem;padding:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;
+}
+.proj-row.add::before{display:none}
+.proj-row.add:hover{background:rgba(173,222,0,.04);border-color:rgba(173,222,0,.4)}
+.proj-row.add .add-text{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;text-transform:uppercase;color:var(--dim)}
+
+/* ─── PROCESS ─────────────────────────────────── */
+.process{
+  position:relative;overflow:hidden;
+  padding:8rem 2.5rem;
+  border-top:1px solid var(--line);
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 0%,rgba(173,222,0,.055),transparent 72%),
+    var(--ink2);
+}
+.process-inner{max-width:1200px;margin:0 auto;position:relative}
+.process-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:2rem;margin-bottom:3rem;
+}
+.process h2{
+  max-width:760px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.8rem,5.5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;line-height:.9;
+}
+.process-note{
+  max-width:280px;margin-bottom:.35rem;
+  padding:.25rem 0 .25rem 1rem;
+  border-left:2px solid var(--p);
+  color:var(--dim2);font-size:.9rem;line-height:1.7;
+}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.step{
+  min-height:340px;padding:2rem;
+  display:flex;flex-direction:column;align-items:flex-start;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.step::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--p),rgba(173,222,0,.08));
+  transform:scaleX(.28);transform-origin:left;transition:transform .4s;
+}
+.step:hover{transform:translateY(-4px);border-color:rgba(173,222,0,.32);background:rgba(173,222,0,.035)}
+.step:hover::before{transform:scaleX(1)}
+.step-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:2.4rem}
+.step-n{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3.5rem,5vw,4.8rem);font-weight:900;line-height:.82;
+  color:rgba(173,222,0,.2);transition:color .3s;
+}
+.step:hover .step-n{color:var(--p)}
+.step-icon{
+  width:3.2rem;height:3.2rem;display:grid;place-items:center;
+  border:1px solid rgba(173,222,0,.3);border-radius:.9rem;
+  background:rgba(173,222,0,.08);color:var(--p);font-size:1.1rem;
+}
+.step h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.35rem,2vw,1.7rem);font-weight:800;
+  text-transform:uppercase;line-height:1.05;margin-bottom:.8rem;
+}
+.step p{color:var(--dim2);font-size:.9rem;line-height:1.75}
+@media(max-width:850px){
+  .process{padding:6rem 2rem}
+  .process-heading{align-items:flex-start;flex-direction:column;gap:1.2rem}
+  .process-note{max-width:480px}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0}
+  .step-top{margin-bottom:1.6rem}
+}
+@media(max-width:560px){.process{padding:5rem 1.25rem}.step{padding:1.5rem}}
+@media(prefers-reduced-motion:reduce){.step,.step::before,.step-n{transition:none}}
+
+/* ─── SERVICE (replaces pricing) ─────────────── */
+
+.service{
+  padding:8rem 2.5rem;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);
+}
+.service-inner{max-width:1200px;margin:0 auto}
+.service h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.8rem,5.5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;line-height:.9;margin-bottom:.8rem;
+}
+.service-lead{
+  color:var(--dim2);font-size:.98rem;line-height:1.75;
+  max-width:600px;margin-bottom:4.5rem;
+  border-left:2px solid var(--p);padding-left:1.2rem;
+}
+.service-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;
+}
+.serv-card:nth-child(1){grid-column:1/3}
+.serv-card:nth-child(2){grid-column:3/5}
+.serv-card:nth-child(3){grid-column:5/7}
+.serv-card:nth-child(4){grid-column:2/4}
+.serv-card:nth-child(5){grid-column:4/6}
+@media(max-width:900px){.service-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.service-grid{grid-template-columns:1fr}}
+.serv-card{
+  padding:2.4rem 2rem;border-radius:10px;
+  border:1px solid rgba(173,222,0,.1);
+  background:rgba(255,255,255,.018);
+  position:relative;overflow:hidden;
+  transition:border-color .35s,transform .35s,background .35s;
+}
+.serv-card:hover{border-color:rgba(173,222,0,.32);transform:translateY(-6px);background:rgba(173,222,0,.04)}
+.serv-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--p);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.serv-card:hover::after{transform:scaleX(1)}
+.serv-icon{
+  width:44px;height:44px;margin-bottom:1.6rem;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(173,222,0,.25);border-radius:8px;
+  color:var(--p);font-size:1.1rem;
+  transition:background .25s,border-color .25s;
+}
+.serv-card:hover .serv-icon{background:rgba(173,222,0,.1);border-color:var(--p)}
+.serv-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.45rem;font-weight:800;text-transform:uppercase;margin-bottom:.6rem;
+}
+.serv-card p{color:var(--dim2);font-size:.87rem;line-height:1.65}
+
+/* ─── LOGO FEATURE ─────────────────────────────── */
+.logo-section{
+  padding:7rem 2.5rem;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2rem;
+  background:radial-gradient(ellipse 65% 80% at 50% 50%,rgba(173,222,0,.05),transparent 70%),var(--ink);
+  position:relative;overflow:hidden;
+}
+.logo-bg-text{
+  position:absolute;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(5rem,13vw,10rem);font-weight:900;text-transform:uppercase;
+  white-space:nowrap;letter-spacing:.02em;
+  color:rgba(255,255,255,.018);pointer-events:none;
+}
+.logo-section-card{
+  position:relative;z-index:1;
+  animation:float 7s ease-in-out infinite;
+}
+.logo-section-card img{
+  width:min(55vw,440px);height:auto;display:block;
+  filter:drop-shadow(0 0 40px rgba(173,222,0,.15));
+}
+.logo-payoff{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.1rem,2.2vw,1.8rem);
+  font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim2);text-align:center;position:relative;z-index:1;
+}
+.logo-payoff span{color:var(--p)}
+
+/* ─── SOCIAL MEDIA MANAGEMENT ──────────────────── */
+.social-mgmt{
+  padding:8rem 2.5rem;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%);
+  position:relative;overflow:hidden;
+}
+.social-mgmt::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(173,222,0,.04),transparent 70%);
+}
+.social-inner{max-width:1200px;margin:0 auto;position:relative}
+.social-mgmt h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.6rem,6vw,5.2rem);font-weight:900;
+  text-transform:uppercase;line-height:.92;margin-bottom:2rem;
+}
+.social-lead{color:var(--dim2);font-size:1rem;line-height:1.85;max-width:700px;margin-bottom:4rem;border-left:2px solid var(--p);padding-left:1.2rem}
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.social-card{
+  padding:2rem;border-radius:12px;
+  border:1px solid rgba(173,222,0,.15);background:rgba(255,255,255,.01);
+  text-align:center;transition:transform .35s,border-color .35s,background .35s;
+}
+.social-card:hover{transform:translateY(-8px);border-color:rgba(173,222,0,.35);background:rgba(173,222,0,.04)}
+.social-card i{font-size:2.2rem;color:var(--p);margin-bottom:1rem;display:block}
+.social-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.4rem;font-weight:800;text-transform:uppercase;margin-bottom:.8rem;line-height:1.1;
+}
+.social-card p{color:var(--dim2);font-size:.88rem;line-height:1.65}
+@media(max-width:900px){.social-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.social-grid{grid-template-columns:1fr}}
+
+/* ─── BUSINESS CARD ────────────────────────────── */
+.card-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:56vh;border-top:1px solid var(--line);
+}
+.card-img{
+  background:var(--ink2);
+  display:flex;align-items:center;justify-content:center;padding:4rem;
+  position:relative;overflow:hidden;
+}
+.card-img::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(173,222,0,.07),transparent 70%);
+}
+.card-img .biz-card{
+  width:100%;max-width:440px;aspect-ratio:1.75;
+  display:flex;align-items:center;justify-content:center;padding:12%;
+  background:linear-gradient(135deg,#16181d,#0b0c0f);
+  border-radius:14px;
+  box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(173,222,0,.1);
+  transition:transform .7s cubic-bezier(.16,1,.3,1),box-shadow .4s;
+  position:relative;z-index:1;
+}
+.card-img .biz-card img{width:100%;height:auto;display:block}
+.card-img:hover .biz-card{
+  transform:scale(1.05) rotate(-2deg);
+  box-shadow:0 60px 100px rgba(0,0,0,.7),0 0 0 1px rgba(173,222,0,.3),0 0 50px rgba(173,222,0,.12);
+}
+.card-text{
+  padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--line);
+}
+.card-text h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.2rem,4.5vw,4rem);font-weight:900;
+  text-transform:uppercase;line-height:.9;margin-bottom:1.8rem;
+}
+.card-text h2 span{
+  color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);
+  font-style:italic;display:block;
+}
+.card-text p{color:var(--dim2);font-size:.95rem;line-height:1.8;margin-bottom:1.2rem}
+.card-text p strong{color:var(--snow);font-weight:600}
+@media(max-width:900px){
+  .card-section{grid-template-columns:1fr}
+  .card-text{border-left:none;border-top:1px solid var(--line);padding:3.5rem 2.5rem}
+  .card-img{padding:3rem 2rem}
+}
+
+/* ─── CLOSING ─────────────────────────────────── */
+.closing{
+  position:relative;min-height:80vh;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;border-top:1px solid var(--line);
+}
+.closing-bg{
+  position:absolute;inset:0;z-index:0;
+  background-image:url('images/foto-home.webp');
+  background-size:cover;background-position:center 18%;
+}
+.closing-ov{
+  position:absolute;inset:0;z-index:1;
+  background:rgba(6,6,10,.88);
+}
+.closing-glow{
+  position:absolute;inset:0;z-index:2;
+  background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(173,222,0,.05),transparent 70%);
+  pointer-events:none;
+}
+.closing-content{position:relative;z-index:3;padding:6rem 2rem;max-width:950px}
+.closing-tag{
+  font-size:.62rem;font-weight:700;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--p);display:block;margin-bottom:2.2rem;
+}
+.closing h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3.5rem,9vw,9.5rem);
+  font-weight:900;text-transform:uppercase;
+  line-height:.86;margin-bottom:3.5rem;
+  animation:glowPulse 5s ease-in-out infinite;
+}
+.closing h2 em{
+  color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);
+  font-style:italic;display:block;
+}
+
+/* ─── SWAP: hero a foto piena / closing diviso ── */
+.top-hero{min-height:100svh;border-top:none}
+.top-hero .closing-bg{background-position:center 0%}
+.top-hero .closing-ov{background:linear-gradient(180deg,rgba(6,6,10,.62) 0%,rgba(6,6,10,.78) 55%,var(--ink) 100%)}
+.top-hero .closing-content{padding:8rem 1.5rem 9rem;max-width:1200px}
+.top-hero .hero-h1{animation:none}
+.top-hero .hero-sub{margin-left:auto;margin-right:auto;border-left:none;padding-left:0;max-width:560px}
+.top-hero .hero-actions{justify-content:center}
+.top-hero .hero-scroll{left:0;right:0;margin:0 auto;width:max-content;z-index:3}
+.end-hero{
+  min-height:85vh;
+  background-image:
+    linear-gradient(to right,rgba(6,6,10,.92) 0%,rgba(6,6,10,.85) 50%,rgba(6,6,10,.7) 100%),
+    url('images/foto-end-hero.webp');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-attachment:scroll;
+  position:relative;
+}
+.end-hero .hero-photo{display:none}
+.end-hero h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.6rem,6.2vw,7rem);
+  font-weight:900;text-transform:uppercase;line-height:.86;margin-bottom:3rem;
+  animation:glowPulse 5s ease-in-out infinite;
+}
+.end-hero h2 em{color:transparent;-webkit-text-stroke:var(--p-stroke) var(--p);font-style:italic;display:block}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* FOOTER — layout condiviso con la pagina Servizi */
+footer{
+  position:relative;overflow:hidden;
+  padding:clamp(3.5rem,7vw,6rem) 2.5rem 1.5rem;
+  border-top:1px solid rgba(173,222,0,.2);
+  background:radial-gradient(ellipse 42% 70% at 8% 0%,rgba(173,222,0,.09),transparent 72%),linear-gradient(180deg,#09090E 0%,#030306 100%);
+}
+footer::before{
+  content:'';position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(173,222,0,.62) 18%,rgba(173,222,0,.12) 72%,transparent);
+  pointer-events:none;
+}
+.footer-inner{
+  position:relative;max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(135px,.62fr) minmax(185px,.78fr) minmax(205px,.9fr);
+  gap:clamp(2rem,6vw,6rem);padding-bottom:3.5rem;
+}
+.f-brand{align-self:start}
+.f-brand::before{
+  content:'SWITCH UP  /  DIGITAL PRESENCE';display:block;
+  margin-bottom:1.25rem;color:var(--p);
+  font-size:.62rem;font-weight:700;letter-spacing:.22em;
+}
+.f-tagline{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2rem,3.2vw,3rem);font-weight:800;line-height:.98;
+  letter-spacing:.005em;text-transform:uppercase;color:var(--snow);
+  max-width:390px;margin:0 0 1.25rem;
+}
+.f-tagline span{display:block;color:var(--p)}
+.footer-privacy-link{display:table;margin:-.65rem 0 1rem;color:var(--dim2);font-size:.78rem;transition:color .2s}
+.footer-privacy-link:hover{color:var(--p)}
+.f-brand p:not(.f-tagline){font-size:.9rem;color:var(--dim2);line-height:1.8;max-width:360px;margin:0}
+.f-col{padding-top:.3rem}
+.f-col h4{
+  display:flex;align-items:center;gap:.65rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--snow);margin-bottom:1.35rem;font-weight:700;
+}
+.f-col h4::before{content:'';width:1.1rem;height:1px;background:var(--p)}
+.f-col>a:not(.partner-link){
+  display:table;width:fit-content;font-size:.88rem;color:var(--dim2);
+  margin-bottom:.8rem;transition:color .2s,transform .2s;
+}
+.f-col>a:not(.partner-link):hover{color:var(--p);transform:translateX(4px)}
+.partner-link{
+  width:min(100%,250px);min-height:72px;padding:1rem 1.2rem;
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  display:flex!important;align-items:center;justify-content:flex-start;
+  margin:0 0 .9rem!important;
+  transition:border-color .25s,transform .25s,background .25s,box-shadow .25s!important;
+}
+.partner-link:hover{
+  border-color:rgba(173,222,0,.55);transform:translateY(-3px);
+  background:linear-gradient(135deg,rgba(173,222,0,.1),rgba(255,255,255,.02));
+  box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 28px rgba(173,222,0,.08);
+}
+.partner-link img{
+  display:block;max-width:185px;width:auto;height:auto;max-height:40px;
+  object-fit:contain;object-position:left center;
+}
+.partner-link img[alt="Adattivia"]{max-width:185px;max-height:38px}
+.partner-text-link{margin-top:.5rem!important}
+.footer-contact-list{display:grid;gap:.72rem}
+.footer-contact-list a{
+  display:flex!important;align-items:flex-start;gap:.65rem;width:auto!important;
+  margin:0!important;color:var(--dim2);font-size:.84rem;line-height:1.55;
+  overflow-wrap:anywhere;transition:color .2s,transform .2s;
+}
+.footer-contact-list a:hover{color:var(--p)!important;transform:translateX(3px)}
+.footer-contact-list i{width:1rem;flex:0 0 1rem;margin-top:.18rem;text-align:center;color:var(--p);font-size:.82rem}
+
+.footer-bottom{
+  position:relative;max-width:1200px;margin:0 auto;
+  padding:1.35rem 0 .25rem;border-top:1px solid rgba(255,255,255,.09);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;
+}
+.f-copy{font-size:.74rem;color:var(--dim);line-height:1.6}
+.f-copy a{transition:color .2s}
+.f-copy a:hover{color:#fff!important}
+@media(max-width:900px){
+.footer-inner{grid-template-columns:minmax(0,1.3fr) minmax(145px,.7fr);gap:2.75rem 3rem;padding-bottom:2.75rem}
+  .f-brand{grid-column:1/-1}
+}
+@media(max-width:560px){
+footer{padding:3.5rem 1.25rem 6.5rem}
+  .footer-inner{grid-template-columns:1fr;gap:2rem;padding-bottom:2.25rem}
+  .f-brand{grid-column:auto}
+  .f-tagline{font-size:2.25rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
+
+
+/* ─── SCROLL REVEAL ───────────────────────────── */
+.r{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.r.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}.d4{transition-delay:.36s}
+
+/* ─── CURSOR GLOW ─────────────────────────────── */
+#cursor-glow{
+  position:fixed;pointer-events:none;z-index:0;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(173,222,0,.055) 0%,transparent 70%);
+  transform:translate(-50%,-50%);will-change:transform;
+}
+
+/* ─── CONTACT MODAL ────────────────────────────── */
+.contact-modal{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .35s;background:rgba(0,0,0,0)}
+.contact-modal.open{pointer-events:auto;opacity:1;background:rgba(0,0,0,.4)}
+.contact-modal.open .contact-modal-content{transform:translateY(0)}
+.contact-modal-content{position:fixed;bottom:0;right:0;background:var(--ink2);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:2rem;width:360px;max-height:85vh;overflow-y:auto;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:10000}
+.contact-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--dim2);font-size:1.8rem;cursor:pointer;transition:color .2s;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.contact-close:hover{color:var(--p)}
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem}
+.form-group{display:flex;flex-direction:column}
+.form-group input,.form-group textarea{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;color:var(--snow);font-family:inherit;font-size:.9rem;transition:border-color .25s,background .25s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--dim)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--p);background:rgba(173,222,0,.06)}
+.form-group.checkbox{flex-direction:row;align-items:center;gap:.6rem;margin-top:.3rem}
+.form-group.checkbox input{margin:0;width:18px;height:18px;cursor:pointer}
+.form-group.checkbox label{font-size:.85rem;color:var(--dim2);cursor:pointer;margin:0}
+.form-group.checkbox label a{color:var(--p);text-decoration:underline}
+.btn-send{padding:.8rem 1.4rem;background:var(--p);color:#0a0a0a;border:none;border-radius:6px;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 16px rgba(173,222,0,.2);margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(173,222,0,.35)}
+.btn-send:active{transform:translateY(0)}
+.form-status{font-size:.8rem;text-align:center;margin-top:.6rem;min-height:20px;color:var(--dim);transition:color .3s}
+.form-status.success{color:#4ade80}
+.form-status.error{color:#f87171}
+@media(max-width:480px){.contact-modal-content{width:100%;max-width:100%;border-radius:16px 16px 0 0;padding:1.5rem}}
+
+/* Contact panel refinement */
+.contact-modal{background:rgba(4,5,10,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.contact-modal.open{background:rgba(4,5,10,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.contact-modal-content{
+  width:min(440px,calc(100vw - 2rem));right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  max-height:min(88svh,800px);padding:clamp(1.4rem,4vw,2.1rem);
+  border:1px solid rgba(173,222,0,.24);border-radius:18px;
+  background:radial-gradient(ellipse 90% 35% at 0 0,rgba(173,222,0,.09),transparent 72%),linear-gradient(155deg,#11121a 0%,#08090e 78%);
+  box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 38px rgba(173,222,0,.08),inset 0 1px rgba(255,255,255,.06);
+}
+.contact-modal-content::before{content:'';position:absolute;left:1.3rem;right:1.3rem;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(173,222,0,.8),rgba(104,125,255,.35),transparent)}
+.contact-modal-header{padding-right:2.2rem;margin-bottom:1.3rem}
+.contact-eyebrow{display:inline-block;margin-bottom:.55rem;color:var(--p);font-size:.62rem;font-weight:800;letter-spacing:.2em}
+.contact-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,6vw,2.2rem);font-weight:900;line-height:1;text-transform:uppercase;color:var(--snow)}
+.contact-modal-desc{margin-top:.55rem;color:var(--dim2);font-size:.84rem;line-height:1.55}
+.contact-close{top:.9rem;right:.9rem;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.04);font-size:1.4rem;width:36px;height:36px}
+.contact-form{gap:.8rem;margin-top:0}
+.form-group input,.form-group textarea{border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(255,255,255,.045);padding:.82rem .95rem;font-size:.88rem}
+.form-group input:hover,.form-group textarea:hover{border-color:rgba(173,222,0,.25)}
+.form-group textarea{min-height:112px;resize:vertical}
+.form-group.checkbox{align-items:flex-start}
+.form-group.checkbox input{accent-color:var(--p);margin-top:.12rem;flex:0 0 18px}
+.form-group.checkbox label{font-size:.78rem;line-height:1.5}
+.form-group.checkbox label a{color:var(--p)}
+.btn-send{min-height:48px;border-radius:9px;background:linear-gradient(110deg,#aede00,#c8f527);box-shadow:0 8px 24px rgba(173,222,0,.18)}
+.btn-send:hover{box-shadow:0 10px 30px rgba(173,222,0,.32)}
+.contact-form-note{font-size:.7rem;color:var(--dim);line-height:1.45;text-align:center;margin-top:-.4rem}
+@media(max-width:480px){.contact-modal-content{width:calc(100vw - 1rem);right:.5rem;bottom:.5rem;max-height:min(90svh,760px);border-radius:16px;padding:1.35rem}}
+@media(prefers-reduced-motion:reduce){.contact-modal-content,.contact-modal{transition:none}}
+
+@media(max-width:560px){
+  .logo-section{display:none}
+  .pilots-img{min-height:0;height:auto}
+  .pilots-img img{width:100%;height:auto;object-fit:contain}
+  /* Mobile: foto intera come apertura, testo disposto sotto senza sovrapposizioni */
+  .top-hero{
+    display:block;
+    min-height:0;
+    padding:0;
+    text-align:center;
+    background:var(--ink);
+  }
+  .top-hero .closing-bg{
+    inset:0 0 auto;
+    height:68vw;
+    background-size:100% auto;
+    background-position:center top;
+    background-repeat:no-repeat;
+  }
+  .top-hero .closing-ov{
+    inset:0 0 auto;
+    height:68vw;
+    background:linear-gradient(180deg,rgba(6,6,10,.28) 0%,rgba(6,6,10,.38) 72%,var(--ink) 100%);
+  }
+  .top-hero .closing-glow{display:none}
+  .top-hero .closing-content{
+    padding:calc(68vw + 1.5rem) 1.25rem 2rem;
+    max-width:none;
+  }
+  .top-hero .hero-badge{margin-bottom:1.5rem}
+  .top-hero .hero-h1{font-size:clamp(3rem,13vw,4.8rem);line-height:.9;margin-bottom:1.6rem}
+  .top-hero .hero-sub{font-size:1.05rem;margin-bottom:1.8rem}
+  .top-hero .hero-scroll{display:none}
+
+  .end-hero{
+    display:block;
+    min-height:0;
+    padding:0;
+    background:var(--ink);
+  }
+  .end-hero .hero-photo{
+    display:block;
+    position:absolute;
+    inset:0 0 auto;
+    height:68vw;
+    z-index:0;
+    clip-path:none;
+    background-image:url('images/foto-end-hero.webp');
+    background-size:100% auto;
+    background-position:center top;
+    background-repeat:no-repeat;
+  }
+  .end-hero .hero-photo::after{
+    display:block;
+    background:linear-gradient(180deg,rgba(6,6,10,.16) 0%,rgba(6,6,10,.2) 72%,var(--ink) 100%);
+  }
+  .end-hero .hero-content{
+    padding:calc(68vw + 1.5rem) 1.25rem 4rem;
+    max-width:none;
+  }
+  .end-hero .closing-tag{margin-bottom:1.4rem}
+  .end-hero h2{font-size:clamp(2.8rem,12vw,4.5rem);margin-bottom:2rem}
+  .end-hero .cta-row{flex-direction:column;align-items:stretch}
+  .end-hero .cta-row a{justify-content:center}
+}
+
+/* Floating WhatsApp contact */
+.whatsapp-float{
+  position:fixed;right:22px;bottom:22px;z-index:5000;
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#25D366;color:#fff;font-size:2rem;
+  box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.16);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.24)}
+.whatsapp-float:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:560px){.whatsapp-float{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:1.9rem}}
+</style>
+<link rel="stylesheet" href="switchup-motion.css?v=1">
+</head>
+<body>
+
+<div id="cursor-glow"></div>
+
+<!-- ─── INTRO ────────────────────────────────── -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-scan"></div>
+  <div class="intro-logo-wrap">
+    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="">
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-payoff">
+    I Tuoi Sforzi Meritano
+    <strong>Una Vetrina Vera</strong>
+  </div>
+</div>
+
+<!-- ─── NAV ───────────────────────────────────── -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP">
+  </a>
+  <button class="nav-cta nav-cta-mobile" data-i18n="nav_cta" onclick="document.getElementById('contact-modal').classList.add('open')">Parliamone</button>
+  <button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="primary-navigation">
+    <a href="#home" data-i18n="nav_home">Home</a>
+    <a href="#about" data-i18n="nav_about">Chi siamo</a>
+    <a href="#process" data-i18n="nav_process">Come lavoriamo</a>
+    <a href="#why" data-i18n="nav_problem">Perché funziona</a>
+    <a href="servizi.html" data-i18n="nav_service">Servizi</a>
+    <a href="#projects" data-i18n="nav_projects">Progetti</a>
+    <button class="nav-cta nav-cta-desktop" data-i18n="nav_cta" onclick="document.getElementById('contact-modal').classList.add('open')">Parliamone</button>
+    <div class="lang-sw">
+      <button class="lang-btn active" data-lang="it">IT</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO (foto piena) ────────────────────── -->
+<section class="closing top-hero" id="home">
+  <div class="closing-bg"></div>
+  <div class="closing-ov"></div>
+  <div class="closing-glow"></div>
+  <div class="closing-content">
+    <div class="hero-badge" data-i18n="badge">I tuoi risultati meritano una vetrina professionale</div>
+    <h1 class="hero-h1">
+      <span class="line" data-i18n="h1_1">Noi creiamo</span>
+      <span class="line" data-i18n="h1_2">la tua <em>vetrina</em>,</span>
+      <span class="line" data-i18n="h1_3">tu moltiplichi</span>
+      <span class="line" data-i18n="h1_4">le <em>opportunità</em></span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">Dai uno switch alla tua vetrina sportiva.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-fire"><i class="fas fa-bolt"></i> <span data-i18n="btn_projects">Vedi i Progetti</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scorri</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ─── CHI SIAMO ─────────────────────────────── -->
+<section class="pilots-strip" id="about">
+  <div class="pilots-names r">
+    <div class="pn-kicker" data-i18n="names_kicker">Fondatori di Switch Up</div>
+    <div class="pn-name">Marco</div>
+    <div class="pn-amp">&amp;</div>
+    <div class="pn-name">Andrea</div>
+    <p class="pn-role" data-i18n="names_role"><b>2 piloti internazionali</b> che conoscono il paddock da dentro e mettono la loro esperienza al servizio degli atleti.</p>
+  </div>
+  <div class="pilots-text">
+    <div class="s-tag r" data-i18n="stmt_tag">Chi siamo</div>
+    <h2 class="r">
+      <span data-i18n="stmt_h1">Viviamo lo sport</span>
+      <em data-i18n="stmt_h2">Lo conosciamo da dentro</em>
+    </h2>
+    <p class="r d1" data-i18n="pilots_p1">Siamo Andrea Bettin e Marco Paonessa, piloti di campionati internazionali. Conosciamo la vita in pista e le sfide che comporta raccontare il proprio percorso e cercare sponsor. Con Switch Up aiutiamo gli atleti a presentarsi con chiarezza e a valorizzare il lavoro che porta a ogni risultato.</p>
+    <div class="mini-pillars">
+      <div class="mp r"><div class="pn">01</div><div><h3 data-i18n="pl1_h">Conosciamo il paddock</h3><p data-i18n="pl1_p">L’esperienza nelle competizioni internazionali ci ha insegnato quanto lavoro richieda una stagione e quanto sia importante costruire relazioni solide con i partner.</p></div></div>
+      <div class="mp r d1"><div class="pn">02</div><div><h3 data-i18n="pl2_h">Abbiamo iniziato da noi</h3><p data-i18n="pl2_p">Con ab39.it abbiamo applicato lo stesso metodo: raccontare un percorso sportivo, mettere in evidenza i risultati e presentare il progetto ai partner.</p></div></div>
+      <div class="mp r d2"><div class="pn">03</div><div><h3 data-i18n="pl3_h">Lavoriamo insieme, passo dopo passo</h3><p data-i18n="pl3_p">Partiamo dai tuoi obiettivi, definiamo i contenuti e seguiamo il sito fino alla pubblicazione. Ogni progetto è costruito intorno all’atleta e alla sua disciplina.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PADDOCK (foto) ────────────────────────── -->
+<section class="sw-paddock" aria-labelledby="sw-paddock-h">
+  <div class="sw-paddock-head">
+    <div class="s-tag r" data-i18n="pad_tag">Dal paddock</div>
+    <h2 class="r" id="sw-paddock-h"><span data-i18n="pad_h1">Dal box alla pista</span> <em data-i18n="pad_h2">fino al tuo sito</em></h2>
+  </div>
+  <div class="sw-paddock-grid">
+    <figure class="sw-ph sw-ph-a" data-sw-speed="-0.05"><img src="images/ktm-garage-social-optimized.webp" width="1100" height="732" alt="Meccanici al lavoro nel box di un team" loading="lazy" decoding="async"><figcaption data-i18n="pad_c1">Il lavoro nel box</figcaption></figure>
+    <figure class="sw-ph sw-ph-b" data-sw-speed="0.06"><img src="images/foto-home.webp" width="1402" height="1122" alt="Pilota in pista e pilota a fine gara" loading="lazy" decoding="async"><figcaption data-i18n="pad_c2">La gara</figcaption></figure>
+    <figure class="sw-ph sw-ph-c" data-sw-speed="0.12"><img src="images/foto-end-hero.webp" width="1600" height="900" alt="Due moto in piega" loading="lazy" decoding="async"><figcaption data-i18n="pad_c3">I risultati da raccontare</figcaption></figure>
+  </div>
+</section>
+
+<!-- ─── PROCESS ────────────────────────────────── -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-heading">
+      <div>
+        <div class="s-tag r" data-i18n="process_tag">Come lavoriamo</div>
+        <h2 class="r" data-i18n="process_h">Dal primo confronto al sito online</h2>
+      </div>
+      <p class="process-note r d1" data-i18n="process_intro">Tre passaggi chiari, costruiti intorno al tuo progetto.</p>
+    </div>
+    <div class="steps r d1">
+      <article class="step"><figure class="step-photo"><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=900&q=70&auto=format&fit=crop" alt="Una videochiamata di presentazione" loading="lazy" decoding="async"></figure>
+        <div class="step-top">
+          <span class="step-n">01</span>
+          <span class="step-icon" aria-hidden="true"><i class="fas fa-comments"></i></span>
+        </div>
+        <h3 data-i18n="service_01_h">Ci conosciamo</h3>
+        <p data-i18n="service_01_p">Partiamo da una call di 30 minuti. Ci racconti il tuo percorso, i tuoi obiettivi e gli sponsor che vorresti raggiungere. Poi individuiamo insieme le priorità.</p>
+      </article>
+      <article class="step"><figure class="step-photo"><img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?w=900&q=70&auto=format&fit=crop" alt="Progettazione di un sito su laptop" loading="lazy" decoding="async"></figure>
+        <div class="step-top">
+          <span class="step-n">02</span>
+          <span class="step-icon" aria-hidden="true"><i class="fas fa-pen-ruler"></i></span>
+        </div>
+        <h3 data-i18n="service_02_h">Progettiamo la tua vetrina</h3>
+        <p data-i18n="service_02_p">Costruiamo la struttura del sito e scegliamo contenuti e stile insieme a te. Prima di iniziare, avrai chiaro cosa realizzeremo e come.</p>
+      </article>
+      <article class="step"><figure class="step-photo"><img src="images/hero-photo.png" alt="Il sito di SWITCH UP online" loading="lazy" decoding="async"></figure>
+        <div class="step-top">
+          <span class="step-n">03</span>
+          <span class="step-icon" aria-hidden="true"><i class="fas fa-rocket"></i></span>
+        </div>
+        <h3 data-i18n="service_03_h">La pubblichiamo insieme</h3>
+        <p data-i18n="service_03_p">Quando tutto è pronto, mettiamo il sito online e ti mostriamo come aggiornarlo. Ti affianchiamo nel primo mese; poi potrai gestirlo in autonomia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY ───────────────────────────────────── -->
+<section class="why sw-why-photo" id="why">
+  <div class="sw-why-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611004061856-ccc3cbe944b2?w=1800&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"></div>
+  <div class="why-inner">
+    <div class="s-tag r" data-i18n="why_tag">Perché funziona</div>
+    <h2 class="why-h r">
+      <span data-i18n="why_h1">Uno sponsor non compra un logo</span>
+      <span class="lo" data-i18n="why_h2">Compra credibilità</span>
+    </h2>
+    <div class="flow r">
+      <div class="flow-node"><i class="fas fa-person-running"></i><b data-i18n="flow_1">Tu</b><small data-i18n="flow_1s">Atleta · Team</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node main"><i class="fas fa-display"></i><b data-i18n="flow_2">La Tua Vetrina</b><small>Switch Up</small></div>
+      <div class="flow-arrow a2"></div>
+      <div class="flow-node"><i class="fas fa-handshake"></i><b data-i18n="flow_3">Sponsor</b><small data-i18n="flow_3s">Opportunità</small></div>
+    </div>
+    <div class="values">
+      <div class="value r"><span class="v-n">01</span><i class="fas fa-shield-halved"></i><h3 data-i18n="v1_h">Credibilità</h3><p data-i18n="v1_p">Un sito professionale dimostra che sei un partner serio e affidabile, pronto a rappresentare un brand.</p></div>
+      <div class="value r d1"><span class="v-n">02</span><i class="fas fa-star"></i><h3 data-i18n="v2_h">Immagine</h3><p data-i18n="v2_p">Il logo dello sponsor accanto al tuo nome. Una vetrina curata fa brillare entrambi.</p></div>
+      <div class="value r d2"><span class="v-n">03</span><i class="fas fa-eye"></i><h3 data-i18n="v3_h">Visibilità</h3><p data-i18n="v3_p">Google, social e media kit in un unico sistema. Lo sponsor vede dove e quanto il suo marchio viene visto.</p></div>
+      <div class="value r d3"><span class="v-n">04</span><i class="fas fa-chart-line"></i><h3 data-i18n="v4_h">Ritorno</h3><p data-i18n="v4_p">Numeri chiari e contenuti misurabili. Lo sponsor può valutare con chiarezza i risultati della partnership.</p></div>
+    </div>
+    <p class="why-close r" data-i18n="why_close">Una vetrina sportiva professionale <span>gli dà tutto questo</span></p>
+  </div>
+</section>
+
+<!-- ─── SERVICES BUTTON ─────────────────────────── -->
+<section class="services-cta">
+  <div class="services-cta-inner">
+    <a href="servizi.html" class="btn-services">Scopri i Nostri Servizi</a>
+  </div>
+</section>
+
+<!-- ─── STRISCIA LAVORI ───────────────────────── -->
+<section class="sw-strip" aria-label="Cosa costruiamo">
+  <div class="sw-strip-track"><figure class="sw-strip-item"><img src="images/social-canali.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w1">Social</figcaption></figure><figure class="sw-strip-item"><img src="images/slide-valore-sponsor.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w2">Media kit</figcaption></figure><figure class="sw-strip-item"><img src="images/press-example.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w3">Rassegna stampa</figcaption></figure><figure class="sw-strip-item"><img src="images/civ-superbike-2027.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w4">Presentazioni</figcaption></figure><figure class="sw-strip-item"><img src="images/ab39-screenshot.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w5">Siti web</figcaption></figure><figure class="sw-strip-item"><img src="https://images.unsplash.com/photo-1775433379574-c17ef723dca8?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><figcaption data-i18n="pad_w6">In pista</figcaption></figure></div>
+</section>
+
+<!-- ─── PROJECTS — ab39.it style ─────────────── -->
+<section class="projects" id="projects">
+  <div class="projects-inner">
+    <div class="projects-top">
+      <div>
+        <div class="s-tag r" data-i18n="proj_tag">Progetti</div>
+        <h2 class="r" data-i18n="proj_h">Progetti realizzati</h2>
+      </div>
+      <p class="r d1 quote" data-i18n="proj_sub">"Progetti digitali per atleti, team, scuole e professionisti dello sport."</p>
+    </div>
+
+    <a class="proj-row r" href="https://ab39.it" target="_blank" rel="noopener">
+      <div class="proj-num">01</div>
+      <div class="proj-info">
+        <div class="proj-cat">Pilota · Moto · CIV</div>
+        <div class="proj-name">Andrea Bettin<br>Nº 39</div>
+        <p class="proj-desc">Pilota CIV. Sito costruito per attrarre sponsor nazionali con media kit integrato e risultati live.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="images/ab39-screenshot.webp" width="1400" height="680" alt="Andrea Bettin" loading="lazy">
+        <div class="proj-thumb-link"><span>Visita <i class="fas fa-arrow-right"></i></span></div>
+      </div>
+    </a>
+
+    <a class="proj-row r d1" href="https://emanuelepusceddu6.it" target="_blank" rel="noopener">
+      <div class="proj-num">02</div>
+      <div class="proj-info">
+        <div class="proj-cat">Pilota · Moto · CIV</div>
+        <div class="proj-name">Emanuele Pusceddu<br>Nº 6</div>
+        <p class="proj-desc">Pilota del Campionato Italiano Velocità. Sito in tre lingue con carriera, team, partner e proposta di partnership.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="https://switchup-agency.it/images/emanuelepusceddu-screenshot.jpg" width="1400" height="575" alt="Emanuele Pusceddu Nº 6" loading="lazy">
+        <div class="proj-thumb-link"><span>Visita <i class="fas fa-arrow-right"></i></span></div>
+      </div>
+    </a>
+
+    <a class="proj-row r d2" href="https://switchup-agency.it/rr71/" target="_blank" rel="noopener">
+      <div class="proj-num">03</div>
+      <div class="proj-info">
+        <div class="proj-cat">Pilota · Moto2 European Championship</div>
+        <div class="proj-name">Rubén Romero<br>Nº 71</div>
+        <p class="proj-desc" data-i18n="proj_ruben">Pilota spagnolo del Moto2 European Championship con SF Racing. Sito ufficiale in spagnolo con carriera, JuniorGP, calendario gare, social, galleria e una sezione dedicata agli sponsor.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="images/rubenromero-2026.webp" width="1400" height="706" alt="Rubén Romero Nº 71" loading="lazy">
+        <div class="proj-thumb-link"><span>Visita <i class="fas fa-arrow-right"></i></span></div>
+      </div>
+    </a>
+
+    <a class="proj-row r d1" href="https://sito-ridinflow.vercel.app" target="_blank" rel="noopener">
+      <div class="proj-num">04</div>
+      <div class="proj-info">
+        <div class="proj-cat">Scuola di Guida Moto</div>
+        <div class="proj-name">RidinFlow</div>
+        <p class="proj-desc">Scuola di guida moto. Booking online, presentazione corsi, partner commerciali e allievi acquisiti.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="images/ridinflow-screenshot.png" alt="RidinFlow" loading="lazy">
+        <div class="proj-thumb-link"><span>Visita <i class="fas fa-arrow-right"></i></span></div>
+      </div>
+    </a>
+
+    <a class="proj-row r d1" href="https://sito-paolomarletto.vercel.app" target="_blank" rel="noopener">
+      <div class="proj-num">05</div>
+      <div class="proj-info">
+        <div class="proj-cat">Fotografo Motorsport</div>
+        <div class="proj-name">Paolo Marletto</div>
+        <p class="proj-desc">Fotografo motorsport. Portfolio con gallerie dinamiche, ottimizzato per la ricerca e per le richieste editoriali.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="images/paolomarletto-screenshot.webp" width="1400" height="648" alt="Paolo Marletto" loading="lazy">
+        <div class="proj-thumb-link"><span>Visita <i class="fas fa-arrow-right"></i></span></div>
+      </div>
+    </a>
+
+    <div class="proj-row add r d4">
+      <div class="add-text">La Tua Vetrina Potrebbe Essere La Prossima →</div>
+      <a href="#" class="btn-fire" data-open-contact><i class="fas fa-bolt"></i> Parliamone</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOGO FEATURE ───────────────────────────── -->
+<div class="logo-section">
+  <div class="logo-bg-text" aria-hidden="true">I TUOI SFORZI MERITANO UNA VETRINA VERA</div>
+  <div class="logo-section-card r">
+    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP" loading="lazy">
+  </div>
+  <div class="logo-payoff r d1">Sport · Visibility · <span>Growth</span></div>
+</div>
+
+<!-- ─── BUSINESS CARD ──────────────────────────── -->
+<div class="card-section">
+  <div class="card-img">
+    <div class="biz-card r" role="img" aria-label="SWITCH UP">
+      <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="" loading="lazy">
+    </div>
+  </div>
+  <div class="card-text">
+    <h2 class="r">La Tua<br><span>Identità</span></h2>
+    <p class="r d1">Una presenza online chiara aiuta sponsor e partner a conoscere il tuo percorso, i tuoi risultati e le opportunità di collaborazione.</p>
+    <p class="r d2"><strong>SWITCH UP non è solo un sito web.</strong> È il tuo strumento di acquisizione sponsor, costruito con la mentalità di chi ha corso e sa cosa cercano davvero i brand.</p>
+
+  </div>
+</div>
+
+<!-- ─── CLOSING (testo e foto) ───────────────── -->
+<section class="hero end-hero">
+  <div class="hero-content">
+    <span class="closing-tag r" data-i18n="closing_tag">Dai forma al tuo prossimo passo</span>
+    <h2 class="r">
+      <span data-i18n="closing_h1">I Tuoi Sforzi</span><br>
+      <span data-i18n="closing_h2">Meritano</span>
+      <em data-i18n="closing_h3">Una Vetrina Vera</em>
+    </h2>
+    <div class="cta-row r d1">
+      <a href="#service" class="btn-fire" onclick="document.getElementById('contact-modal').classList.add('open');return false"><i class="fas fa-bolt"></i> <span data-i18n="btn_demo">Parliamone</span></a>
+      <a href="#projects" class="btn-line" data-i18n="btn_proj">Vedi i Progetti</a>
+    </div>
+  </div>
+  <div class="hero-photo"></div>
+</section>
+
+<!-- ─── CONTACT MODAL ───────────────────────────── -->
+<div id="contact-modal" class="contact-modal">
+  <div class="contact-modal-content">
+    <button class="contact-close" aria-label="Chiudi">&times;</button>
+    <div class="contact-modal-header">
+      <span class="contact-eyebrow">SWITCH UP · CONTATTI</span>
+      <h3 class="contact-modal-title">Parliamone</h3>
+      <p class="contact-modal-desc">Raccontaci il tuo progetto. Ti ricontatteremo per capire insieme da dove partire.</p>
+    </div>
+    <form id="contact-form" class="contact-form">
+      <div class="form-group">
+        <input type="text" id="name" name="name" placeholder="Nome" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" name="email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="phone" name="phone" placeholder="Telefono (facoltativo)" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <input type="text" id="sport" name="sport" placeholder="Sport / disciplina">
+      </div>
+      <div class="form-group">
+        <textarea id="message" name="message" placeholder="Messaggio" rows="4"></textarea>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="privacy" name="privacy" required>
+        <label for="privacy">Ho letto e accetto la <a href="#" style="color:var(--p);text-decoration:underline">informativa sulla privacy</a></label>
+      </div>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn-send"><i class="fas fa-paper-plane" aria-hidden="true"></i> Invia la mail</button>
+      <p class="contact-form-note">Il messaggio arriva direttamente a switchup.gass@gmail.com.</p>
+      <div id="form-status" class="form-status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <p class="f-tagline">La tua storia merita <span>il palcoscenico giusto</span></p>
+      <a class="footer-privacy-link" href="#">Privacy Policy</a>
+      <p>Una vetrina digitale pensata per trasformare il tuo talento in opportunità concrete con gli sponsor.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigazione</h4>
+      <a href="#about">Chi siamo</a>
+      <a href="#process">Come lavoriamo</a>
+      <a href="#why">Perché funziona</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="#projects">Progetti</a>
+    </div>
+    <div class="f-col">
+      <h4>Partner</h4>
+      <a class="partner-link" href="https://www.adattivia.it" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito Adattivia">
+        <img src="images/adattivia.png" alt="Adattivia" loading="lazy">
+      </a>
+    </div>
+    <div class="f-col">
+      <h4>Contatti</h4>
+      <div class="footer-contact-list">
+        <a href="tel:+393802192386"><i class="fas fa-phone" aria-hidden="true"></i><span>+39 380 219 2386</span></a>
+        <a href="tel:+34625273257"><i class="fas fa-phone" aria-hidden="true"></i><span>+34 625 273 257</span></a>
+        <a href="tel:+393519508771"><i class="fas fa-phone" aria-hidden="true"></i><span>+39 351 950 8771</span></a>
+        <a href="mailto:switchup.gass@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i><span>switchup.gass@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2026 SWITCH UP. Your sport. Your brand. Your next level.</span>
+    <span class="f-copy">Powered by <a href="https://www.adattivia.it" target="_blank" rel="noopener noreferrer" style="color:var(--p)">Adattivia</a></span>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR GLOW ────────────────────────────── */
+const cg=document.getElementById('cursor-glow');
+let cx=window.innerWidth/2,cy=window.innerHeight/2,ax=cx,ay=cy;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY},{passive:true});
+(function loop(){ax+=(cx-ax)*.08;ay+=(cy-ay)*.08;cg.style.transform=`translate(${ax-190}px,${ay-190}px)`;requestAnimationFrame(loop)})();
+
+/* ── INTRO DISMISS ──────────────────────────── */
+const intro=document.getElementById('intro');
+setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.style.display='none',950)},2600);
+
+/* ── NAV ────────────────────────────────────── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>80),{passive:true});
+const mobileMenuToggle=document.querySelector('.mobile-menu-toggle');
+const primaryNavigation=document.getElementById('primary-navigation');
+const closeMobileMenu=()=>{if(mobileMenuToggle&&primaryNavigation){mobileMenuToggle.setAttribute('aria-expanded','false');primaryNavigation.classList.remove('open')}};
+mobileMenuToggle?.addEventListener('click',()=>{const open=mobileMenuToggle.getAttribute('aria-expanded')!=='true';mobileMenuToggle.setAttribute('aria-expanded',String(open));primaryNavigation?.classList.toggle('open',open)});
+primaryNavigation?.querySelectorAll('a, .nav-cta').forEach(link=>link.addEventListener('click',closeMobileMenu));
+document.addEventListener('click',event=>{if(!nav.contains(event.target))closeMobileMenu()});
+
+/* ── HERO PARALLAX ──────────────────────────── */
+const hpImg=document.getElementById('heroPhotoImg');
+window.addEventListener('scroll',()=>{
+  if(hpImg&&scrollY<window.innerHeight){hpImg.style.transform=`scale(1.05) translateY(${scrollY*.12}px)`}
+},{passive:true});
+
+/* ── HERO TEXT REVEAL ───────────────────────── */
+document.querySelectorAll('.hero-h1 .line').forEach((s,i)=>setTimeout(()=>s.classList.add('v'),i*130+2900));
+setTimeout(()=>document.querySelector('.hero-sub').classList.add('v'),3350);
+setTimeout(()=>document.querySelector('.hero-actions').classList.add('v'),3550);
+
+/* ── SCROLL REVEAL ──────────────────────────── */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+/* ── COUNTERS ───────────────────────────────── */
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+    const t0=performance.now();
+    (function step(now){
+      const p=Math.min((now-t0)/1100,1),ease=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(ease*target)+suf;
+      if(p<1)requestAnimationFrame(step);
+    })(t0);
+    co.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+/* ── SMOOTH SCROLL ──────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    const t=id==='#'?document.documentElement:document.querySelector(id);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+
+/* ── TRANSLATIONS ───────────────────────────── */
+const T={
+  it:{
+    pad_tag:'Dal paddock',pad_h1:'Dal box alla pista',pad_h2:'fino al tuo sito',pad_c1:'Il lavoro nel box',pad_c2:'La gara',pad_c3:'I risultati da raccontare',pad_w1:'Social',pad_w2:'Media kit',pad_w3:'Rassegna stampa',pad_w4:'Presentazioni',pad_w5:'Siti web',pad_w6:'In pista',proj_ruben:'Pilota spagnolo del Moto2 European Championship con SF Racing. Sito ufficiale in spagnolo con carriera, JuniorGP, calendario gare, social, galleria e una sezione dedicata agli sponsor.',
+    nav_home:'Home',nav_about:'Chi siamo',nav_problem:'Perché funziona',nav_projects:'Progetti',nav_process:'Come lavoriamo',names_kicker:'Fondatori di Switch Up',names_role:'<b>2 piloti internazionali</b> che conoscono il paddock da dentro e mettono la loro esperienza al servizio degli atleti.',
+    nav_service:'Servizi',nav_cta:'Parliamone',
+    pilots_h:'Da chi<br>ha gareggiato.<br>',pilots_em:'Per chi compete.',
+    pilots_p1:'Siamo Andrea Bettin e Marco Paonessa, piloti di campionati internazionali. Conosciamo la vita in pista e le sfide che comporta raccontare il proprio percorso e cercare sponsor. Con Switch Up aiutiamo gli atleti a presentarsi con chiarezza e a valorizzare il lavoro che porta a ogni risultato.',
+    pilots_p2:'Per questo <strong>SWITCH UP funziona</strong>: non è teoria. Facciamo siti per team di qualsiasi sport (moto, auto, calcio, ciclismo, arti marziali) con la mentalità di chi ha vissuto la competizione dall\'interno.',
+    proj_tag:'Progetti',proj_h:'Progetti realizzati',
+    proj_sub:'"Progetti digitali per atleti, team, scuole e professionisti dello sport."',
+    serv_tag:'Il Servizio',serv_h:'Tutto quello<br>che ti serve.',
+    serv_lead:'Sito, contenuti e strumenti di presentazione, progettati intorno al tuo percorso e ai partner che vuoi raggiungere.',
+    closing_tag:'Dai forma al tuo prossimo passo',
+    closing_h1:'Diamo forma',closing_h2:'alla tua',closing_h3:'presenza online',
+    btn_demo:'Parliamone',btn_proj:'Vedi i Progetti',
+    badge:'I tuoi risultati meritano una vetrina professionale',
+    process_tag:'Come lavoriamo',process_h:'Dal primo confronto al sito online',
+    process_intro:'Tre passaggi chiari, costruiti intorno al tuo progetto.',
+    service_01_h:'Ci conosciamo',service_01_p:'Partiamo da una call di 30 minuti. Ci racconti il tuo percorso, i tuoi obiettivi e gli sponsor che vorresti raggiungere. Poi individuiamo insieme le priorità.',
+    service_02_h:'Progettiamo la tua vetrina',service_02_p:'Costruiamo la struttura del sito e scegliamo contenuti e stile insieme a te. Prima di iniziare, avrai chiaro cosa realizzeremo e come.',
+    service_03_h:'La pubblichiamo insieme',service_03_p:'Quando tutto è pronto, mettiamo il sito online e ti mostriamo come aggiornarlo. Ti affianchiamo nel primo mese; poi potrai gestirlo in autonomia.',
+    h1_1:'La tua storia',
+    h1_2:'merita una <em>vetrina</em>,',
+    h1_3:'costruiamo insieme',
+    h1_4:'la tua <em>presenza</em>',
+    hero_sub:'Una presenza digitale chiara, pensata per raccontare il tuo percorso e raggiungere nuovi partner.',
+    btn_why:'Perché Funziona',
+    btn_projects:'Vedi i Progetti',
+    btn_how:'Come Funziona',
+    why_tag:'Perché funziona',
+    why_h1:'Una partnership nasce dalla fiducia',
+    why_h2:'Costruiamola insieme',
+    flow_1:'Tu',
+    flow_1s:'Atleta · Team',
+    flow_2:'La Tua Vetrina',
+    flow_3:'Sponsor',
+    flow_3s:'Opportunità',
+    v1_h:'Credibilità',
+    v1_p:'Un sito professionale dimostra che sei un partner serio e affidabile, pronto a rappresentare un brand.',
+    v2_h:'Immagine',
+    v2_p:'Un’identità visiva curata aiuta a presentare con coerenza sia il tuo progetto sia i partner che lo sostengono.',
+    v3_h:'Visibilità',
+    v3_p:'Sito, social e media kit raccolgono in un unico spazio le informazioni e i canali del progetto.',
+    v4_h:'Ritorno',
+    v4_p:'Numeri chiari e contenuti misurabili. Lo sponsor può valutare con chiarezza i risultati della partnership.',
+    why_close:'Una presenza digitale curata <span>rende il progetto più chiaro</span>',
+    social_tag:'Gestione dei social',social_h:'Fai crescere la tua presenza online',
+    social_lead:'Il sito da solo non basta. Gli sponsor ti cercano sui social. Integriamo la tua vetrina web con una strategia social coordinata: coerenza, visibilità, engagement costante.',
+    social_s1_h:'Visibilità Coordinata',social_s1_p:'Sito + Instagram + TikTok + YouTube sincronizzati. Uno parla dell\'altro. Lo sponsor ti vede ovunque.',
+    social_s2_h:'Engagement Reale',social_s2_p:'Post studiati, interazioni frequenti, community building. Non è spam: è relazione con gli sponsor.',
+    social_s3_h:'Metriche Trasparenti',social_s3_p:'Dashboard con numeri reali: followers, engagement rate, reach. Lo sponsor sa esattamente cosa riceve.',
+    social_s4_h:'Aggiornamenti Costanti',social_s4_p:'Calendario editoriale pianificato. Dal circuit all\'albergo, dalla gara al raduno: tutti i momenti raccontati.',
+    stmt_tag:'Chi siamo',
+    stmt_h1:'Viviamo lo sport',
+    stmt_h2:'Lo conosciamo da dentro',
+    pl1_h:'Conosciamo il paddock',
+    pl1_p:'L’esperienza nelle competizioni internazionali ci ha insegnato quanto lavoro richieda una stagione e quanto sia importante costruire relazioni solide con i partner.',
+    pl2_h:'Abbiamo iniziato da noi',
+    pl2_p:'Con ab39.it abbiamo applicato lo stesso metodo: raccontare un percorso sportivo, mettere in evidenza i risultati e presentare il progetto ai partner.',
+    pl3_h:'Lavoriamo insieme, passo dopo passo',
+    pl3_p:'Partiamo dai tuoi obiettivi, definiamo i contenuti e seguiamo il sito fino alla pubblicazione. Ogni progetto è costruito intorno all’atleta e alla sua disciplina.',
+    intro_payoff:'Il tuo percorso merita',intro_payoff2:'una vetrina all’altezza',
+  },
+  es:{
+    pad_tag:'Desde el paddock',pad_h1:'Del box a la pista',pad_h2:'hasta tu web',pad_c1:'El trabajo en el box',pad_c2:'La carrera',pad_c3:'Los resultados que contar',pad_w1:'Redes sociales',pad_w2:'Media kit',pad_w3:'Prensa',pad_w4:'Presentaciones',pad_w5:'Sitios web',pad_w6:'En pista',proj_ruben:'Piloto español del Moto2 European Championship con SF Racing. Web oficial en español con trayectoria, JuniorGP, calendario de carreras, redes, galería y una sección dedicada a los patrocinadores.',
+    nav_home:'Inicio',nav_about:'Quiénes somos',nav_problem:'Por qué funciona',nav_projects:'Proyectos',nav_process:'Así trabajamos',names_kicker:'Fundadores de Switch Up',names_role:'<b>2 pilotos internacionales</b> que conocen el paddock desde dentro y ponen su experiencia al servicio de los atletas.',
+    nav_service:'Servicios',nav_cta:'Hablemos',
+    pilots_h:'De quien<br>ha competido.<br>',pilots_em:'Para quien compite.',
+    pilots_p1:'Somos Andrea Bettin y Marco Paonessa, pilotos. Conocemos la vida en el circuito y sabemos lo difícil que puede ser encontrar patrocinadores y contar bien la propia trayectoria. Con Switch Up ayudamos a los deportistas a presentarse con cuidado y a mostrar el trabajo que hay detrás de cada resultado.',
+    pilots_p2:'Por eso <strong>SWITCH UP funciona</strong>: no es teoría. Creamos sitios para equipos de cualquier deporte (moto, auto, fútbol, ciclismo, artes marciales) con la mentalidad de quien ha vivido la competición por dentro.',
+    proj_tag:'Proyectos',proj_h:'Equipos Ganadores',
+    proj_sub:'"Pilotos, atletas, escuelas y profesionales del deporte que eligieron ser encontrados por los patrocinadores correctos."',
+    serv_tag:'El Servicio',serv_h:'Todo lo que<br>necesitas.',
+    serv_lead:'Tu Esfuerzo Merece Un Escaparate Real. No palabras: un sistema completo que transforma tu presencia online en una herramienta de captación de sponsors para cualquier deporte.',
+    closing_tag:'Tu Competidor Ya Está Online',
+    closing_h1:'Tu Esfuerzo',closing_h2:'Merece',closing_h3:'Un Escaparate Real',
+    btn_demo:'Hablemos',btn_proj:'Ver Proyectos',
+    badge:'Tu Esfuerzo Merece Un Escaparate Real',
+    process_tag:'Así trabajamos',process_h:'De la primera charla al lanzamiento',
+    process_intro:'Tres pasos claros, pensados para tu proyecto.',
+    service_01_h:'Nos conocemos',service_01_p:'Empezamos con una llamada de 30 minutos. Nos cuentas tu trayectoria, tus objetivos y qué patrocinadores quieres contactar. Después acordamos las prioridades.',
+    service_02_h:'Diseñamos tu escaparate',service_02_p:'Definimos la estructura, los contenidos y el estilo del sitio a partir de tu historia y tus objetivos. Antes de empezar, tendrás claro qué vamos a crear y cómo.',
+    service_03_h:'Lo publicamos contigo',service_03_p:'Cuando esté listo, ponemos el sitio online y te enseñamos a actualizarlo. Te acompañamos durante el primer mes; después podrás gestionarlo por tu cuenta.',
+    h1_1:'Nosotros creamos',
+    h1_2:'tu <em>escaparate</em>,',
+    h1_3:'tú multiplicas',
+    h1_4:'las <em>oportunidades</em>',
+    hero_sub:'Dale un switch a tu escaparate deportivo.',
+    btn_why:'Por Qué Funciona',
+    btn_projects:'Ver Proyectos',
+    btn_how:'Cómo Funciona',
+    why_tag:'Por qué funciona',
+    why_h1:'Un patrocinador no compra un logo',
+    why_h2:'Compra credibilidad',
+    flow_1:'Tú',
+    flow_1s:'Atleta · Equipo',
+    flow_2:'Tu Escaparate',
+    flow_3:'Patrocinador',
+    flow_3s:'Oportunidades',
+    v1_h:'Credibilidad',
+    v1_p:'Un sitio profesional demuestra que eres un socio serio y fiable, listo para representar una marca.',
+    v2_h:'Imagen',
+    v2_p:'El logo del patrocinador junto a tu nombre. Un escaparate cuidado hace brillar a ambos.',
+    v3_h:'Visibilidad',
+    v3_p:'Google, redes sociales y media kit en un único sistema. El patrocinador ve dónde y cuánto se ve su marca.',
+    v4_h:'Retorno',
+    v4_p:'Números claros y contenidos medibles. El patrocinador entiende lo que obtiene, y renueva.',
+    why_close:'Un escaparate deportivo profesional <span>le da todo esto</span>',
+    social_tag:'Gestión de Redes Sociales',social_h:'Haz crecer tu presencia online',
+    social_lead:'El sitio solo no es suficiente. Los patrocinadores te buscan en redes. Integramos tu escaparate web con una estrategia social coordinada: coherencia, visibilidad, engagement constante.',
+    social_s1_h:'Visibilidad Coordinada',social_s1_p:'Sitio + Instagram + TikTok + YouTube sincronizados. Uno habla del otro. El patrocinador te ve en todas partes.',
+    social_s2_h:'Engagement Real',social_s2_p:'Posts estudiados, interacciones frecuentes, community building. No es spam: es relación con los patrocinadores.',
+    social_s3_h:'Métricas Transparentes',social_s3_p:'Dashboard con números reales: followers, engagement rate, reach. El patrocinador sabe exactamente qué recibe.',
+    social_s4_h:'Actualizaciones Constantes',social_s4_p:'Calendario editorial planificado. Del circuito al hotel, de la carrera al evento: todos los momentos narrados.',
+    stmt_tag:'Quiénes somos',
+    stmt_h1:'Vivimos el deporte',
+    stmt_h2:'Lo conocemos desde dentro',
+    pl1_h:'Conocemos el paddock',
+    pl1_p:'Competimos en el CIV: sabemos cuánto esfuerzo exige una temporada y lo importante que es encontrar el apoyo adecuado para seguir corriendo.',
+    pl2_h:'Empezamos con nuestro proyecto',
+    pl2_p:'Con ab39.it pusimos en práctica las mismas ideas: contar una trayectoria, destacar los resultados y presentarse bien ante los patrocinadores.',
+    pl3_h:'Trabajamos juntos, paso a paso',
+    pl3_p:'Partimos de tus objetivos, preparamos los contenidos y cuidamos el sitio hasta su publicación. Cada proyecto se adapta al deportista y a su disciplina.',
+    intro_payoff:'Tu Esfuerzo Merece',intro_payoff2:'Un Escaparate Real',
+  },
+  en:{
+    pad_tag:'From the paddock',pad_h1:'From the garage to the track',pad_h2:'all the way to your website',pad_c1:'Work in the garage',pad_c2:'The race',pad_c3:'Results worth telling',pad_w1:'Social media',pad_w2:'Media kit',pad_w3:'Press',pad_w4:'Presentations',pad_w5:'Websites',pad_w6:'On track',proj_ruben:'Spanish rider in the Moto2 European Championship with SF Racing. Official website in Spanish with career, JuniorGP, race calendar, social media, gallery and a section for sponsors.',
+    nav_home:'Home',nav_about:'Who we are',nav_problem:'Why it works',nav_projects:'Projects',nav_process:'How we work',names_kicker:'Switch Up founders',names_role:'<b>2 international riders</b> who know the paddock from the inside and put their experience at the service of athletes.',
+    nav_service:'Services',nav_cta:'Let\'s Talk',
+    pilots_h:'Built by those<br>who competed.<br>',pilots_em:'For those who compete.',
+    pilots_p1:'We are Andrea Bettin and Marco Paonessa, both riders. We know life at the track and how challenging it can be to find sponsors and tell your story well. We started Switch Up to help athletes present themselves clearly and show the work behind every result.',
+    pilots_p2:'That\'s why <strong>SWITCH UP works</strong>: it\'s not theory. We build sites for teams in any sport (motorbikes, cars, football, cycling, martial arts) with the mindset of those who\'ve lived competition from the inside.',
+    proj_tag:'Projects',proj_h:'Winning Teams',
+    proj_sub:'"Riders, athletes, schools and sports professionals who chose to be found by the right sponsors."',
+    serv_tag:'The Service',serv_h:'Everything<br>you need.',
+    serv_lead:'Your Effort Deserves A Real Showcase. Not words: a complete system that turns your online presence into a concrete, measurable sponsorship acquisition tool for any sport.',
+    closing_tag:'Your Rival Is Already Online',
+    closing_h1:'Your Effort',closing_h2:'Deserves',closing_h3:'A Real Showcase',
+    btn_demo:'Let\'s Talk',btn_proj:'See Projects',
+    badge:'Your Effort Deserves A Real Showcase',
+    process_tag:'How we work',process_h:'From first conversation to launch',
+    process_intro:'Three clear steps, shaped around your project.',
+    service_01_h:'We get to know your goals',service_01_p:'We start with a 30-minute call. Tell us about your journey, your goals, and the sponsors you’d like to reach. Then we agree on the priorities.',
+    service_02_h:'We shape your showcase',service_02_p:'We plan the site structure, content, and style around your story and goals. Before we begin, you’ll know what we’re building and why.',
+    service_03_h:'We launch it together',service_03_p:'Once everything is ready, we publish the site and show you how to make updates. We support you during the first month, then you can manage it independently.',
+    h1_1:'We build',
+    h1_2:'your <em>showcase</em>,',
+    h1_3:'you multiply',
+    h1_4:'the <em>opportunities</em>',
+    hero_sub:'Make a switch to your sports showcase.',
+    btn_why:'Why It Works',
+    btn_projects:'See Projects',
+    btn_how:'How It Works',
+    why_tag:'Why it works',
+    why_h1:'A sponsor doesn\'t buy a logo',
+    why_h2:'They buy credibility',
+    flow_1:'You',
+    flow_1s:'Athlete · Team',
+    flow_2:'Your Showcase',
+    flow_3:'Sponsor',
+    flow_3s:'Opportunities',
+    v1_h:'Credibility',
+    v1_p:'A professional website proves you are a serious, reliable partner, ready to represent a brand.',
+    v2_h:'Image',
+    v2_p:'The sponsor\'s logo next to your name. A polished showcase makes you both shine.',
+    v3_h:'Visibility',
+    v3_p:'Google, social media and media kit in one system. The sponsor sees where and how much their brand is seen.',
+    v4_h:'Return',
+    v4_p:'Clear numbers and measurable content. The sponsor understands what they get, and renews.',
+    why_close:'A professional sports showcase <span>gives them all of this</span>',
+    social_tag:'Gestione dei social',social_h:'Grow Your Online Presence',
+    social_lead:'A website alone is not enough. Sponsors search for you on social. We integrate your web showcase with a coordinated social strategy: consistency, visibility, constant engagement.',
+    social_s1_h:'Coordinated Visibility',social_s1_p:'Website + Instagram + TikTok + YouTube synchronized. One speaks about the other. The sponsor sees you everywhere.',
+    social_s2_h:'Real Engagement',social_s2_p:'Studied posts, frequent interactions, community building. It\'s not spam: it\'s relationship with sponsors.',
+    social_s3_h:'Transparent Metrics',social_s3_p:'Dashboard with real numbers: followers, engagement rate, reach. The sponsor knows exactly what they get.',
+    social_s4_h:'Constant Updates',social_s4_p:'Planned editorial calendar. From the circuit to the hotel, from the race to the event: every moment told.',
+    stmt_tag:'Who we are',
+    stmt_h1:'We live sport',
+    stmt_h2:'We know it from the inside',
+    pl1_h:'We know the paddock',
+    pl1_p:'We race in the CIV, so we understand the work a season takes and how much the right support can matter.',
+    pl2_h:'We started with our own project',
+    pl2_p:'With ab39.it, we put the same ideas into practice: tell a rider’s story, make results easy to find, and present the project clearly to sponsors.',
+    pl3_h:'We work with you, step by step',
+    pl3_p:'We start with your goals, shape the content, and look after the site through launch. Every project is built around the athlete and their sport.',
+    intro_payoff:'Your Effort Deserves',intro_payoff2:'A Real Showcase',
+  }
+};
+
+let curLang='it';
+function applyLang(l){
+  curLang=l;
+  const d=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(d[k]!==undefined)el.innerHTML=d[k];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.lang===l);
+  });
+  document.documentElement.lang=l;
+}
+document.querySelectorAll('.lang-btn').forEach(b=>{
+  b.addEventListener('click',()=>applyLang(b.dataset.lang));
+});
+
+/* ── CONTACT MODAL ──────────────────────────── */
+const modal=document.getElementById('contact-modal');
+const contactForm=document.getElementById('contact-form');
+const formStatus=document.getElementById('form-status');
+const closeBtn=document.querySelector('.contact-close');
+
+function openModal(){if(modal&&contactForm&&formStatus){modal.classList.add('open');contactForm.reset();formStatus.textContent=''}}
+function closeModal(){if(modal&&formStatus){modal.classList.remove('open');formStatus.textContent=''}}
+
+document.querySelectorAll('[data-open-contact]').forEach(button=>{
+  button.addEventListener('click',event=>{event.preventDefault();openModal()});
+});
+if(closeBtn)closeBtn.onclick=closeModal;
+if(modal)modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+contactForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const formData=new FormData(contactForm);
+  const name=String(formData.get('name')||'').trim();
+  const email=String(formData.get('email')||'').trim();
+  const phone=String(formData.get('phone')||'').trim();
+  const sport=String(formData.get('sport')||'').trim();
+  const message=String(formData.get('message')||'').trim();
+  if(!document.getElementById('privacy').checked){
+    formStatus.textContent='Per continuare, accetta l’informativa sulla privacy.';
+    formStatus.classList.add('error');return;
+  }
+  if(formData.get('_honey'))return;
+  const sendBtn=contactForm.querySelector('.btn-send');
+  formStatus.classList.remove('success','error');
+  formStatus.textContent='Invio in corso…';
+  sendBtn.disabled=true;
+  fetch('https://formsubmit.co/ajax/switchup.gass@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      _subject:'Richiesta informazioni — SWITCH UP',_template:'table',_captcha:'false',_replyto:email,
+      Nome:name,Email:email,Telefono:phone||'Non indicato',Sport:sport||'Non indicato',Messaggio:message
+    })
+  }).then(r=>r.json()).then(d=>{
+    if(String(d.success)!=='true')throw new Error(d.message||'errore');
+    formStatus.textContent='Messaggio inviato! Ti ricontatteremo presto.';
+    formStatus.classList.add('success');contactForm.reset();
+  }).catch(()=>{
+    formStatus.textContent='Invio non riuscito. Scrivici a switchup.gass@gmail.com.';
+    formStatus.classList.add('error');
+  }).finally(()=>{sendBtn.disabled=false});
+});</script>
+<a class="whatsapp-float" aria-haspopup="true" href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp" title="Contattaci su WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<div class="wa-pick" id="wa-pick" hidden>
+  <p class="wa-pick-q"></p>
+  <a class="wa-pick-opt" data-wa="393802192386" target="_blank" rel="noopener noreferrer"></a>
+  <a class="wa-pick-opt" data-wa="34655277853" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<style>
+.wa-pick{position:fixed;right:24px;bottom:96px;z-index:1001;width:min(290px,calc(100vw - 32px));padding:16px;border-radius:16px;background:#0b0d12;border:1px solid rgba(173,222,0,.45);box-shadow:0 20px 50px rgba(0,0,0,.6);font-family:Inter,sans-serif}
+.wa-pick[hidden]{display:none}
+.wa-pick-q{margin:0 0 12px;color:#fff;font-weight:700;font-size:.95rem}
+.wa-pick-opt{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:.9rem;transition:border-color .2s,background .2s}
+.wa-pick-opt:hover,.wa-pick-opt:focus-visible{border-color:#25d366;background:rgba(37,211,102,.12)}
+.wa-pick-opt::before{content:'';width:9px;height:9px;border-radius:50%;background:#25d366;flex:none}
+.wa-pick-opt small{color:#9aa0ab;margin-left:auto}
+@media(max-width:560px){.wa-pick{right:16px;bottom:calc(86px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+(()=>{
+  // Nomi da mostrare accanto ai numeri (lascia '' per mostrare solo il numero)
+  const NAMES={'393802192386':'Marco','34655277853':'Andrea'};
+  const NUMS={'393802192386':'+39 380 219 2386','34655277853':'+34 655 277 853'};
+  const Q={it:'Con chi hai parlato?',es:'¿Con quién has hablado?',en:'Who have you been talking to?'};
+  const btn=document.querySelector('.whatsapp-float'),box=document.getElementById('wa-pick');
+  if(!btn||!box)return;
+  const fill=()=>{
+    const l=(document.documentElement.lang||'it').slice(0,2);
+    box.querySelector('.wa-pick-q').textContent=Q[l]||Q.it;
+    box.querySelectorAll('.wa-pick-opt').forEach(a=>{
+      const n=a.dataset.wa;a.href='https://wa.me/'+n;
+      a.innerHTML=NAMES[n]?NAMES[n]+'<small>'+NUMS[n]+'</small>':NUMS[n];
+    });
+  };
+  btn.addEventListener('click',e=>{e.preventDefault();fill();box.hidden=!box.hidden;});
+  box.addEventListener('click',e=>{if(e.target.closest('.wa-pick-opt'))box.hidden=true;});
+  document.addEventListener('click',e=>{if(!box.hidden&&!box.contains(e.target)&&!btn.contains(e.target))box.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});
+})();
+</script>
+<script src="switchup-motion.js?v=1"></script>
+</body>
+</html>
+
