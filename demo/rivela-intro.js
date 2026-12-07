@@ -4,13 +4,18 @@
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const key = 'rivela-intro-seen';
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
-  const U = id => `https://images.unsplash.com/${id}?w=1600&q=70&auto=format&fit=crop`;
+  try {
+    const replay = sessionStorage.getItem('rivela-intro-replay');
+    sessionStorage.removeItem('rivela-intro-replay');
+    if (sessionStorage.getItem(key) && !replay) return;
+    sessionStorage.setItem(key, '1');
+  } catch (e) {}
+  const U = id => id.startsWith('images/') ? id : `https://images.unsplash.com/${id}?w=1600&q=70&auto=format&fit=crop`;
   const shots = [
-    ['photo-1542744095-291d1f67b221', 'Siti web'],
-    ['photo-1758691736548-073bc97cdff4', 'Presentazioni'],
+    ['images/portfolio/adattivia.webp', 'Siti web'],
+    ['photo-1758691736483-5f600b509962', 'Presentazioni'],
     ['photo-1790345835845-bda0548978b2', 'Dossier'],
-    ['photo-1490810194309-344b3661ba39', 'Video con IA']
+    ['photo-1614963326505-843868e1d83a', 'Video con IA']
   ];
   const intro = document.createElement('div');
   intro.className = 'rivela-intro';

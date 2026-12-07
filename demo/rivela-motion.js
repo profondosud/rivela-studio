@@ -8,6 +8,18 @@
   if (!isHome) document.body.classList.add('rv-inner');
 
 
+
+  /* Logo: always takes you home and replays the intro */
+  document.querySelectorAll('a.brand').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    try { sessionStorage.setItem('rivela-intro-replay', '1'); sessionStorage.removeItem('rv-nav'); } catch (err) {}
+    const home = new URL('index.html', location.href);
+    const lang = new URL(location.href).searchParams.get('lang');
+    if (lang) home.searchParams.set('lang', lang);
+    location.href = home.href;
+  }, true));
+
   /* Page transitions: a bordeaux curtain carrying the brand rises over the page, then lifts on arrival */
   try { if (sessionStorage.getItem('rv-nav')) { sessionStorage.removeItem('rv-nav'); setTimeout(() => root.classList.remove('rv-arriving'), 1200); } } catch (e) {}
   if (!reduce) {
