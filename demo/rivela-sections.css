@@ -330,3 +330,81 @@ body.home .header.rv-header-scrolled{background:#250a15e6;border-color:#785461}
 .rv-reveal h1{font-size:clamp(2.6rem,5.3vw,5.4rem)}
 @media(max-height:820px) and (min-width:701px){.rv-reveal h1{font-size:clamp(2.4rem,4.6vw,4.6rem)}.rv-reveal{padding-top:130px}}
 .rv-reveal>.wrap.rv-hero-foot{position:absolute;left:0;right:0;bottom:30px}
+
+/* =========================================================
+   PHOTO LAYER v2: more photography, woven into the structure
+   ========================================================= */
+/* Marquee photo chips */
+.rv-chip{flex:none;width:clamp(78px,8vw,128px);height:clamp(48px,4.8vw,74px);object-fit:cover;border-radius:99px;filter:grayscale(.2);transform:rotate(-4deg);transition:transform .5s var(--rv-ease),filter .5s}
+.rv-chip:nth-of-type(even){transform:rotate(5deg)}
+.rv-marquee:hover .rv-chip{filter:none;transform:rotate(0) scale(1.08)}
+.rv-marquee{padding:18px 0}
+
+/* Photo heroes on inner pages (same "reveal" language as home) */
+.rv-photo-hero{position:relative;isolation:isolate;overflow:hidden;min-height:86svh;margin-top:-92px;padding:170px 0 120px;display:flex;align-items:flex-end;background:var(--rv-deep);color:#fff;--rv-x:70%;--rv-y:45%;--rv-r:0px;transition:--rv-r 1.4s var(--rv-ease)}
+.rv-photo-hero-short{min-height:62svh}
+.rv-photo-hero .rv-photo{opacity:1;transform:scale(1.12);transition:transform 12s linear}
+.rv-photo-hero.is-ready .rv-photo{transform:scale(1)}
+.rv-photo-hero-inner{position:relative;z-index:2}
+.rv-photo-hero .rv-kicker{color:#f5eaddcc}
+.rv-photo-hero-title{display:flex;flex-direction:column;margin:18px 0 22px;font-family:var(--rv-display);font-weight:500;font-size:clamp(2.6rem,6.4vw,6.4rem);line-height:1;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 10px 50px #12030a80}
+.rv-photo-hero-title em{font-family:var(--rv-serif);font-style:italic;text-transform:none;letter-spacing:-.025em;font-size:1.06em;color:var(--rv-blush)}
+.rv-photo-hero-lead{max-width:48ch;margin:0;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.8;color:#f3e6ea}
+.rv-js .rv-photo-hero .rv-hero-item{opacity:0;transform:translateY(20px);transition:opacity .9s var(--rv-ease) .3s,transform 1s var(--rv-ease) .3s}
+.rv-js .rv-photo-hero .rv-line-in{transform:translateY(105%);transition:transform 1.1s var(--rv-ease)}
+.rv-js .rv-photo-hero .rv-line:nth-child(2) .rv-line-in{transition-delay:.12s}
+.rv-photo-hero.is-ready .rv-hero-item,.rv-photo-hero.is-ready .rv-line-in{opacity:1;transform:none}
+.rv-photo-hero .rv-scroll-cue{left:auto;right:max(4vw,24px);transform:none}
+body:not(.home) .header{position:sticky;background:transparent;border-color:transparent}
+body:not(.home) .header.rv-header-scrolled{background:#250a15e6;border-color:#785461}
+
+/* Home: photo collage in "Chi siamo" */
+.rv-collage{position:relative;min-height:600px}
+.rv-collage figure{position:absolute;margin:0;overflow:hidden;border-radius:18px;box-shadow:0 30px 70px #12030a99;border:1px solid #ffffff22;transform:translateY(var(--rv-sp,0px))}
+.rv-collage img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.05);transition:filter 1s var(--rv-ease),transform 1.4s var(--rv-ease)}
+.rv-collage figure:hover img{filter:none;transform:scale(1.06)}
+.rv-collage-a{left:0;top:0;width:72%;height:66%}
+.rv-collage-b{right:0;top:28%;width:46%;height:42%;z-index:2}
+.rv-collage-c{left:12%;bottom:0;width:40%;height:34%;z-index:3}
+.rv-collage-card{position:absolute;right:6%;bottom:4%;z-index:4;display:grid;gap:4px;padding:22px 24px;border-radius:14px;background:var(--rv-ivory);color:var(--rv-bordeaux);box-shadow:0 24px 50px #12030a80;transform:translateY(var(--rv-sp,0px)) rotate(-3deg)}
+.rv-collage-card span{font-family:var(--rv-serif);font-style:italic;font-size:1.3rem}
+.rv-collage-card strong{font-family:var(--rv-serif);font-style:italic;font-weight:500;font-size:2.6rem;line-height:1}
+.rv-collage-card small{margin-top:8px;font-family:var(--rv-sans);font-size:.58rem;font-weight:700;letter-spacing:.2em}
+@media(max-width:900px){.rv-collage{min-height:480px;margin-top:20px}}
+@media(max-width:600px){.rv-collage{min-height:380px}.rv-collage-card{padding:14px 16px}.rv-collage-card strong{font-size:1.8rem}}
+
+/* Home: final CTA over a photograph */
+.rv-final-photo{background:var(--rv-deep);--rv-x:50%;--rv-y:50%;--rv-r:0px;transition:--rv-r 1.4s var(--rv-ease)}
+.rv-final-photo .rv-stage{z-index:-1}
+.rv-final-photo .rv-stage-shade{background:radial-gradient(ellipse at center,#250a15b3 0%,#250a1566 60%,#250a15cc 100%)}
+
+/* Servizi: horizontal photo gallery */
+.rv-gallery{background:#2f0c1a;overflow:hidden}
+.rv-gallery .rv-head{grid-template-columns:minmax(0,1fr) auto}
+.rv-gallery-nav{grid-column:2;grid-row:2;display:flex;gap:10px}
+.rv-gallery-btn{width:56px;height:56px;border:1px solid #e9cdd866;border-radius:50%;background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .3s,color .3s}
+.rv-gallery-btn:hover{background:var(--rv-ivory);color:var(--rv-bordeaux)}
+.rv-gallery-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,calc((100vw - 1200px)/2));padding:6px max(4vw,calc((100vw - 1200px)/2)) 30px;scrollbar-width:none;cursor:grab}
+.rv-gallery-track::-webkit-scrollbar{display:none}
+.rv-gallery-track.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.rv-shot{position:relative;flex:0 0 min(44vw,620px);height:min(68vh,560px);min-width:0;overflow:hidden;border-radius:22px;scroll-snap-align:start;color:#fff;border:1px solid #ffffff1f}
+.rv-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.7);transform:scale(1.05);transition:filter 1s var(--rv-ease),transform 1.4s var(--rv-ease);pointer-events:none}
+.rv-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#250a15f2 5%,#3a102055 55%,transparent)}
+.rv-shot:hover img,.rv-shot:focus-visible img,.rv-shot.is-centered img{filter:none;transform:scale(1)}
+.rv-shot-num{position:absolute;top:22px;left:24px;z-index:2;font-family:var(--rv-sans);font-size:.7rem;font-weight:600;letter-spacing:.18em;color:#f5eaddcc}
+.rv-shot-copy{position:absolute;left:26px;right:26px;bottom:26px;z-index:2;display:grid;gap:14px}
+.rv-shot-copy strong{font-family:var(--rv-serif);font-weight:500;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;letter-spacing:-.02em}
+.rv-shot-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--rv-sans);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rv-blush)}
+.rv-shot-link i{font-style:normal;transition:transform .4s var(--rv-ease)}
+.rv-shot:hover .rv-shot-link i{transform:translateX(6px)}
+@media(max-width:700px){.rv-shot{flex-basis:82vw;height:62vh}.rv-gallery-nav{display:none}}
+
+/* Come funziona: a photograph opens inside each step as it lights up */
+.rv-step-photo{margin:0 0 26px;overflow:hidden;border-radius:16px;aspect-ratio:16/9;transition:clip-path 1.2s var(--rv-ease)}
+.rv-js .rv-step-photo{clip-path:inset(100% 0 0 0 round 16px)}
+.rv-step-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--rv-ease)}
+.rv-js .rv-step-photo img{transform:scale(1.2)}
+.rv-js .rv-step.rv-lit .rv-step-photo{clip-path:inset(0 0 0 0 round 16px)}
+.rv-js .rv-step.rv-lit .rv-step-photo img{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.rv-step-photo{clip-path:none}.rv-step-photo img{transform:none}.rv-photo-hero .rv-photo{transform:none}}
+@media(max-width:600px){.rv-photo-hero-title{font-size:clamp(2rem,9.6vw,2.6rem)}.rv-photo-hero{padding:140px 0 90px}}

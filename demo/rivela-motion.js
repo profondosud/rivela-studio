@@ -156,6 +156,59 @@
     update();
   }
 
+
+  /* Photo heroes and photo sections: entrance + a light that reveals the colour photo */
+  document.querySelectorAll('.rv-photo-hero').forEach(sec => setTimeout(() => sec.classList.add('is-ready'), reduce ? 0 : 150));
+  document.querySelectorAll('[data-spot-reveal]').forEach(sec => {
+    let tx = .7, ty = .45, cx = tx, cy = ty, active = false, raf = 0, opened = false;
+    const radius = () => Math.max(130, Math.min(innerWidth, sec.offsetHeight) * (innerWidth < 700 ? .3 : .26));
+    const loop = t => {
+      if (!active && !reduce) { tx = .6 + Math.sin(t / 2800 + 1) * .22; ty = .5 + Math.cos(t / 3600) * .2; }
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      sec.style.setProperty('--rv-x', `${(cx * 100).toFixed(2)}%`);
+      sec.style.setProperty('--rv-y', `${(cy * 100).toFixed(2)}%`);
+      raf = requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(es => es.forEach(e => {
+      cancelAnimationFrame(raf);
+      if (!e.isIntersecting) return;
+      if (!opened) { opened = true; sec.style.setProperty('--rv-r', `${Math.round(radius() * 1.8)}px`); setTimeout(() => sec.style.setProperty('--rv-r', `${Math.round(radius())}px`), 1500); }
+      if (!reduce) raf = requestAnimationFrame(loop);
+    }), { threshold: .2 }).observe(sec);
+    if (finePointer) {
+      sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; active = true; });
+      sec.addEventListener('pointerleave', () => { active = false; });
+    }
+  });
+
+  /* Layered parallax (collage) */
+  const speedEls = [...document.querySelectorAll('[data-speed]')];
+  if (speedEls.length && !reduce) {
+    let tk2 = false;
+    const par = () => { tk2 = false; speedEls.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const c = r.top + r.height / 2 - innerHeight / 2; el.style.setProperty('--rv-sp', `${(c * -parseFloat(el.dataset.speed)).toFixed(1)}px`); }); };
+    window.addEventListener('scroll', () => { if (!tk2) { tk2 = true; requestAnimationFrame(par); } }, { passive: true });
+    par();
+  }
+
+  /* Gallery: arrows, drag to scroll, colour on the card in view */
+  document.querySelectorAll('[data-gallery]').forEach(track => {
+    const sec = track.closest('section');
+    const step = () => (track.querySelector('.rv-shot')?.offsetWidth || 400) + 22;
+    sec?.querySelector('[data-gallery-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    sec?.querySelector('[data-gallery-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); } if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); } });
+    let down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+    window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); } track.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('is-dragging'); });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
+    if ('IntersectionObserver' in window) {
+      const cio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-centered', e.intersectionRatio > .75)), { root: track, threshold: [0, .75, 1] });
+      track.querySelectorAll('.rv-shot').forEach(s => cio.observe(s));
+    }
+  });
+
   /* Marquee: duplicate content for a seamless loop */
   if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
 
