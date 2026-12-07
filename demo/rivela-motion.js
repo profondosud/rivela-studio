@@ -278,6 +278,30 @@
     sync();
   });
 
+
+  /* Home welcome: photo grows from a card to full screen */
+  const wl = document.querySelector('[data-welcome]');
+  if (wl && !reduce) {
+    const start = () => innerWidth <= 900 ? [56, 5, 5, 5, 20] : [16, 5, 16, 54, 26];
+    let tk3 = false;
+    const upd = () => {
+      tk3 = false;
+      const r = wl.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      const g = Math.min(1, p / .72), e = 1 - Math.pow(1 - g, 3);
+      const [t, ri, b, l, rad] = start();
+      wl.style.setProperty('--wl-t', `${(t * (1 - e)).toFixed(2)}%`);
+      wl.style.setProperty('--wl-r', `${(ri * (1 - e)).toFixed(2)}%`);
+      wl.style.setProperty('--wl-b', `${(b * (1 - e)).toFixed(2)}%`);
+      wl.style.setProperty('--wl-l', `${(l * (1 - e)).toFixed(2)}%`);
+      wl.style.setProperty('--wl-rad', `${(rad * (1 - e)).toFixed(1)}px`);
+      wl.style.setProperty('--wl-p', p.toFixed(4));
+    };
+    window.addEventListener('scroll', () => { if (!tk3) { tk3 = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+
   /* Marquee: duplicate content for a seamless loop */
   if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
 
