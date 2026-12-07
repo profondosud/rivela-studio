@@ -14,7 +14,8 @@ html.swi-lock{overflow:hidden}
 .swi-sheen{position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.85) 49%,rgba(173,222,0,.7) 51%,transparent 58%) 130% 0/300% 100% no-repeat;-webkit-mask:url(images/intro-logo.webp) center/100% 100% no-repeat;mask:url(images/intro-logo.webp) center/100% 100% no-repeat;opacity:0}
 #intro.swi.sheen .swi-sheen{opacity:1;animation:swi-sheen 1.25s cubic-bezier(.45,0,.2,1) forwards}
 @keyframes swi-sheen{to{background-position:-30% 0}}
-.swi-dark{position:absolute;inset:0;background:#000;pointer-events:none;animation:swi-on .9s steps(1,end) .05s forwards,swi-fade .5s ease .25s forwards}
+.swi-dark{position:absolute;inset:0;background:#000;pointer-events:none}
+#intro.swi.go .swi-dark{animation:swi-on .9s steps(1,end) .05s forwards,swi-fade .5s ease .25s forwards}
 @keyframes swi-on{0%{opacity:1}20%{opacity:.55}30%{opacity:.95}45%{opacity:.4}55%{opacity:.8}100%{opacity:.8}}
 @keyframes swi-fade{to{opacity:0}}
 .swi-bottom{position:absolute;left:0;right:0;bottom:12vh;display:grid;justify-items:center;gap:.9rem;text-align:center;padding:0 6vw}

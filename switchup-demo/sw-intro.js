@@ -55,6 +55,7 @@
     timers.push(setTimeout(() => intro.classList.add('sheen'), D.sheen * 1000));
     timers.push(setTimeout(() => intro.classList.add('tag'), D.tag * 1000));
     timers.push(setTimeout(finish, D.out * 1000));
+    intro.classList.add('go');
     const t0 = performance.now(); let last = 0, settled = false;
     const frame = now => {
       if (finished && intro.classList.contains('gone')) return;

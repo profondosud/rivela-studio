@@ -1236,7 +1236,12 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 @media(max-width:560px){.whatsapp-float{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:1.9rem}}
 </style>
 <link rel="stylesheet" href="switchup-motion.css?v=2">
-<link rel="stylesheet" href="sw-intro.css?v=5">
+<link rel="preload" as="image" href="images/intro-logo.webp">
+<link rel="preload" as="image" href="images/intro-logo-blur.webp">
+<link rel="preload" as="image" href="images/intro-skid.webp">
+<link rel="preload" as="image" href="images/intro-asphalt.jpg">
+<link rel="preload" as="image" href="images/intro-smoke.webp">
+<link rel="stylesheet" href="sw-intro.css?v=6">
 </head>
 <body>
 
@@ -1978,7 +1983,7 @@ contactForm.addEventListener('submit',e=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});
 })();
 </script>
-<script src="sw-intro.js?v=5"></script>
+<script src="sw-intro.js?v=6"></script>
 <script src="switchup-motion.js?v=2"></script>
 </body>
 </html>
