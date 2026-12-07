@@ -1,12 +1,6 @@
 /* Rivela motion layer: shared by every page. Progressive: without JS, or with reduced motion, everything stays visible. */
 :root{--rv-bordeaux:#3a1020;--rv-deep:#250a15;--rv-wine:#4b1b2c;--rv-rose:#c9a3b3;--rv-blush:#e9cdd8;--rv-ivory:#f5eadd;--rv-line:#785461;--rv-ease:cubic-bezier(.22,1,.36,1);--rv-sans:Inter,'Helvetica Neue',Arial,sans-serif;--rv-serif:'Cormorant Garamond',Georgia,serif;--rv-display:'Bodoni Moda',Didot,'Times New Roman',serif}
 
-/* Smooth page-to-page transitions (Chrome, Edge, Safari 18+) */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:rv-vt-out .35s var(--rv-ease) both}
-::view-transition-new(root){animation:rv-vt-in .55s var(--rv-ease) both}
-@keyframes rv-vt-out{to{opacity:0;transform:translateY(-10px)}}
-@keyframes rv-vt-in{from{opacity:0;transform:translateY(14px)}}
 
 /* Scroll progress bar + header that hides while reading and returns when scrolling up */
 .rv-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1001;transform-origin:0 50%;transform:scaleX(var(--rv-progress,0));background:linear-gradient(90deg,var(--rv-rose),var(--rv-ivory));pointer-events:none}
@@ -16,7 +10,7 @@
 body.menu-open .header{transform:none!important}
 
 /* Reveal on scroll */
-.rv-js [data-reveal],.rv-js [data-reveal-group]>*{opacity:0;transform:translateY(34px);transition:opacity .9s var(--rv-ease),transform 1s var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
+.rv-js [data-reveal],.rv-js [data-reveal-group]>*{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--rv-ease),transform 1.2s var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
 .rv-js [data-reveal].is-in,.rv-js [data-reveal-group]>.is-in{opacity:1;transform:none}
 
 /* Magnetic buttons */
@@ -59,7 +53,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .eyebrow,.section-kicker,.menu-overline,.showcase-caption,.portfolio-type{font-family:var(--rv-sans)!important;font-feature-settings:"ss01","tnum"}
 
 @media(prefers-reduced-motion:reduce){
- ::view-transition-old(root),::view-transition-new(root){animation:none}
  .rv-js [data-reveal],.rv-js [data-reveal-group]>*{opacity:1!important;transform:none!important;transition:none!important}
  .rv-marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
  [data-tilt],[data-magnetic]{transform:none!important}
@@ -75,3 +68,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  #portfolio .portfolio-card .portfolio-preview img,#portfolio .portfolio-card:not(:first-child) .portfolio-preview img{aspect-ratio:16/9!important;object-fit:cover!important}
  #portfolio .portfolio-copy,#portfolio .portfolio-card:first-child .portfolio-copy,#portfolio .portfolio-card:last-child .portfolio-copy{padding:24px 26px 28px!important;border:0!important}
 }
+
+/* Page transition curtain */
+.rv-curtain{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:#1d0710;color:#f5eadd;transform:translateY(100%);pointer-events:none;transition:transform .62s cubic-bezier(.76,0,.24,1)}
+.rv-curtain span{font-family:var(--rv-serif);font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.03em;opacity:0;transform:translateY(16px);transition:opacity .4s ease .25s,transform .6s var(--rv-ease) .2s}
+.rv-curtain.is-in{transform:none;pointer-events:auto}
+.rv-curtain.is-in span{opacity:1;transform:none}
+html.rv-arriving body::after{content:"Rivela";position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:#1d0710;color:#f5eadd;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.03em;animation:rv-lift .9s cubic-bezier(.76,0,.24,1) .15s forwards;pointer-events:none}
+@keyframes rv-lift{to{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){html.rv-arriving body::after{display:none}}

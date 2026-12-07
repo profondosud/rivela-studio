@@ -7,6 +7,30 @@
   const isHome = document.body.classList.contains('home');
   if (!isHome) document.body.classList.add('rv-inner');
 
+
+  /* Page transitions: a bordeaux curtain carrying the brand rises over the page, then lifts on arrival */
+  try { if (sessionStorage.getItem('rv-nav')) { sessionStorage.removeItem('rv-nav'); setTimeout(() => root.classList.remove('rv-arriving'), 1200); } } catch (e) {}
+  if (!reduce) {
+    const curtain = document.createElement('div');
+    curtain.className = 'rv-curtain'; curtain.setAttribute('aria-hidden', 'true');
+    curtain.innerHTML = '<span>Rivela</span>';
+    document.body.appendChild(curtain);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self') return;
+      if (a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rv-nav', '1'); } catch (err) {}
+      curtain.classList.add('is-in');
+      setTimeout(() => { location.href = url.href; }, 620);
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-in'); });
+  }
+
   /* Inner pages: opt existing blocks into the motion system */
   if (!isHome) {
     const revealSel = '.compact-heading,.section-kicker,.process-heading,.service-price-link,.illustration-note,.pricing-note,.benefits-intro,.benefits-board,.project-launch-copy,.brief-cta .btn,.contact-compact .wrap>*,.page-hero .wrap>*';
@@ -73,7 +97,7 @@
   const hero = document.querySelector('.rv-hero');
   if (hero) {
     const introPlaying = !!document.querySelector('.rivela-intro');
-    setTimeout(() => hero.classList.add('is-ready'), reduce ? 0 : introPlaying ? 3150 : 120);
+    setTimeout(() => hero.classList.add('is-ready'), reduce ? 0 : introPlaying ? 2350 : 120);
     const rotator = hero.querySelector('[data-rotator]');
     if (rotator && !reduce) {
       const items = [...rotator.children];
@@ -86,7 +110,7 @@
         items[index].classList.remove('is-leaving'); items[index].classList.add('is-active');
         setTimeout(() => current.classList.remove('is-leaving'), 800);
         hero.dispatchEvent(new CustomEvent('rv-rotate', { detail: index }));
-      }, 4200), introPlaying ? 3600 : 900);
+      }, 4200), introPlaying ? 3000 : 900);
     }
     if (finePointer && !reduce) {
       const screens = [...hero.querySelectorAll('[data-depth]')];
@@ -120,7 +144,7 @@
     let tx = .68, ty = .48, cx = tx, cy = ty, active = false, raf = 0;
     const baseR = () => Math.max(150, Math.min(innerWidth, innerHeight) * (innerWidth < 700 ? .28 : .24));
     const open = () => { rh.style.setProperty('--rv-r', `${Math.round(baseR() * 1.9)}px`); setTimeout(() => rh.style.setProperty('--rv-r', `${Math.round(baseR())}px`), 1700); };
-    setTimeout(open, reduce ? 0 : introPlaying ? 3300 : 400);
+    setTimeout(open, reduce ? 0 : introPlaying ? 2400 : 400);
     const loop = t => {
       if (!active && !reduce) { tx = .62 + Math.sin(t / 2600) * .2; ty = .5 + Math.cos(t / 3400) * .18; }
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
@@ -185,7 +209,7 @@
   const speedEls = [...document.querySelectorAll('[data-speed]')];
   if (speedEls.length && !reduce) {
     let tk2 = false;
-    const par = () => { tk2 = false; speedEls.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const c = r.top + r.height / 2 - innerHeight / 2; el.style.setProperty('--rv-sp', `${(c * -parseFloat(el.dataset.speed)).toFixed(1)}px`); }); };
+    const par = () => { tk2 = false; speedEls.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const c = r.top + r.height / 2 - innerHeight / 2; el.style.setProperty('--rv-sp', `${Math.max(-36, Math.min(36, c * -parseFloat(el.dataset.speed))).toFixed(1)}px`); }); };
     window.addEventListener('scroll', () => { if (!tk2) { tk2 = true; requestAnimationFrame(par); } }, { passive: true });
     par();
   }
@@ -239,6 +263,19 @@
     else { const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); bio.unobserve(e.target); } }), { threshold: .25 }); benefits.forEach(b => bio.observe(b)); }
   }
 
+
+  /* Contact: service chips drive the (hidden) select used by the form logic */
+  document.querySelectorAll('[data-service-chips]').forEach(group => {
+    const select = group.closest('form')?.querySelector('select[name="service"]');
+    if (!select) return;
+    const chips = [...group.querySelectorAll('[data-value]')];
+    const sync = () => chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.value === select.value)));
+    chips.forEach(c => c.addEventListener('click', () => { select.value = c.dataset.value; select.dispatchEvent(new Event('change', { bubbles: true })); sync(); }));
+    select.addEventListener('change', sync);
+    window.addEventListener('pageshow', () => setTimeout(sync, 0));
+    sync();
+  });
+
   /* Marquee: duplicate content for a seamless loop */
   if (!reduce) document.querySelectorAll('[data-marquee]').forEach(track => { [...track.children].forEach(c => track.appendChild(c.cloneNode(true))); });
 
@@ -255,8 +292,8 @@
     counters.forEach(c => countIO.observe(c));
   }
 
-  if (finePointer && !reduce) {
-    /* Magnetic buttons */
+  if (false) {
+    /* Magnetic buttons, tilt and card spotlight: retired for a calmer, more professional feel */
     document.querySelectorAll('[data-magnetic]').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();
