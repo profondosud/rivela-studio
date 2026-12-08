@@ -16,10 +16,10 @@
 
   const show = i => {
     photos.forEach((p, k) => p.classList.toggle('on', k === i));
-    if (caption && items[i]) caption.textContent = items[i].querySelector('.swn-name').textContent;
+    if (caption && photos[i]) caption.textContent = photos[i].dataset.cap || '';
   };
 
-  const openMenu = () => {
+  const openMenu = (byKey) => {
     if (open) return; open = true; clear();
     root.classList.remove('swn-closing'); root.classList.add('swn-open');
     btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', btn.dataset.close || 'Chiudi il menu');
@@ -32,7 +32,7 @@
       at(260 + lights.length * 85 + 140, () => { lights.forEach(l => l.className = 'go'); root.classList.add('swn-ready'); });
       at(260 + lights.length * 85 + 700, () => lights.forEach(l => l.className = ''));
     }
-    at(reduce ? 0 : 450, () => items[cur]?.focus({ preventScroll: true }));
+    if (byKey) at(reduce ? 0 : 450, () => items[cur]?.focus({ preventScroll: true }));
   };
   const closeMenu = (then) => {
     if (!open) { then && then(); return; } open = false; clear();
@@ -45,7 +45,7 @@
     btn.focus({ preventScroll: true });
   };
 
-  btn.addEventListener('click', () => open ? closeMenu() : openMenu());
+  btn.addEventListener('click', e => open ? closeMenu() : openMenu(e.detail === 0));
   addEventListener('keydown', e => {
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); closeMenu(); }

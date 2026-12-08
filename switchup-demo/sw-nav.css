@@ -94,6 +94,8 @@ html.swn-ready .swn-side{opacity:1;transform:none}
 .swn-photo{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.08)}
 .swn-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s ease,transform 1.2s var(--swn-out)}
 .swn-photo img.on{opacity:1;transform:none}
+.swn-photo img.swn-brand{object-fit:contain;padding:0 14%;background:#0d0e10 url(images/intro-asphalt.jpg) center/320px}
+.swn-photo img.swn-shot{object-position:center top}
 .swn-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
 .swn-photo figcaption{position:absolute;left:1rem;bottom:.85rem;z-index:1;font:700 .66rem/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f4f4f6}
 .swn-pit{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem}
