@@ -43,7 +43,7 @@
       const dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingQuality = 'high';
-      lw = Math.min(w * (w < 700 ? .86 : .58), 1050); lh = lw * 553 / 2800; cx = w / 2; cy = h * .42;
+      lw = Math.min(w * (w < 700 ? .86 : .58), 1050); lh = lw * 594 / 2815; cx = w / 2; cy = h * .42;
       mh = Math.max(20, Math.min(56, lh * .34)); my = cy + lh / 2 + mh * 1.05;
     };
     resize(); addEventListener('resize', resize);
