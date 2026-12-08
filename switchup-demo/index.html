@@ -1235,7 +1235,8 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 .whatsapp-float:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:560px){.whatsapp-float{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:1.9rem}}
 </style>
-<link rel="stylesheet" href="switchup-motion.css?v=2">
+<link rel="stylesheet" href="sw-nav.css?v=2">
+<link rel="stylesheet" href="switchup-motion.css?v=3">
 <link rel="preload" as="image" href="images/intro-logo.webp?v=2">
 <link rel="preload" as="image" href="images/intro-logo-blur.webp?v=2">
 <link rel="preload" as="image" href="images/intro-skid.webp">
@@ -1263,27 +1264,48 @@ footer{padding:3.5rem 1.25rem 6.5rem}
 </div>
 
 <!-- ─── NAV ───────────────────────────────────── -->
-<nav id="nav">
-  <a href="index.html" class="nav-logo">
-    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP">
-  </a>
-  <button class="nav-cta nav-cta-mobile" data-i18n="nav_cta" onclick="document.getElementById('contact-modal').classList.add('open')">Parliamone</button>
-  <button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
-  <div class="nav-links" id="primary-navigation">
-    <a href="#home" data-i18n="nav_home">Home</a>
-    <a href="#about" data-i18n="nav_about">Chi siamo</a>
-    <a href="#process" data-i18n="nav_process">Come lavoriamo</a>
-    <a href="#why" data-i18n="nav_problem">Perché funziona</a>
-    <a href="servizi.html" data-i18n="nav_service">Servizi</a>
-    <a href="#projects" data-i18n="nav_projects">Progetti</a>
-    <button class="nav-cta nav-cta-desktop" data-i18n="nav_cta" onclick="document.getElementById('contact-modal').classList.add('open')">Parliamone</button>
-    <div class="lang-sw">
-      <button class="lang-btn active" data-lang="it">IT</button>
-      <button class="lang-btn" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
+<header class="swn" id="nav">
+  <a href="index.html" class="swn-logo nav-logo" aria-label="SWITCH UP, torna alla home"><img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP"></a>
+  <div class="swn-right">
+    <button class="swn-cta" type="button" data-open-contact><span data-i18n="nav_cta">Parliamone</span></button>
+    <button class="swn-burger" type="button" aria-expanded="false" aria-controls="swn-menu" aria-label="Apri il menu" data-open="Apri il menu" data-close="Chiudi il menu">
+      <span class="swn-burger-label" aria-hidden="true"><span>Menu</span><span data-i18n="menu_close">Chiudi</span></span>
+      <span class="swn-burger-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
-</nav>
+</header>
+<div class="swn-menu" id="swn-menu" aria-hidden="true">
+  <div class="swn-panel"><div class="swn-skid"></div><div class="swn-checker"></div></div>
+  <div class="swn-inner">
+    <div>
+      <div class="swn-lights" aria-hidden="true"><span class="swn-lights-row"><b></b><b></b><b></b><b></b><b></b></span><span class="swn-kicker" data-i18n="menu_kicker">Lights out</span></div>
+      <ul class="swn-list">
+      <li><a class="swn-item is-current" href="#home" aria-current="page"><span class="swn-pos">P1</span><span class="swn-name" data-i18n="nav_home">Home</span><span class="swn-sub" data-i18n="menu_s1">Il punto di partenza</span></a></li>
+      <li><a class="swn-item" href="#about"><span class="swn-pos">P2</span><span class="swn-name" data-i18n="nav_about">Chi siamo</span><span class="swn-sub" data-i18n="menu_s2">Le persone dietro SWITCH UP</span></a></li>
+      <li><a class="swn-item" href="#process"><span class="swn-pos">P3</span><span class="swn-name" data-i18n="nav_process">Come lavoriamo</span><span class="swn-sub" data-i18n="menu_s3">Tre passaggi, dal box al sito</span></a></li>
+      <li><a class="swn-item" href="#why"><span class="swn-pos">P4</span><span class="swn-name" data-i18n="nav_problem">Perché funziona</span><span class="swn-sub" data-i18n="menu_s4">Visibilità che porta sponsor</span></a></li>
+      <li><a class="swn-item" href="servizi.html"><span class="swn-pos">P5</span><span class="swn-name" data-i18n="nav_service">Servizi</span><span class="swn-sub" data-i18n="menu_s5">Siti, social, stampa e presentazioni</span></a></li>
+      <li><a class="swn-item" href="#projects"><span class="swn-pos">P6</span><span class="swn-name" data-i18n="nav_projects">Progetti</span><span class="swn-sub" data-i18n="menu_s6">I piloti che seguiamo</span></a></li>
+      </ul>
+    </div>
+    <aside class="swn-side">
+      <figure class="swn-photo">
+        <img src="https://ab39.it/foto/hero-naturale.jpg" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/ruben-garage.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-box.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-bmw.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/ruben-presentazione.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-podio-civ.webp" alt="" loading="lazy" decoding="async">
+        <figcaption>Home</figcaption>
+      </figure>
+      <div class="swn-pit">
+        <div class="swn-contact"><h4 data-i18n="menu_contact">Contatti</h4><a href="https://wa.me/393802192386" target="_blank" rel="noopener">WhatsApp +39 380 219 2386</a><a href="mailto:switchup.gass@gmail.com">switchup.gass@gmail.com</a></div>
+        <div><h4 data-i18n="menu_lang">Lingua</h4><div class="swn-lang"><button class="lang-btn active" type="button" data-lang="it">IT</button><button class="lang-btn" type="button" data-lang="es">ES</button><button class="lang-btn" type="button" data-lang="en">EN</button></div></div>
+      </div>
+      <button class="swn-cta" type="button" data-open-contact><span data-i18n="nav_cta">Parliamone</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </aside>
+  </div>
+</div>
 
 <!-- ─── HERO (foto piena) ────────────────────── -->
 <section class="closing top-hero" id="home">
@@ -1707,7 +1729,7 @@ const T={
   it:{
     pad_tag:'Dal paddock',pad_h1:'Dal box alla pista',pad_h2:'fino al tuo sito',pad_c1:'Il lavoro nel box',pad_c2:'La gara',pad_c3:'I risultati da raccontare',pad_w1:'Social',pad_w2:'Media kit',pad_w3:'Rassegna stampa',pad_w4:'Presentazioni',pad_w5:'Siti web',pad_w6:'In pista',proj_ruben:'Pilota spagnolo del Moto2 European Championship con SF Racing. Sito ufficiale in spagnolo con carriera, JuniorGP, calendario gare, social, galleria e una sezione dedicata agli sponsor.',
     nav_home:'Home',nav_about:'Chi siamo',nav_problem:'Perché funziona',nav_projects:'Progetti',nav_process:'Come lavoriamo',names_kicker:'Fondatori di Switch Up',names_role:'<b>2 piloti internazionali</b> che conoscono il paddock da dentro e mettono la loro esperienza al servizio degli atleti.',
-    nav_service:'Servizi',nav_cta:'Parliamone',
+    nav_service:'Servizi',menu_kicker:'Lights out',menu_close:'Chiudi',menu_contact:'Contatti',menu_lang:'Lingua',menu_s1:'Il punto di partenza',menu_s2:'Le persone dietro SWITCH UP',menu_s3:'Tre passaggi, dal box al sito',menu_s4:'Visibilità che porta sponsor',menu_s5:'Siti, social, stampa e presentazioni',menu_s6:'I piloti che seguiamo',nav_cta:'Parliamone',
     pilots_h:'Da chi<br>ha gareggiato.<br>',pilots_em:'Per chi compete.',
     pilots_p1:'Siamo Andrea Bettin e Marco Paonessa, piloti di campionati internazionali. Conosciamo la vita in pista e le sfide che comporta raccontare il proprio percorso e cercare sponsor. Con Switch Up aiutiamo gli atleti a presentarsi con chiarezza e a valorizzare il lavoro che porta a ogni risultato.',
     pilots_p2:'Per questo <strong>SWITCH UP funziona</strong>: non è teoria. Facciamo siti per team di qualsiasi sport (moto, auto, calcio, ciclismo, arti marziali) con la mentalità di chi ha vissuto la competizione dall\'interno.',
@@ -1769,7 +1791,7 @@ const T={
   es:{
     pad_tag:'Desde el paddock',pad_h1:'Del box a la pista',pad_h2:'hasta tu web',pad_c1:'El trabajo en el box',pad_c2:'La carrera',pad_c3:'Los resultados que contar',pad_w1:'Redes sociales',pad_w2:'Media kit',pad_w3:'Prensa',pad_w4:'Presentaciones',pad_w5:'Sitios web',pad_w6:'En pista',proj_ruben:'Piloto español del Moto2 European Championship con SF Racing. Web oficial en español con trayectoria, JuniorGP, calendario de carreras, redes, galería y una sección dedicada a los patrocinadores.',
     nav_home:'Inicio',nav_about:'Quiénes somos',nav_problem:'Por qué funciona',nav_projects:'Proyectos',nav_process:'Así trabajamos',names_kicker:'Fundadores de Switch Up',names_role:'<b>2 pilotos internacionales</b> que conocen el paddock desde dentro y ponen su experiencia al servicio de los atletas.',
-    nav_service:'Servicios',nav_cta:'Hablemos',
+    nav_service:'Servicios',menu_kicker:'Lights out',menu_close:'Cerrar',menu_contact:'Contacto',menu_lang:'Idioma',menu_s1:'El punto de partida',menu_s2:'Las personas detrás de SWITCH UP',menu_s3:'Tres pasos, del box a la web',menu_s4:'Visibilidad que atrae patrocinadores',menu_s5:'Webs, redes, prensa y presentaciones',menu_s6:'Los pilotos que acompañamos',nav_cta:'Hablemos',
     pilots_h:'De quien<br>ha competido.<br>',pilots_em:'Para quien compite.',
     pilots_p1:'Somos Andrea Bettin y Marco Paonessa, pilotos. Conocemos la vida en el circuito y sabemos lo difícil que puede ser encontrar patrocinadores y contar bien la propia trayectoria. Con Switch Up ayudamos a los deportistas a presentarse con cuidado y a mostrar el trabajo que hay detrás de cada resultado.',
     pilots_p2:'Por eso <strong>SWITCH UP funciona</strong>: no es teoría. Creamos sitios para equipos de cualquier deporte (moto, auto, fútbol, ciclismo, artes marciales) con la mentalidad de quien ha vivido la competición por dentro.',
@@ -1831,7 +1853,7 @@ const T={
   en:{
     pad_tag:'From the paddock',pad_h1:'From the garage to the track',pad_h2:'all the way to your website',pad_c1:'Work in the garage',pad_c2:'The race',pad_c3:'Results worth telling',pad_w1:'Social media',pad_w2:'Media kit',pad_w3:'Press',pad_w4:'Presentations',pad_w5:'Websites',pad_w6:'On track',proj_ruben:'Spanish rider in the Moto2 European Championship with SF Racing. Official website in Spanish with career, JuniorGP, race calendar, social media, gallery and a section for sponsors.',
     nav_home:'Home',nav_about:'Who we are',nav_problem:'Why it works',nav_projects:'Projects',nav_process:'How we work',names_kicker:'Switch Up founders',names_role:'<b>2 international riders</b> who know the paddock from the inside and put their experience at the service of athletes.',
-    nav_service:'Services',nav_cta:'Let\'s Talk',
+    nav_service:'Services',menu_kicker:'Lights out',menu_close:'Close',menu_contact:'Contact',menu_lang:'Language',menu_s1:'Where it all starts',menu_s2:'The people behind SWITCH UP',menu_s3:'Three steps, from the garage to the web',menu_s4:'Visibility that brings sponsors',menu_s5:'Websites, social, press and decks',menu_s6:'The riders we work with',nav_cta:'Let\'s Talk',
     pilots_h:'Built by those<br>who competed.<br>',pilots_em:'For those who compete.',
     pilots_p1:'We are Andrea Bettin and Marco Paonessa, both riders. We know life at the track and how challenging it can be to find sponsors and tell your story well. We started Switch Up to help athletes present themselves clearly and show the work behind every result.',
     pilots_p2:'That\'s why <strong>SWITCH UP works</strong>: it\'s not theory. We build sites for teams in any sport (motorbikes, cars, football, cycling, martial arts) with the mindset of those who\'ve lived competition from the inside.',
@@ -1997,7 +2019,8 @@ contactForm.addEventListener('submit',e=>{
 })();
 </script>
 <script src="sw-intro.js?v=8"></script>
-<script src="switchup-motion.js?v=2"></script>
+<script src="sw-nav.js?v=2"></script>
+<script src="switchup-motion.js?v=3"></script>
 </body>
 </html>
 

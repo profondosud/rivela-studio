@@ -461,26 +461,53 @@ footer::before{
 .team-hero{border-top:1px solid rgba(173,222,0,.18)}
 .team-hero .services-cta-kicker{display:block;margin-bottom:1rem}
 </style>
-<link rel="stylesheet" href="switchup-motion.css?v=1">
+<link rel="stylesheet" href="sw-nav.css?v=2">
+<link rel="stylesheet" href="switchup-motion.css?v=3">
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="nav">
-  <a href="index.html" class="nav-logo">
-    <img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP">
-  </a>
-  <button class="nav-cta nav-cta-mobile" type="button" data-open-contact>Parliamone</button>
-  <button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
-  <div class="nav-links" id="primary-navigation">
-    <a href="index.html#home">Home</a>
-    <a href="index.html#why">Perché Noi</a>
-    <a href="index.html#projects">Progetti</a>
-    <a href="index.html#process">Come Funziona</a>
-    <a href="servizi.html" style="color:var(--p)">Servizi</a>
-    <button class="nav-cta nav-cta-desktop" type="button" data-open-contact>Parliamone</button>
+<header class="swn" id="nav">
+  <a href="index.html" class="swn-logo nav-logo" aria-label="SWITCH UP, torna alla home"><img src="https://switchup-agency.it/images/logo-switchup-hd.png" width="1600" height="423" alt="SWITCH UP"></a>
+  <div class="swn-right">
+    <button class="swn-cta" type="button" data-open-contact><span data-i18n="nav_cta">Parliamone</span></button>
+    <button class="swn-burger" type="button" aria-expanded="false" aria-controls="swn-menu" aria-label="Apri il menu" data-open="Apri il menu" data-close="Chiudi il menu">
+      <span class="swn-burger-label" aria-hidden="true"><span>Menu</span><span data-i18n="menu_close">Chiudi</span></span>
+      <span class="swn-burger-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
-</nav>
+</header>
+<div class="swn-menu" id="swn-menu" aria-hidden="true">
+  <div class="swn-panel"><div class="swn-skid"></div><div class="swn-checker"></div></div>
+  <div class="swn-inner">
+    <div>
+      <div class="swn-lights" aria-hidden="true"><span class="swn-lights-row"><b></b><b></b><b></b><b></b><b></b></span><span class="swn-kicker" data-i18n="menu_kicker">Lights out</span></div>
+      <ul class="swn-list">
+      <li><a class="swn-item" href="index.html#home"><span class="swn-pos">P1</span><span class="swn-name" data-i18n="nav_home">Home</span><span class="swn-sub" data-i18n="menu_s1">Il punto di partenza</span></a></li>
+      <li><a class="swn-item" href="index.html#about"><span class="swn-pos">P2</span><span class="swn-name" data-i18n="nav_about">Chi siamo</span><span class="swn-sub" data-i18n="menu_s2">Le persone dietro SWITCH UP</span></a></li>
+      <li><a class="swn-item" href="index.html#process"><span class="swn-pos">P3</span><span class="swn-name" data-i18n="nav_process">Come lavoriamo</span><span class="swn-sub" data-i18n="menu_s3">Tre passaggi, dal box al sito</span></a></li>
+      <li><a class="swn-item" href="index.html#why"><span class="swn-pos">P4</span><span class="swn-name" data-i18n="nav_problem">Perché funziona</span><span class="swn-sub" data-i18n="menu_s4">Visibilità che porta sponsor</span></a></li>
+      <li><a class="swn-item is-current" href="servizi.html" aria-current="page"><span class="swn-pos">P5</span><span class="swn-name" data-i18n="nav_service">Servizi</span><span class="swn-sub" data-i18n="menu_s5">Siti, social, stampa e presentazioni</span></a></li>
+      <li><a class="swn-item" href="index.html#projects"><span class="swn-pos">P6</span><span class="swn-name" data-i18n="nav_projects">Progetti</span><span class="swn-sub" data-i18n="menu_s6">I piloti che seguiamo</span></a></li>
+      </ul>
+    </div>
+    <aside class="swn-side">
+      <figure class="swn-photo">
+        <img src="https://ab39.it/foto/hero-naturale.jpg" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/ruben-garage.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-box.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-bmw.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/ruben-presentazione.webp" alt="" loading="lazy" decoding="async">
+        <img src="images/piloti/pusceddu-podio-civ.webp" alt="" loading="lazy" decoding="async">
+        <figcaption>Home</figcaption>
+      </figure>
+      <div class="swn-pit">
+        <div class="swn-contact"><h4 data-i18n="menu_contact">Contatti</h4><a href="https://wa.me/393802192386" target="_blank" rel="noopener">WhatsApp +39 380 219 2386</a><a href="mailto:switchup.gass@gmail.com">switchup.gass@gmail.com</a></div>
+      </div>
+      <button class="swn-cta" type="button" data-open-contact><span data-i18n="nav_cta">Parliamone</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </aside>
+  </div>
+</div>
 
 <!-- UFFICIO STAMPA -->
 <section class="service-section">
@@ -914,6 +941,7 @@ window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>80),{passi
   document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});
 })();
 </script>
-<script src="switchup-motion.js?v=1"></script>
+<script src="sw-nav.js?v=2"></script>
+<script src="switchup-motion.js?v=3"></script>
 </body>
 </html>

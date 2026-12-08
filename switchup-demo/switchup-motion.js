@@ -15,7 +15,7 @@
     tk = false;
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     root.style.setProperty('--sw-progress', max > 0 ? (y / max).toFixed(4) : 0);
-    const menuOpen = document.querySelector('.mobile-menu-toggle[aria-expanded="true"]');
+    const menuOpen = document.documentElement.classList.contains('swn-open');
     if (nav && !menuOpen) { if (y > 300 && y > lastY + 4) nav.classList.add('sw-hide'); else if (y < lastY - 4 || y < 300) nav.classList.remove('sw-hide'); }
     lastY = y;
     if (!reduce) {
