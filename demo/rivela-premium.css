@@ -300,3 +300,5 @@ body .btn.btn-outline:hover>span[aria-hidden="true"]{background:#2a0b17;color:#f
 .rv-story-item{opacity:.22}
 .rv-story-item h3{transition:transform .9s var(--rv-ease)}
 .rv-story-item:not(.is-active) h3{transform:translateX(-10px)}
+/* Home: tre porte (Servizi, Progetti, Contatti) */
+@media(min-width:901px){.rv-explore-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
