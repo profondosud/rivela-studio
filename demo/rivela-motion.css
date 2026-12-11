@@ -77,3 +77,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 html.rv-arriving body::after{content:"Rivela";position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:#1d0710;color:#f5eadd;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.03em;animation:rv-lift .9s cubic-bezier(.76,0,.24,1) .15s forwards;pointer-events:none}
 @keyframes rv-lift{to{transform:translateY(-100%)}}
 @media(prefers-reduced-motion:reduce){html.rv-arriving body::after{display:none}}
+
+/* ===== Livello L2 (rivela-gsap.js) ===== */
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Titoli a righe mascherate */
+.rv-mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rv-mask>.rv-mask-in{display:block}
+.rv-gsap .rv-title .rv-mask+.rv-mask,.rv-gsap .rv-final-title .rv-mask+.rv-mask{margin-top:0}
+
+/* Bottoni magnetici (solo CTA): GSAP muove il bottone, la transizione resta solo sui colori */
+.rv-magnetic{transition:background-color .3s ease,border-color .3s ease,color .3s ease!important;will-change:transform}
+
+/* Card con tilt 3D e riflesso */
+.rv-gsap [data-tilt],.rv-gsap .rv-door{transform:none;transition:none;position:relative}
+.rv-glare{position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),#fff3,transparent 55%);mix-blend-mode:soft-light}
+.is-tilting .rv-glare{opacity:1}
+
+/* Menu: le voci escono da una maschera */
+.rv-gsap .menu-pages>a{overflow:hidden}
+.rv-gsap .menu-pages>a>span:nth-child(2){display:inline-block}
+
+/* Hero WebGL: il canvas sostituisce le due pile di foto */
+.rv-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
+.rv-gl-on .rv-gl{opacity:1}
+.rv-gl-on .rv-stage>.rv-photos,.rv-gl-on .rv-stage>.rv-veil{visibility:hidden}
+
+@media(prefers-reduced-motion:reduce){.rv-glare{display:none}}

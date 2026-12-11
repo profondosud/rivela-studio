@@ -51,7 +51,6 @@
     document.querySelectorAll('.portfolio-preview').forEach(el => el.setAttribute('data-tilt', ''));
     document.querySelectorAll('.price-card,.offer,.benefits-outcome').forEach(el => el.setAttribute('data-spotlight', ''));
   }
-  document.querySelectorAll('.btn').forEach(el => el.setAttribute('data-magnetic', ''));
 
   /* Scroll progress + header behaviour */
   const bar = document.createElement('div');
@@ -179,7 +178,7 @@
   const big = document.querySelector('[data-manifesto]');
   const bigSteps = big ? [...big.querySelectorAll('.rv-mf-part')] : [];
   const bands = [...document.querySelectorAll('.rv-photo-band>img')];
-  if ((big || bands.length) && !reduce) {
+  if ((big || (bands.length && !window.gsap)) && !reduce) {
     let tk = false;
     const update = () => {
       tk = false;
@@ -190,7 +189,7 @@
         bigSteps.forEach((s, i) => s.classList.toggle('is-on', i < n));
         big.classList.toggle('is-done', n >= bigSteps.length);
       }
-      bands.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.setProperty('--rv-par', `${(c * -70).toFixed(1)}px`); });
+      if (!window.gsap) bands.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.setProperty('--rv-par', `${(c * -70).toFixed(1)}px`); });
     };
     window.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(update); } }, { passive: true });
     update();
@@ -223,7 +222,7 @@
 
   /* Layered parallax (collage) */
   const speedEls = [...document.querySelectorAll('[data-speed]')];
-  if (speedEls.length && !reduce) {
+  if (speedEls.length && !reduce && !window.gsap) {
     let tk2 = false;
     const par = () => { tk2 = false; speedEls.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const c = r.top + r.height / 2 - innerHeight / 2; el.style.setProperty('--rv-sp', `${Math.max(-36, Math.min(36, c * -parseFloat(el.dataset.speed))).toFixed(1)}px`); }); };
     window.addEventListener('scroll', () => { if (!tk2) { tk2 = true; requestAnimationFrame(par); } }, { passive: true });
@@ -330,38 +329,6 @@
       el.textContent = '0'; requestAnimationFrame(step);
     }), { threshold: 0.6 });
     counters.forEach(c => countIO.observe(c));
-  }
-
-  if (false) {
-    /* Magnetic buttons, tilt and card spotlight: retired for a calmer, more professional feel */
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.classList.add('rv-magnet-active');
-        el.style.transform = `translate(${(dx * 0.22).toFixed(1)}px, ${(dy * 0.32).toFixed(1)}px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.classList.remove('rv-magnet-active'); el.style.transform = ''; });
-    });
-    /* Tilt */
-    document.querySelectorAll('[data-tilt]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        el.classList.add('rv-tilting');
-        el.style.setProperty('--rv-ry', `${(x * 7).toFixed(2)}deg`);
-        el.style.setProperty('--rv-rx', `${(y * -7).toFixed(2)}deg`);
-      });
-      el.addEventListener('pointerleave', () => { el.classList.remove('rv-tilting'); el.style.setProperty('--rv-rx', '0deg'); el.style.setProperty('--rv-ry', '0deg'); });
-    });
-    /* Spotlight */
-    document.querySelectorAll('[data-spotlight]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--rv-mx', `${e.clientX - r.left}px`);
-        el.style.setProperty('--rv-my', `${e.clientY - r.top}px`);
-      });
-    });
   }
 
   /* FAQ: smooth open and close */
