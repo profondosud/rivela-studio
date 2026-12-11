@@ -148,7 +148,9 @@ function init() {
     crystal.position.y = 1.55 + glow * 0.35 + Math.sin(t * 1.2) * 0.04 * glow;
     crystal.rotation.y = t * (0.25 + glow * 0.5) + p * 3;
     crystalMat.emissiveIntensity = glow * 0.35;
-    core.intensity = glow * 18;
+    flash *= 0.94;
+    core.intensity = glow * 18 + flash * 10;
+    key.intensity = 2.2 + flash * 2.5;
     halo.material.opacity = glow * 0.85;
     halo.scale.setScalar(3.4 + glow * 1.4);
     ring.material.opacity = glow * 0.6;
@@ -159,9 +161,9 @@ function init() {
 
     // camera: gira attorno, si abbassa, poi guarda il cristallo dal basso come un monumento
     const ang = -0.5 + p * 1.6;
-    const dist = (SMALL ? 9.6 : 8.2) - p3 * 1.2;
-    camera.position.set(Math.sin(ang) * dist, 2.2 + p1 * 0.6 - p3 * 0.9, Math.cos(ang) * dist);
-    camera.lookAt(0, 1.45 + p3 * 0.35, 0);
+    const dist = (SMALL ? 9.6 : 8.2) - p3 * 0.6;
+    camera.position.set(Math.sin(ang) * dist, 2.2 + p1 * 0.6 - p3 * 0.5, Math.cos(ang) * dist);
+    camera.lookAt(0, 1.45 + p3 * 0.15, 0);
     rig.rotation.y = mouse.x * 0.25;
     rig.rotation.x = mouse.y * 0.06;
   }
@@ -173,10 +175,24 @@ function init() {
   if (FINE) sec.addEventListener('pointermove', ev => { const r = sec.getBoundingClientRect(); mt.set((ev.clientX - r.left) / r.width - 0.5, (ev.clientY - r.top) / r.height - 0.5); });
 
   /* Testi e scroll */
+  const bigs = [...sec.querySelectorAll('.rv-mon-big span')];
+  const phases = [...sec.querySelectorAll('.rv-mon-phases span')];
+  let curStep = -1;
   const setStep = i => {
-    steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    if (i === curStep) return;
+    const down = i > curStep;
+    sec.classList.toggle('rv-mon-up', !down);
+    [steps, bigs].forEach(list => list.forEach((s, k) => {
+      s.classList.toggle('was-active', k === curStep);
+      s.classList.toggle('is-active', k === i);
+    }));
+    phases.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.classList.toggle('is-done', k < i); });
     if (num) num.textContent = String(i + 1).padStart(2, '0');
+    // un lampo di luce sul monumento a ogni cambio di fase
+    if (curStep !== -1) flash = 1;
+    curStep = i;
   };
+  let flash = 0;
   setStep(0);
   if (REDUCE || !window.gsap || !window.ScrollTrigger) {
     S.p = 1; sec.classList.add('rv-mon-static'); steps.forEach(s => s.classList.add('is-active'));
@@ -187,6 +203,8 @@ function init() {
     onUpdate: self => {
       S.p = self.progress;
       if (bar) bar.style.transform = `scaleY(${self.progress})`;
+      // nell'ultimo tratto il fondo sfuma nel colore della sezione successiva
+      sec.style.setProperty('--mon-fade', Math.min(1, Math.max(0, (self.progress - 0.82) / 0.18)).toFixed(3));
       setStep(self.progress < 0.33 ? 0 : self.progress < 0.68 ? 1 : 2);
     }
   });

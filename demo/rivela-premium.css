@@ -247,3 +247,43 @@ body .btn.btn-outline:hover>span[aria-hidden="true"]{background:#2a0b17;color:#f
 .rv-chip-dot{width:10px;height:10px;border-radius:50%;border:1px solid currentColor;flex:none;transition:background .3s}
 .rv-chip-btn[aria-pressed="true"] .rv-chip-dot{background:currentColor}
 @media(max-width:760px){.rv-mon-copy>.rv-kicker{display:none}.rv-mon-rail{top:96px;bottom:auto}.rv-mon-bar{height:12vh}}
+/* Monumento: il titolo non deve essere tagliato dalla colonna di testo */
+.rv-mon-copy>.rv-mon-title{max-width:min(560px,46vw)!important;font-size:clamp(1.6rem,2.5vw,2.5rem)!important;overflow-wrap:normal}
+.rv-mon-title .rv-mask{overflow:hidden;overflow:clip;overflow-clip-margin:.2em}
+
+/* Monumento: cambio di fase ben visibile */
+.rv-mon-step h3{clip-path:inset(0 0 0 0);transform:none;transition:clip-path .9s var(--rv-ease-io),transform .9s var(--rv-ease)}
+.rv-mon-step{opacity:1!important;transform:none!important;transition:none!important;visibility:hidden}
+.rv-mon-step.is-active,.rv-mon-step.was-active{visibility:visible}
+.rv-mon-step:not(.is-active) h3{clip-path:inset(0 0 100% 0);transform:translateY(-40%)}
+.rv-mon-up .rv-mon-step:not(.is-active) h3{clip-path:inset(100% 0 0 0);transform:translateY(40%)}
+.rv-mon-step.is-active h3{transition-delay:.18s}
+.rv-mon-step p,.rv-mon-step .rv-mon-n{transition:opacity .6s ease,transform .8s var(--rv-ease)}
+.rv-mon-step:not(.is-active) p,.rv-mon-step:not(.is-active) .rv-mon-n{opacity:0;transform:translateY(14px)}
+.rv-mon-step.is-active p{transition-delay:.4s}
+.rv-mon-step.is-active .rv-mon-n{transition-delay:.25s}
+/* numero gigante dietro al testo */
+.rv-mon-big{position:absolute;left:max(4vw,24px);top:50%;z-index:-1;transform:translateY(-38%);display:grid;pointer-events:none}
+.rv-mon-big span{grid-area:1/1;font-family:var(--rv-display);font-weight:500;font-size:clamp(9rem,22vw,20rem);line-height:1;color:transparent;-webkit-text-stroke:1px #f5eadd2e;clip-path:inset(0 0 100% 0);transform:translateY(-12%);transition:clip-path 1.1s var(--rv-ease-io),transform 1.1s var(--rv-ease)}
+.rv-mon-big span.is-active{clip-path:inset(0 0 0 0);transform:none;transition-delay:.1s}
+.rv-mon-up .rv-mon-big span:not(.is-active){clip-path:inset(100% 0 0 0);transform:translateY(12%)}
+.rv-mon-copy{isolation:isolate}
+/* guida delle tre fasi */
+.rv-mon-phases{display:flex;gap:22px;margin:0 0 26px;font-family:var(--rv-sans);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.rv-mon-phases span{position:relative;padding-top:12px;color:#f5eadd59;transition:color .5s ease}
+.rv-mon-phases span::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#f5eadd26}
+.rv-mon-phases span::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#f5eadd;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--rv-ease-io)}
+.rv-mon-phases span.is-active,.rv-mon-phases span.is-done{color:#f5eadd}
+.rv-mon-phases span.is-active::after,.rv-mon-phases span.is-done::after{transform:scaleX(1)}
+.rv-mon-static .rv-mon-big,.rv-mon-static .rv-mon-phases{display:none}
+.rv-mon-static .rv-mon-step{visibility:visible}
+.rv-mon-static .rv-mon-step h3{clip-path:none!important;transform:none!important}
+.rv-mon-static .rv-mon-step p,.rv-mon-static .rv-mon-step .rv-mon-n{opacity:1!important;transform:none!important}
+@media(max-width:760px){.rv-mon-big{top:auto;bottom:30vh;transform:none}.rv-mon-big span{font-size:9rem}.rv-mon-phases{gap:12px;font-size:.58rem;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.rv-mon-step h3,.rv-mon-big span{transition:none}}
+
+/* Monumento: niente stacco con la sezione dopo, il fondo sfuma nel bordeaux */
+.rv-monument{background:radial-gradient(ellipse 70% 60% at 62% 50%,#3a1020 0%,#1d0710 62%,#170510 100%)}
+.rv-mon-sticky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#3a102066 45%,#3a1020 100%);opacity:var(--mon-fade,0);transition:opacity .2s linear}
+.rv-monument+.rv-section{border-top:0;margin-top:-1px}
+.rv-mon-copy,.rv-mon-rail{z-index:2}
