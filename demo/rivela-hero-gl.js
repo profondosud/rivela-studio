@@ -12,7 +12,7 @@ const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(positi
 
 const SILK = `
   varying vec2 vUv;
-  uniform sampler2D uTrail; uniform vec2 uRes, uMouse; uniform float uTime, uOpen, uCalm, uScroll, uUseTrail;
+  uniform sampler2D uTrail; uniform vec2 uRes, uMouse; uniform float uTime, uOpen, uCalm, uScroll, uUseTrail, uVariant;
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }
@@ -20,7 +20,9 @@ const SILK = `
   // pieghe della seta: onde lunghe deformate dal rumore
   float silk(vec2 p, float t){
     vec2 q = vec2(fbm(p * 0.9 + vec2(0.0, t * 0.05)), fbm(p * 0.9 + vec2(5.2, -t * 0.04)));
-    float w = p.x * 1.6 + p.y * 0.7 + q.x * 3.2 + sin(p.y * 1.4 + t * 0.18) * 0.6;
+    // variante interna: pieghe quasi orizzontali, come un drappo appeso
+    vec2 dir = mix(vec2(1.6, 0.7), vec2(0.35, 1.7), uVariant);
+    float w = dot(p, dir) + q.x * 3.2 + sin(p.y * 1.4 + t * 0.18) * 0.6;
     return 0.5 + 0.5 * sin(w * 2.4 + t * 0.12) * (0.65 + 0.35 * q.y);
   }
   void main(){
@@ -36,7 +38,9 @@ const SILK = `
     vec3 L = normalize(vec3(-0.4, 0.6, 0.7));
     float diff = clamp(dot(n, L), 0.0, 1.0);
     float sheen = pow(clamp(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 18.0);
-    vec3 deep = vec3(0.105, 0.025, 0.06), wine = vec3(0.30, 0.07, 0.14), rose = vec3(0.86, 0.62, 0.68);
+    vec3 deep = mix(vec3(0.105, 0.025, 0.06), vec3(0.07, 0.022, 0.05), uVariant);
+    vec3 wine = mix(vec3(0.30, 0.07, 0.14), vec3(0.22, 0.06, 0.13), uVariant);
+    vec3 rose = mix(vec3(0.86, 0.62, 0.68), vec3(0.95, 0.80, 0.70), uVariant);
     vec3 col = mix(deep, wine, pow(diff, 1.6) * 1.15 + h * 0.2) + rose * sheen * 0.55;
     // apertura: cerchio attorno al cursore + scia, bordo sfrangiato come tessuto
     vec2 m = vec2(uMouse.x * aspect, uMouse.y);
@@ -89,7 +93,7 @@ function mount(host, opts) {
 
   const uniforms = {
     uTrail: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(0.68, 0.52) },
-    uTime: { value: 0 }, uOpen: { value: 0 }, uCalm: { value: opts.calm ? 1 : 0 }, uScroll: { value: 0 }, uUseTrail: { value: opts.trail ? 1 : 0 }
+    uTime: { value: 0 }, uOpen: { value: 0 }, uCalm: { value: opts.calm ? 1 : 0 }, uScroll: { value: 0 }, uUseTrail: { value: opts.trail ? 1 : 0 }, uVariant: { value: opts.variant || 0 }
   };
   const scene = new THREE.Scene(); scene.add(new THREE.Mesh(quad, new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: SILK })));
 
@@ -113,10 +117,13 @@ function mount(host, opts) {
   function loop(now) {
     raf = 0; if (!visible) return;
     const t = (now - t0) / 1000;
-    if (!mouseActive) target.set(0.66 + Math.sin(t * 0.32) * 0.16, 0.5 + Math.cos(t * 0.23) * 0.16);
+    // senza mouse (o su telefono) la luce si muove da sola, lenta, e "respira"
+    const slow = SMALL ? 0.55 : 1;
+    if (!mouseActive) target.set(0.62 + Math.sin(t * 0.32 * slow) * (SMALL ? 0.2 : 0.16), (SMALL ? 0.62 : 0.5) + Math.cos(t * 0.23 * slow) * 0.14);
+    const breath = SMALL || !mouseActive ? 1 + Math.sin(t * 0.6) * 0.12 : 1;
     pos.lerp(target, 0.09);
     const k = Math.min(1, Math.max(0, (now - startAt) / 1600));
-    open += ((openTarget * (k * k * (3 - 2 * k))) - open) * 0.08;
+    open += ((openTarget * breath * (k * k * (3 - 2 * k))) - open) * 0.08;
     if (opts.trail) {
       const speed = pos.distanceTo(last);
       trailMat.uniforms.uPrev.value = A.texture; trailMat.uniforms.uLast.value.copy(last); trailMat.uniforms.uPos.value.copy(pos);
@@ -136,7 +143,7 @@ function mount(host, opts) {
 
 if (!REDUCE) {
   document.querySelectorAll('[data-veil-hero]').forEach(hero => mount(hero.querySelector('.rv-stage') || hero, {
-    trail: true, open: SMALL ? 0.22 : 0.19,
+    trail: true, open: SMALL ? 0.34 : 0.21, variant: hero.classList.contains('rv-veil-inner') ? 1 : 0,
     delay: () => document.querySelector('.rivela-intro') ? (window.rivelaIntroOpen || 2600) : 300
   }));
   document.querySelectorAll('[data-veil]').forEach(sec => mount(sec.querySelector('.rv-stage') || sec, { trail: false, calm: true, open: 0.002 }));

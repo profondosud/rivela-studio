@@ -6,6 +6,8 @@
    Sezione: <section data-monument> con .rv-mon-stage (canvas) e .rv-mon-step (testi). */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 const sec = document.querySelector('[data-monument]');
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,8 +59,27 @@ function init() {
   const GX = SMALL ? 4 : 5, GY = SMALL ? 8 : 10, GZ = SMALL ? 3 : 4;
   const W = 1.5, H = 3.3, D = 1.15;
   const cell = new THREE.Vector3(W / GX, H / GY, D / GZ);
-  const geo = new THREE.BoxGeometry(1, 1, 1, 1, 1, 1);
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a2334, roughness: 0.92, metalness: 0.02, flatShading: true });
+  const geo = new THREE.BoxGeometry(1, 1, 1, 2, 2, 2).toNonIndexed();
+  { const pa = geo.attributes.position, seen = new Map();
+    for (let i = 0; i < pa.count; i++) { const k = [pa.getX(i), pa.getY(i), pa.getZ(i)].map(v => v.toFixed(3)).join();
+      if (!seen.has(k)) seen.set(k, [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5].map(v => v * 0.1));
+      const j = seen.get(k); pa.setXYZ(i, pa.getX(i) + j[0], pa.getY(i) + j[1], pa.getZ(i) + j[2]); }
+    geo.computeVertexNormals(); }
+  const marble = (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; const g = cv.getContext('2d');
+    g.fillStyle = '#4a1a2a'; g.fillRect(0, 0, 512, 1024);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '20,4,10' : '120,60,80'},${Math.random() * 0.08})`; g.fillRect(Math.random() * 512, Math.random() * 1024, 2 + Math.random() * 30, 2 + Math.random() * 30); }
+    g.strokeStyle = 'rgba(233,205,216,.16)'; g.lineWidth = 1.2;
+    for (let v = 0; v < 7; v++) { g.beginPath(); let x = Math.random() * 512, y = 0; g.moveTo(x, y); while (y < 1024) { x += (Math.random() - 0.5) * 40; y += 20 + Math.random() * 30; g.lineTo(x, y); } g.stroke(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const stoneMat = new THREE.MeshStandardMaterial({ map: marble, roughness: 0.66, metalness: 0.04, flatShading: true });
+  const cracks = (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; const g = cv.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 512, 1024); g.strokeStyle = '#ffd9b8'; g.lineCap = 'round';
+    for (let c = 0; c < 9; c++) { g.lineWidth = 1 + Math.random() * 2.5; g.beginPath(); let x = Math.random() * 512, y = Math.random() * 1024; g.moveTo(x, y);
+      for (let k = 0; k < 14; k++) { x += (Math.random() - 0.5) * 70; y += (Math.random() - 0.3) * 60; g.lineTo(x, y); } g.stroke(); }
+    return new THREE.CanvasTexture(cv); })();
+  const blockMat = new THREE.MeshStandardMaterial({ map: marble, roughness: 0.62, metalness: 0.05, emissive: 0xffc9a0, emissiveMap: cracks, emissiveIntensity: 0 });
+  const block = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), blockMat);
+  block.position.y = H / 2; rig.add(block);
   const count = GX * GY * GZ;
   const stones = new THREE.InstancedMesh(geo, stoneMat, count);
   stones.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -83,7 +104,7 @@ function init() {
   }
   // colori diversi per frammento: pietra viva, non un blocco uniforme
   const c = new THREE.Color();
-  shards.forEach((s, i) => { c.setHSL(0.955 + rnd(-0.006, 0.006), rnd(0.3, 0.36), rnd(0.19, 0.22)); stones.setColorAt(i, c); });
+  shards.forEach((s, i) => { c.setHSL(0, 0, rnd(0.82, 1)); stones.setColorAt(i, c); });
 
   /* Il cristallo: avorio e oro, sfaccettato */
   const crystalGeo = new THREE.OctahedronGeometry(0.55, 0);
@@ -92,8 +113,16 @@ function init() {
     color: 0xe8c9a4, metalness: 0.85, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.05,
     iridescence: 0.6, iridescenceIOR: 1.4, emissive: 0x6b2236, emissiveIntensity: 0, flatShading: true
   });
-  const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+  const crystal = new THREE.Group();
   crystal.position.y = 1.55; crystal.scale.setScalar(0.85); rig.add(crystal);
+  const gem = new THREE.Mesh(crystalGeo, crystalMat); crystal.add(gem);
+  new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/gentilis_bold.typeface.json', font => {
+    const g = new TextGeometry('R', { font, size: 1.5, depth: 0.32, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 4 });
+    g.center();
+    const rMat = new THREE.MeshPhysicalMaterial({ color: 0xe8c9a4, metalness: 0.9, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x6b2236, emissiveIntensity: 0 });
+    const r = new THREE.Mesh(g, rMat); crystal.add(r); crystal.remove(gem);
+    crystal.userData.mat = rMat;
+  });
   // alone di luce dietro il cristallo
   const haloTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
     const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,236,214,1)'); gr.addColorStop(0.35, 'rgba(240,190,200,.35)'); gr.addColorStop(1, 'rgba(240,190,200,0)');
@@ -123,7 +152,7 @@ function init() {
     // fase 3 (.66 – 1): il cristallo si rivela
     const p3 = clamp01((p - 0.66) / 0.34);
 
-    const gap = 1 + smooth(p1) * 0.035;
+    const gap = 1;
     shards.forEach((s, i) => {
       const local = clamp01((p2 * 1.35 - s.order * 0.35) / 1.0 * (s.shell ? 1.15 : 0.95));
       const k = smooth(local);
@@ -139,6 +168,10 @@ function init() {
       stones.setMatrixAt(i, m4);
     });
     stones.instanceMatrix.needsUpdate = true;
+    // il blocco resta intero (con le crepe che si illuminano) finché non inizia a spaccarsi
+    const broken = p2 > 0.002;
+    block.visible = !broken; stones.visible = broken;
+    blockMat.emissiveIntensity = smooth(p1) * 1.6 + (flash || 0) * 0.6;
 
     scan.intensity = Math.sin(p1 * Math.PI) * 14 * (1 - p2);
     scan.position.set(Math.cos(t * 0.9 + p1 * 6) * 1.6, 0.6 + p1 * 2.6, Math.sin(t * 0.9 + p1 * 6) * 1.6 + 0.6);
@@ -146,8 +179,8 @@ function init() {
     const glow = smooth(p3);
     crystal.scale.setScalar(0.85 + glow * 0.25);
     crystal.position.y = 1.55 + glow * 0.35 + Math.sin(t * 1.2) * 0.04 * glow;
-    crystal.rotation.y = t * (0.25 + glow * 0.5) + p * 3;
-    crystalMat.emissiveIntensity = glow * 0.35;
+    crystal.rotation.y = Math.sin(t * 0.5) * 0.5 * (1 - glow * 0.4) + p * 6.283;
+    (crystal.userData.mat || crystalMat).emissiveIntensity = glow * 0.35;
     flash *= 0.94;
     core.intensity = glow * 18 + flash * 10;
     key.intensity = 2.2 + flash * 2.5;
