@@ -20,13 +20,15 @@
     location.href = home.href;
   }, true));
 
-  /* Page transitions: a bordeaux curtain carrying the brand rises over the page, then lifts on arrival */
-  try { if (sessionStorage.getItem('rv-nav')) { sessionStorage.removeItem('rv-nav'); setTimeout(() => root.classList.remove('rv-arriving'), 1200); } } catch (e) {}
+  /* Transizioni tra pagine: due veli (rosa, poi bordeaux) salgono dal basso con il nome della pagina di arrivo;
+     all'arrivo il velo si alza e scopre la pagina nuova */
+  try { if (sessionStorage.getItem('rv-nav')) { sessionStorage.removeItem('rv-nav'); sessionStorage.removeItem('rv-nav-label'); setTimeout(() => root.classList.remove('rv-arriving'), 1400); } } catch (e) {}
   if (!reduce) {
     const curtain = document.createElement('div');
     curtain.className = 'rv-curtain'; curtain.setAttribute('aria-hidden', 'true');
-    curtain.innerHTML = '<span>Rivela</span>';
+    curtain.innerHTML = '<i class="rv-c1"></i><i class="rv-c2"></i><span class="rv-c-label"><span></span></span>';
     document.body.appendChild(curtain);
+    const label = curtain.querySelector('.rv-c-label span');
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -36,9 +38,12 @@
       if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
       if (url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
-      try { sessionStorage.setItem('rv-nav', '1'); } catch (err) {}
+      const match = [...document.querySelectorAll('.menu-pages a')].find(m => new URL(m.href, location.href).pathname === url.pathname);
+      const name = (match?.querySelector('span:nth-child(2)')?.textContent || 'Rivela').trim();
+      label.textContent = name;
+      try { sessionStorage.setItem('rv-nav', '1'); sessionStorage.setItem('rv-nav-label', name); } catch (err) {}
       curtain.classList.add('is-in');
-      setTimeout(() => { location.href = url.href; }, 620);
+      setTimeout(() => { location.href = url.href; }, 820);
     });
     window.addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-in'); });
   }

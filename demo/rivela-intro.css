@@ -1,38 +1,29 @@
-/* Rivela opening */
+/* Rivela · intro */
 html.ri-lock{overflow:hidden}
-.rivela-intro{--lx:-20%;--ly:48%;--lr:0px;--hr:0px;position:fixed;inset:0;z-index:3000;overflow:hidden;cursor:default;color:#f5eadd;font-family:Inter,'Helvetica Neue',Arial,sans-serif;
-  -webkit-mask-image:radial-gradient(circle at 50% 48%,transparent 0,transparent var(--hr),#000 calc(var(--hr) + 2px));
-  mask-image:radial-gradient(circle at 50% 48%,transparent 0,transparent var(--hr),#000 calc(var(--hr) + 2px))}
-.ri-dark{position:absolute;inset:0;background:radial-gradient(ellipse at center,#1a060e 0%,#0c0306 75%)}
-/* 1-2: the window of work */
-.ri-frame{position:absolute;top:50%;right:50%;bottom:50%;left:50%;overflow:hidden;border-radius:18px;transition:top 1s cubic-bezier(.76,0,.24,1),right 1s cubic-bezier(.76,0,.24,1),bottom 1s cubic-bezier(.76,0,.24,1),left 1s cubic-bezier(.76,0,.24,1),border-radius 1s}
-.rivela-intro.is-framing .ri-frame{top:28%;right:30%;bottom:32%;left:30%}
-.rivela-intro.is-wide .ri-frame{top:0;right:0;bottom:0;left:0;border-radius:0;transition-duration:1.1s}
-.ri-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .25s ease,transform 1.6s cubic-bezier(.22,1,.36,1)}
-.ri-frame img.is-on{opacity:1;transform:scale(1)}
-.ri-tint{position:absolute;inset:0;background:#0c0306;opacity:.15;transition:opacity 1.2s ease .3s}
-.rivela-intro.is-wide .ri-tint{opacity:.9}
-.ri-labels{position:absolute;left:0;right:0;top:calc(68% + 18px);height:1.4em;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2vw,1.6rem);transition:opacity .4s ease}
-.ri-labels span{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .3s ease}
-.ri-labels span.is-on{opacity:1;transform:none}
-.ri-index{position:absolute;right:max(4vw,24px);top:28px;font-size:.62rem;font-weight:600;letter-spacing:.24em;color:#f5eadd99;transition:opacity .4s}
-.ri-index b{font-family:'Bodoni Moda',Didot,serif;font-size:1.6rem;font-weight:500;letter-spacing:0;color:#f5eadd;vertical-align:-3px}
-.rivela-intro.is-wide .ri-labels,.rivela-intro.is-wide .ri-index{opacity:0}
-/* 3: the spotlight finds the name */
-.ri-ghost,.ri-word{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:16vh;font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:500;font-size:clamp(4rem,16vw,15rem);line-height:1;letter-spacing:.04em;text-transform:uppercase}
-.ri-ghost{color:transparent;-webkit-text-stroke:1px #f5eadd12;opacity:0;transition:opacity .8s ease}
-.rivela-intro.is-wide .ri-ghost{opacity:1}
-.ri-word{color:#f5eadd;text-shadow:0 0 60px #f5eadd40;
-  -webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 35%,transparent 100%);
-  mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 35%,transparent 100%)}
-.ri-beam{position:absolute;inset:0;background:radial-gradient(circle calc(var(--lr) * 1.5) at var(--lx) var(--ly),#f5eadd24 0%,#c9a3b312 40%,transparent 70%);mix-blend-mode:screen}
-/* 4: the slogan, "visibile" comes into focus */
-.ri-slogan{position:absolute;left:0;right:0;top:63%;display:grid;justify-items:center;gap:4px;text-align:center;padding:0 5vw}
-.ri-s1{display:block;overflow:hidden}
-.ri-s1 span{display:block;font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(1.4rem,3.2vw,2.8rem);letter-spacing:.06em;text-transform:uppercase;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.ri-s2 em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(2rem,4.6vw,4rem);color:#e9cdd8;letter-spacing:.2em;opacity:0;filter:blur(14px);transition:opacity 1.1s ease .45s,filter 1.4s cubic-bezier(.22,1,.36,1) .45s,letter-spacing 1.6s cubic-bezier(.22,1,.36,1) .45s}
-.rivela-intro.is-slogan .ri-s1 span{transform:none}
-.rivela-intro.is-slogan .ri-s2 em{opacity:1;filter:none;letter-spacing:-.01em}
-.rivela-intro.is-opening .ri-slogan,.rivela-intro.is-opening .ri-word{transition:opacity .5s ease;opacity:0}
-.ri-skip{position:absolute;right:max(4vw,24px);bottom:28px;padding:8px 0;border:0;border-bottom:1px solid #f5eadd55;background:none;color:#f5eadd99;font:600 .62rem/1 Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
-@media(max-width:700px){.rivela-intro.is-framing .ri-frame{top:32%;right:8%;bottom:36%;left:8%}.ri-labels{top:calc(64% + 14px)}.ri-ghost,.ri-word{padding-bottom:20vh}.ri-slogan{top:58%}}
+.rivela-intro{position:fixed;inset:0;z-index:3000;cursor:default;color:#f5eadd;font-family:Inter,'Helvetica Neue',Arial,sans-serif;pointer-events:auto}
+.ri-panel{position:absolute;left:0;right:0;height:50.5%;background:#1d0710;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.ri-top{top:0}
+.ri-bottom{bottom:0}
+.ri-panel::after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rivela-intro.is-open .ri-top{transform:translateY(-100%)}
+.rivela-intro.is-open .ri-bottom{transform:translateY(100%)}
+.rivela-intro.is-open{pointer-events:none}
+
+.ri-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;z-index:2}
+.ri-word{display:flex;font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:500;font-size:clamp(4.2rem,13vw,11rem);line-height:.9;letter-spacing:.01em}
+.ri-mask{display:block;overflow:hidden;padding:.06em .005em .1em}
+.ri-l{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 60ms)}
+.ri-l:nth-child(1){font-style:normal}
+.rivela-intro.is-in .ri-l{transform:none}
+.rivela-intro.is-out .ri-l{transform:translateY(-110%);transition:transform .7s cubic-bezier(.7,0,.84,0);transition-delay:calc(var(--i) * 30ms)}
+
+.ri-tag{margin:0;overflow:hidden;font-size:.68rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#c9a3b3}
+.ri-tag span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.22,1,.36,1) .45s}
+.rivela-intro.is-in .ri-tag span{transform:none}
+.rivela-intro.is-out .ri-tag span{transform:translateY(-110%);transition:transform .5s cubic-bezier(.7,0,.84,0)}
+
+.ri-foot{position:absolute;left:max(4vw,24px);right:max(4vw,24px);bottom:max(4vh,26px);z-index:2;display:flex;align-items:center;gap:22px;transition:opacity .4s ease}
+.ri-line{flex:1;height:1px;background:#f5eadd26;overflow:hidden}
+.ri-line i{display:block;height:100%;background:#f5eadd;transform:scaleX(0);transform-origin:0 50%}
+.ri-num{font-size:.72rem;font-weight:600;letter-spacing:.18em;font-feature-settings:"tnum";color:#f5eaddcc;min-width:3.4ch;text-align:right}
+.rivela-intro.is-out .ri-foot{opacity:0}

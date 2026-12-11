@@ -13,6 +13,29 @@
   const EASE_INOUT = 'power4.inOut'; // stessa curva della tendina tra le pagine
   root.classList.add('rv-gsap');
 
+  /* 0. Bottoni: il testo va in un'etichetta che "rotola" in hover (i nodi di testo restano gli stessi: le traduzioni funzionano) */
+  document.querySelectorAll('.btn').forEach(btn => {
+    if (btn.querySelector('.btn-label')) return;
+    const label = document.createElement('span'); label.className = 'btn-label';
+    const inner = document.createElement('span'); label.appendChild(inner);
+    [...btn.childNodes].forEach(n => { if (!(n.nodeType === 1 && n.getAttribute('aria-hidden') === 'true')) inner.appendChild(n); });
+    btn.prepend(label);
+    if (!btn.querySelector('[aria-hidden="true"]') && (btn.matches('.rv-btn-big, .rv-submit') || btn.closest('.actions'))) {
+      const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→'; btn.appendChild(arrow);
+    }
+  });
+
+  /* Menu: colonna laterale con i contatti */
+  const menuInner = document.querySelector('.fullscreen-menu-inner');
+  if (menuInner && !menuInner.querySelector('.menu-side')) {
+    const side = document.createElement('div'); side.className = 'menu-side';
+    side.innerHTML = '<div class="menu-aside"><small>Email</small><a href="mailto:rivelaastudio@gmail.com">rivelaastudio@gmail.com</a></div>' +
+      '<div class="menu-aside"><small>Social</small><a href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/rivelaastudio/" target="_blank" rel="noopener noreferrer">Instagram</a></div>';
+    const sig = menuInner.querySelector('.menu-signature');
+    if (sig) side.appendChild(sig);
+    menuInner.appendChild(side);
+  }
+
   /* 1. Smooth scroll ---------------------------------------------------------- */
   let lenis = null;
   if (!REDUCE && window.Lenis) {
@@ -22,9 +45,13 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     // fermo durante l'intro e con il menu aperto
+    let wasLocked = false, keepY = 0;
     const sync = () => {
       const locked = root.classList.contains('ri-lock') || document.body.classList.contains('menu-open');
-      locked ? lenis.stop() : lenis.start();
+      if (locked === wasLocked) return;
+      wasLocked = locked;
+      if (locked) { keepY = lenis.scroll; lenis.stop(); }
+      else { lenis.start(); lenis.scrollTo(keepY, { immediate: true, force: true }); }
     };
     new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -140,7 +167,7 @@
   const panel = document.querySelector('.nav-links');
   if (menuBtn && panel && !REDUCE) {
     const items = panel.querySelectorAll('.menu-pages > a > span:nth-child(2)');
-    const extras = panel.querySelectorAll('.menu-overline, .menu-signature, .menu-index, .menu-page-arrow');
+    const extras = panel.querySelectorAll('.menu-overline, .menu-side, .menu-index');
     const origin = () => {
       const r = menuBtn.getBoundingClientRect();
       return `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;

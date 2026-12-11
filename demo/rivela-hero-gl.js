@@ -1,199 +1,143 @@
-/* Rivela · hero "reveal liquido" in WebGL (effetto firma, skill web-premium L2/L3)
-   Il velo bordeaux copre la foto; dove passa il mouse la foto a colori emerge con un bordo liquido
-   e una scia che si richiude lentamente. Le foto cambiano con la parola che ruota nel titolo (evento rv-rotate)
-   con una dissolvenza a rumore. Solo desktop con mouse; altrove resta la versione CSS. */
+/* Rivela · hero "il velo" (WebGL)
+   Una seta bordeaux che ondeggia. Dove passa il mouse il velo si apre e filtra una luce avorio:
+   è l'idea di Rivela, rivelare. Nessuna foto. Senza mouse il velo si apre da solo, lentamente.
+   Lo stesso velo, più calmo, fa da sfondo alle sezioni con [data-veil]. */
 import * as THREE from 'three';
 
-const hero = document.querySelector('[data-reveal-hero]');
-const stage = hero?.querySelector('.rv-stage');
-const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WIDE = matchMedia('(min-width: 900px)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const SMALL = matchMedia('(max-width: 760px)').matches;
 
-if (hero && stage && FINE && !REDUCE && WIDE) start();
+const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }';
 
-function start() {
-  const sources = [...stage.querySelectorAll(':scope > .rv-photos .rv-photo')].map(img => {
-    const u = new URL(img.getAttribute('src'), location.href);
-    if (u.hostname.includes('unsplash')) { u.searchParams.set('w', '1800'); u.searchParams.set('q', '75'); }
-    return u.href;
-  });
-  if (!sources.length) return;
+const SILK = `
+  varying vec2 vUv;
+  uniform sampler2D uTrail; uniform vec2 uRes, uMouse; uniform float uTime, uOpen, uCalm, uScroll, uUseTrail;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }
+  float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a * noise(p); p = p * 2.02 + 7.3; a *= 0.5; } return v; }
+  // pieghe della seta: onde lunghe deformate dal rumore
+  float silk(vec2 p, float t){
+    vec2 q = vec2(fbm(p * 0.9 + vec2(0.0, t * 0.05)), fbm(p * 0.9 + vec2(5.2, -t * 0.04)));
+    float w = p.x * 1.6 + p.y * 0.7 + q.x * 3.2 + sin(p.y * 1.4 + t * 0.18) * 0.6;
+    return 0.5 + 0.5 * sin(w * 2.4 + t * 0.12) * (0.65 + 0.35 * q.y);
+  }
+  void main(){
+    float aspect = uRes.x / uRes.y;
+    vec2 uv = vUv; vec2 p = vec2(uv.x * aspect, uv.y) * 2.2;
+    float t = uTime * (1.0 - uCalm * 0.6);
+    p.y += uScroll * 0.6;
+    // normale dalla derivata dell'altezza: dà il volume delle pieghe
+    float e = 0.008;
+    float h = silk(p, t);
+    float hx = silk(p + vec2(e, 0.0), t), hy = silk(p + vec2(0.0, e), t);
+    vec3 n = normalize(vec3((h - hx) / e * 0.06, (h - hy) / e * 0.06, 1.0));
+    vec3 L = normalize(vec3(-0.4, 0.6, 0.7));
+    float diff = clamp(dot(n, L), 0.0, 1.0);
+    float sheen = pow(clamp(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 18.0);
+    vec3 deep = vec3(0.105, 0.025, 0.06), wine = vec3(0.30, 0.07, 0.14), rose = vec3(0.86, 0.62, 0.68);
+    vec3 col = mix(deep, wine, pow(diff, 1.6) * 1.15 + h * 0.2) + rose * sheen * 0.55;
+    // apertura: cerchio attorno al cursore + scia, bordo sfrangiato come tessuto
+    vec2 m = vec2(uMouse.x * aspect, uMouse.y);
+    float d = distance(vec2(uv.x * aspect, uv.y), m);
+    float fray = fbm(uv * 5.0 + t * 0.15) - 0.5;
+    float hole = 1.0 - smoothstep(uOpen * 0.2, uOpen * 1.25, d + fray * uOpen * 0.45);
+    float trail = uUseTrail > 0.5 ? texture2D(uTrail, uv).r : 0.0;
+    float open = clamp(hole + smoothstep(0.15, 0.95, trail) * 0.55, 0.0, 1.0);
+    // luce che filtra: avorio caldo, più intensa al centro, con raggi morbidi
+    vec3 ivory = vec3(0.98, 0.93, 0.86);
+    // la luce filtra attraverso la seta: si somma alle pieghe invece di cancellarle
+    vec3 light = mix(vec3(0.80, 0.45, 0.52), ivory, smoothstep(0.35, 1.0, open));
+    col = mix(col, light * (0.82 + 0.18 * diff), open * open * 0.9) + light * open * sheen * 0.4;
+    // alone sulla seta vicino all'apertura
+    col += rose * 0.16 * (1.0 - smoothstep(0.0, uOpen * 3.2 + 0.05, d)) * (1.0 - open);
+    // vignettatura e grana
+    col *= 1.0 - 0.35 * pow(distance(uv, vec2(0.55, 0.5)) * 1.3, 2.0);
+    col += (hash(uv * uRes + fract(uTime * 7.0)) - 0.5) * 0.03;
+    gl_FragColor = vec4(col, 1.0);
+  }`;
 
+function mount(host, opts) {
   const canvas = document.createElement('canvas');
   canvas.className = 'rv-gl';
   canvas.setAttribute('aria-hidden', 'true');
-  stage.insertBefore(canvas, stage.firstChild);
-
+  host.prepend(canvas);
   let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-  } catch (e) { canvas.remove(); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
+  catch (e) { canvas.remove(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, SMALL ? 1 : 1.5));
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new THREE.PlaneGeometry(2, 2);
 
-  /* --- Scia del mouse: due texture a bassa risoluzione che si passano il risultato (ping-pong) --- */
-  const TRAIL = 256;
+  // scia del mouse (ping-pong a bassa risoluzione)
+  const N = 192;
   const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
-  let trailA = new THREE.WebGLRenderTarget(TRAIL, TRAIL, rtOpts);
-  let trailB = new THREE.WebGLRenderTarget(TRAIL, TRAIL, rtOpts);
+  let A = new THREE.WebGLRenderTarget(N, N, rtOpts), B = new THREE.WebGLRenderTarget(N, N, rtOpts);
   const trailMat = new THREE.ShaderMaterial({
-    uniforms: { uPrev: { value: null }, uPos: { value: new THREE.Vector2(-1, -1) }, uLast: { value: new THREE.Vector2(-1, -1) }, uAspect: { value: 1 }, uForce: { value: 0 }, uSize: { value: 0.06 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }',
-    fragmentShader: `
-      varying vec2 vUv; uniform sampler2D uPrev; uniform vec2 uPos, uLast; uniform float uAspect, uForce, uSize;
+    uniforms: { uPrev: { value: null }, uPos: { value: new THREE.Vector2() }, uLast: { value: new THREE.Vector2() }, uAspect: { value: 1 }, uForce: { value: 0 }, uSize: { value: 0.05 } },
+    vertexShader: VERT,
+    fragmentShader: `varying vec2 vUv; uniform sampler2D uPrev; uniform vec2 uPos, uLast; uniform float uAspect, uForce, uSize;
       float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0); return length(pa - ba * h); }
-      void main(){
-        vec2 px = vec2(1.0 / ${TRAIL}.0);
-        // leggera diffusione: la scia si allarga e si ammorbidisce come inchiostro
-        float prev = texture2D(uPrev, vUv).r * 0.4
-          + (texture2D(uPrev, vUv + vec2(px.x, 0.0)).r + texture2D(uPrev, vUv - vec2(px.x, 0.0)).r
-          +  texture2D(uPrev, vUv + vec2(0.0, px.y)).r + texture2D(uPrev, vUv - vec2(0.0, px.y)).r) * 0.15;
-        prev *= 0.975;
-        vec2 p = vUv; p.x *= uAspect; vec2 a = uLast; a.x *= uAspect; vec2 b = uPos; b.x *= uAspect;
-        float d = seg(p, a, b);
-        float splat = smoothstep(uSize, 0.0, d) * uForce;
-        gl_FragColor = vec4(min(prev + splat, 1.0), 0.0, 0.0, 1.0);
-      }`
+      void main(){ vec2 px = vec2(1.0 / ${N}.0);
+        float prev = texture2D(uPrev, vUv).r * 0.4 + (texture2D(uPrev, vUv + vec2(px.x, 0.0)).r + texture2D(uPrev, vUv - vec2(px.x, 0.0)).r + texture2D(uPrev, vUv + vec2(0.0, px.y)).r + texture2D(uPrev, vUv - vec2(0.0, px.y)).r) * 0.15;
+        prev *= 0.972;
+        vec2 p = vUv, a = uLast, b = uPos; p.x *= uAspect; a.x *= uAspect; b.x *= uAspect;
+        gl_FragColor = vec4(min(prev + smoothstep(uSize, 0.0, seg(p, a, b)) * uForce, 1.0), 0.0, 0.0, 1.0); }`
   });
-  const trailScene = new THREE.Scene();
-  trailScene.add(new THREE.Mesh(quad, trailMat));
-
-  /* --- Composizione finale --- */
-  const loader = new THREE.TextureLoader();
-  loader.setCrossOrigin('anonymous');
-  const blank = new THREE.DataTexture(new Uint8Array([58, 16, 32, 255]), 1, 1); blank.needsUpdate = true;
-  const textures = new Array(sources.length).fill(null);
-  const load = i => new Promise(res => {
-    if (textures[i]) return res(textures[i]);
-    loader.load(sources[i], t => { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; textures[i] = t; res(t); }, undefined, () => res(null));
-  });
+  const trailScene = new THREE.Scene(); trailScene.add(new THREE.Mesh(quad, trailMat));
 
   const uniforms = {
-    uA: { value: blank }, uB: { value: blank }, uResA: { value: new THREE.Vector2(1, 1) }, uResB: { value: new THREE.Vector2(1, 1) },
-    uMix: { value: 0 }, uTrail: { value: null }, uRes: { value: new THREE.Vector2(1, 1) },
-    uMouse: { value: new THREE.Vector2(0.68, 0.5) }, uRadius: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }
+    uTrail: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(0.68, 0.52) },
+    uTime: { value: 0 }, uOpen: { value: 0 }, uCalm: { value: opts.calm ? 1 : 0 }, uScroll: { value: 0 }, uUseTrail: { value: opts.trail ? 1 : 0 }
   };
-  const mat = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }',
-    fragmentShader: `
-      varying vec2 vUv;
-      uniform sampler2D uA, uB, uTrail; uniform vec2 uResA, uResB, uRes, uMouse; uniform float uMix, uRadius, uTime, uZoom;
-      vec2 cover(vec2 uv, vec2 img){ float rs = uRes.x / uRes.y, ri = img.x / img.y;
-        vec2 s = rs > ri ? vec2(1.0, ri / rs) : vec2(rs / ri, 1.0);
-        return (uv - 0.5) * s / uZoom + 0.5; }
-      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
-        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }
-      float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
-      vec3 photo(vec2 uv){
-        vec3 a = texture2D(uA, cover(uv, uResA)).rgb;
-        vec3 b = texture2D(uB, cover(uv, uResB)).rgb;
-        float n = fbm(uv * 3.0 + uTime * 0.05);
-        float t = smoothstep(uMix - 0.25, uMix + 0.05, n * 0.8 + 0.1 * (1.0 - uv.x));
-        return mix(a, b, t); // t = peso della foto vecchia: 1 all'inizio del cambio, 0 alla fine
-      }
-      void main(){
-        vec2 uv = vUv; float aspect = uRes.x / uRes.y;
-        // maschera: cerchio attorno al cursore + scia, con bordo increspato dal rumore
-        vec2 p = uv; p.x *= aspect; vec2 m = uMouse; m.x *= aspect;
-        float n = fbm(uv * 4.0 + vec2(uTime * 0.12, -uTime * 0.08));
-        float circle = 1.0 - smoothstep(uRadius * 0.55, uRadius, distance(p, m) + (n - 0.5) * uRadius * 0.55);
-        float trail = texture2D(uTrail, uv).r;
-        float mask = clamp(circle + smoothstep(0.05, 0.6, trail + (n - 0.5) * 0.25), 0.0, 1.0);
-        // rifrazione: vicino al bordo la foto si piega come sotto un velo d'acqua
-        float edge = mask * (1.0 - mask) * 4.0;
-        vec2 warp = (vec2(fbm(uv * 6.0 + uTime * 0.2), fbm(uv * 6.0 - uTime * 0.2)) - 0.5) * 0.035 * edge;
-        vec3 clear = photo(uv + warp);
-        // velo: bianco e nero scuro con tinta bordeaux (come la versione CSS)
-        vec3 base = photo(uv);
-        float g = dot(base, vec3(0.299, 0.587, 0.114));
-        g = (g - 0.5) * 1.1 + 0.5; g *= 0.55;
-        vec3 veil = vec3(g) * vec3(0.78, 0.34, 0.45);
-        veil = mix(veil, vec3(0.227, 0.063, 0.125), 0.55);
-        // filo di luce avorio sul bordo della rivelazione
-        vec3 rim = vec3(0.96, 0.92, 0.87) * edge * 0.12;
-        vec3 col = mix(veil, clear, mask) + rim;
-        // grana fine
-        col += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.035;
-        gl_FragColor = vec4(col, 1.0);
-      }`
-  });
-  const scene = new THREE.Scene();
-  scene.add(new THREE.Mesh(quad, mat));
+  const scene = new THREE.Scene(); scene.add(new THREE.Mesh(quad, new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: SILK })));
 
-  /* --- Dimensioni --- */
-  const size = () => {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    uniforms.uRes.value.set(w, h);
-    trailMat.uniforms.uAspect.value = w / h;
-  };
-  new ResizeObserver(size).observe(stage);
-  size();
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); uniforms.uRes.value.set(w, h); trailMat.uniforms.uAspect.value = w / h; };
+  new ResizeObserver(size).observe(host); size();
 
-  /* --- Foto: prima immagine, poi cambio sincronizzato con la parola che ruota --- */
-  let current = 0, ready = false;
-  const setTex = (u, r, t) => { u.value = t; r.value.set(t.image.width, t.image.height); };
-  load(0).then(t => {
-    if (!t) { canvas.remove(); return; }
-    setTex(uniforms.uA, uniforms.uResA, t); setTex(uniforms.uB, uniforms.uResB, t);
-    ready = true;
-    hero.classList.add('rv-gl-on');
-    sources.forEach((_, i) => i && setTimeout(() => load(i), 400 * i));
-  });
-  hero.addEventListener('rv-rotate', async e => {
-    const i = e.detail; if (i === current || !ready) return;
-    const t = await load(i); if (!t) return;
-    // B = vecchia foto, A = nuova: uMix 0→1 la fa emergere con il rumore
-    uniforms.uB.value = uniforms.uA.value; uniforms.uResB.value.copy(uniforms.uResA.value);
-    setTex(uniforms.uA, uniforms.uResA, t);
-    current = i;
-    if (window.gsap) {
-      gsap.fromTo(uniforms.uMix, { value: 0 }, { value: 1.3, duration: 1.6, ease: 'power2.inOut' });
-      gsap.fromTo(uniforms.uZoom, { value: 1.14 }, { value: 1.06, duration: 6, ease: 'power2.out' });
-    } else uniforms.uMix.value = 1.3;
-  });
-  uniforms.uMix.value = 1.3;
-
-  /* --- Mouse: posizione, velocità e raggio (seguendo i valori che già calcola rivela-motion.js) --- */
-  const target = new THREE.Vector2(0.68, 0.5), pos = new THREE.Vector2(0.68, 0.5), last = new THREE.Vector2(0.68, 0.5);
-  const readVar = (name, fallback) => { const v = parseFloat(hero.style.getPropertyValue(name)); return Number.isFinite(v) ? v : fallback; };
-  let radius = 0;
+  const target = new THREE.Vector2(0.68, 0.52), pos = target.clone(), last = target.clone();
+  let mouseActive = false, openTarget = opts.open, open = 0;
+  if (opts.trail && FINE) {
+    host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); mouseActive = true; });
+    host.addEventListener('pointerleave', () => { mouseActive = false; });
+  }
+  // il velo si apre dopo l'intro
+  const delay = opts.delay ? opts.delay() : 0;
+  setTimeout(() => { open = 0; host.classList.add('rv-gl-on'); }, 0);
+  const startAt = performance.now() + delay;
 
   let visible = true, raf = 0;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
-  const clock = new THREE.Clock();
-
-  function loop() {
-    raf = 0;
-    if (!visible) return;
-    const w = uniforms.uRes.value.x, h = uniforms.uRes.value.y;
-    // rivela-motion.js muove --rv-x / --rv-y (mouse o deriva automatica) e apre --rv-r dopo l'intro
-    target.set(readVar('--rv-x', 68) / 100, 1 - readVar('--rv-y', 50) / 100);
-    pos.lerp(target, 0.14);
-    const r = readVar('--rv-r', 0) / h; // da pixel a frazione dell'altezza
-    radius += (r * 1.15 - radius) * 0.05;
-
-    const speed = pos.distanceTo(last);
-    trailMat.uniforms.uPrev.value = trailA.texture;
-    trailMat.uniforms.uLast.value.copy(last);
-    trailMat.uniforms.uPos.value.copy(pos);
-    trailMat.uniforms.uForce.value = Math.min(1, speed * 40) * (radius > 0.01 ? 1 : 0);
-    trailMat.uniforms.uSize.value = 0.05 + Math.min(0.06, speed * 1.5);
-    renderer.setRenderTarget(trailB); renderer.render(trailScene, camera); renderer.setRenderTarget(null);
-    [trailA, trailB] = [trailB, trailA];
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(host);
+  const t0 = performance.now();
+  function loop(now) {
+    raf = 0; if (!visible) return;
+    const t = (now - t0) / 1000;
+    if (!mouseActive) target.set(0.66 + Math.sin(t * 0.32) * 0.16, 0.5 + Math.cos(t * 0.23) * 0.16);
+    pos.lerp(target, 0.09);
+    const k = Math.min(1, Math.max(0, (now - startAt) / 1600));
+    open += ((openTarget * (k * k * (3 - 2 * k))) - open) * 0.08;
+    if (opts.trail) {
+      const speed = pos.distanceTo(last);
+      trailMat.uniforms.uPrev.value = A.texture; trailMat.uniforms.uLast.value.copy(last); trailMat.uniforms.uPos.value.copy(pos);
+      trailMat.uniforms.uForce.value = Math.min(0.6, speed * 25) * k; trailMat.uniforms.uSize.value = 0.04 + Math.min(0.05, speed * 1.4);
+      renderer.setRenderTarget(B); renderer.render(trailScene, camera); renderer.setRenderTarget(null);
+      [A, B] = [B, A]; uniforms.uTrail.value = A.texture;
+    }
     last.copy(pos);
-
-    uniforms.uTrail.value = trailA.texture;
-    uniforms.uMouse.value.copy(pos);
-    uniforms.uRadius.value = radius;
-    uniforms.uTime.value = clock.getElapsedTime();
+    const r = host.getBoundingClientRect();
+    uniforms.uScroll.value = Math.max(0, -r.top / Math.max(1, r.height));
+    uniforms.uMouse.value.copy(pos); uniforms.uOpen.value = Math.max(0.002, open); uniforms.uTime.value = t;
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
+}
+
+if (!REDUCE) {
+  document.querySelectorAll('[data-veil-hero]').forEach(hero => mount(hero.querySelector('.rv-stage') || hero, {
+    trail: true, open: SMALL ? 0.22 : 0.19,
+    delay: () => document.querySelector('.rivela-intro') ? (window.rivelaIntroOpen || 2600) : 300
+  }));
+  document.querySelectorAll('[data-veil]').forEach(sec => mount(sec.querySelector('.rv-stage') || sec, { trail: false, calm: true, open: 0.002 }));
 }
