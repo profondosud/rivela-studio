@@ -26,4 +26,4 @@ Con "riduci movimento" attivo nel sistema, il sito resta completo e senza animaz
 ## Pubblicazione
 
 Sito statico, nessuna compilazione. GitHub Pages: branch `main`, cartella `/ (root)`.
-Per un dominio personale: impostarlo in Settings → Pages e nel pannello DNS del dominio, poi aggiornare gli indirizzi in `sitemap.xml`, nei tag `canonical` e `og:url`.
+Il dominio rivelastudio.it è servito da Vercel, collegato a questo repository (branch `main`): ogni push su `main` pubblica il sito.

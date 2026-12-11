@@ -3,4 +3,4 @@ Allow: /
 Disallow: /demo/
 Disallow: /switchup-demo/
 
-Sitemap: https://profondosud.github.io/rivela-studio/sitemap.xml
+Sitemap: https://rivelastudio.it/sitemap.xml
