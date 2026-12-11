@@ -3,49 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172131">
+<meta name="theme-color" content="#3a1020">
 <meta name="description" content="Rivela crea siti web, presentazioni, dossier e video con IA per attività locali, professionisti e piccole imprese.">
 <title>Siti web e servizi digitali per aziende | Rivela</title>
+<link rel="canonical" href="https://profondosud.github.io/rivela-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rivela">
+<meta property="og:title" content="Rivela · Il tuo valore, finalmente visibile.">
+<meta property="og:description" content="Siti web, presentazioni, dossier e video con IA per attività locali, professionisti e piccole imprese.">
+<meta property="og:url" content="https://profondosud.github.io/rivela-studio/">
+<meta property="og:image" content="https://profondosud.github.io/rivela-studio/images/og-rivela.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="laip-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="laip.css">
-<link rel="stylesheet" href="rivela-surfaces.css">
-<link rel="stylesheet" href="rivela-calligraphy.css">
-<link rel="stylesheet" href="rivela-intro.css">
-<script src="rivela-intro.js" defer></script>
-<script src="laip.js" defer>
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600;650;700&amp;family=Pinyon+Script&amp;display=swap">
+<link rel="stylesheet" href="rivela.css?v=16">
+<script>document.documentElement.classList.add('rv-js');try{if(sessionStorage.getItem('rv-nav')){document.documentElement.classList.add('rv-arriving');document.documentElement.setAttribute('data-nav-label',sessionStorage.getItem('rv-nav-label')||'Rivela')}}catch(e){}setTimeout(function(){if(!document.documentElement.classList.contains('rv-ready'))document.documentElement.classList.remove('rv-js')},4000)</script>
+<script src="rivela-intro.js?v=13" defer></script>
+<script src="laip.js?v=15" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3/dist/lenis.min.js" defer></script>
+<script src="rivela-motion.js?v=13" defer></script>
+<script src="rivela-gsap.js?v=13" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="rivela-hero-gl.js?v=13"></script>
+<script type="module" src="rivela-monument.js?v=14"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="header">
 <nav class="nav wrap" aria-label="Navigazione principale">
 <a class="brand" href="index.html" aria-label="Rivela, homepage">Rivela</a>
 <button class="menu" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
-<div class="nav-links" id="navigation" hidden inert><div class="fullscreen-menu-inner"><p class="menu-overline">Esplora Rivela</p><div class="menu-pages"><a href="index.html" aria-current="page"><span class="menu-index" aria-hidden="true">01</span><span>Home</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="servizi.html"><span class="menu-index" aria-hidden="true">02</span><span>Servizi</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="come-funziona.html"><span class="menu-index" aria-hidden="true">03</span><span>Come funziona</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="vantaggi.html"><span class="menu-index" aria-hidden="true">04</span><span>Vantaggi</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="contatti.html"><span class="menu-index" aria-hidden="true">05</span><span>Contattaci</span><span class="menu-page-arrow" aria-hidden="true"></span></a></div><p class="menu-signature">Rivela. Il tuo valore, finalmente visibile.</p></div></div>
+<div class="nav-links" id="navigation" hidden inert><div class="fullscreen-menu-inner"><p class="menu-overline">Esplora Rivela</p><div class="menu-pages"><a href="index.html" aria-current="page"><span class="menu-index" aria-hidden="true">01</span><span>Home</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="servizi.html"><span class="menu-index" aria-hidden="true">02</span><span>Servizi</span><span class="menu-page-arrow" aria-hidden="true"></span></a><a href="contatti.html"><span class="menu-index" aria-hidden="true">03</span><span>Contattaci</span><span class="menu-page-arrow" aria-hidden="true"></span></a></div><p class="menu-signature">Rivela. Il tuo valore, finalmente visibile.</p></div></div>
 <div class="language-picker" role="group" aria-label="Seleziona la lingua"><button class="language-button" type="button" data-language="it" lang="it" aria-label="Italiano" aria-pressed="true">IT</button><button class="language-button" type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button class="language-button" type="button" data-language="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></nav>
 </header>
-<main id="main"><section class="hero concise-hero"><div class="wrap hero-grid"><div><div class="eyebrow">RIVELA · COMUNICAZIONE, DESIGN E IA</div><h1>Rivela il valore<br><em>della tua azienda.</em></h1><p class="lead">Che tu gestisca un ristorante, un negozio o una piccola impresa, ti aiutiamo a presentarti bene. Siti e contenuti chiari, a partire da ciò che ti serve.</p><div class="actions"><a class="btn" href="servizi.html">Scopri i servizi <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="contatti.html#progetto">Presentaci il tuo progetto</a></div></div><div class="hero-showcase" aria-label="Alcuni dei nostri progetti"><div class="showcase-caption"><span>IDENTITÀ DIVERSE. UN METODO COMUNE.</span><span>Alcuni dei nostri progetti</span></div><a class="showcase-screen screen-ayuniko" href="servizi.html#portfolio"><div class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i><span>es.ayuniko.shop</span></div><img src="images/portfolio/ayuniko.webp" alt="Ayuniko" width="1200" height="834"><span class="screen-name">Ayuniko<span>E-commerce</span></span></a><a class="showcase-screen screen-adattivia" href="servizi.html#portfolio"><div class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i><span>adattivia.it</span></div><img src="images/portfolio/adattivia.webp" alt="Adattivia" width="1200" height="675"><span class="screen-name">Adattivia<span>Sito aziendale</span></span></a><a class="showcase-screen screen-switchup" href="servizi.html#portfolio"><div class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i><span>switchup-agency.it</span></div><img src="images/portfolio/switchup.webp" alt="SWITCHUP" width="1200" height="675"><span class="screen-name">SWITCHUP<span>Comunicazione sportiva</span></span></a><a class="showcase-link" href="servizi.html#portfolio">Scopri alcuni dei nostri progetti</a></div></div></section><section class="compact-section about-studio" id="chi-siamo" aria-labelledby="about-studio-title">
+<main id="main">
+<section class="hero rv-hero rv-reveal rv-veil-hero" data-reveal-hero data-veil-hero>
+<div class="rv-stage" aria-hidden="true"><i class="rv-silk-fallback"></i><i class="rv-stage-shade"></i><i class="rv-grain"></i></div>
+<div class="wrap rv-hero-inner"><div class="rv-hero-copy">
+<div class="eyebrow rv-hero-item">RIVELA · COMUNICAZIONE, DESIGN E IA</div>
+<h1 aria-label="Rivela il valore della tua azienda."><span class="rv-line" aria-hidden="true"><span class="rv-line-in">Rivela il valore</span></span><span class="rv-line" aria-hidden="true"><em class="rv-line-in rv-rotator" data-rotator><span class="rv-rot is-active">della tua azienda.</span><span class="rv-rot">del tuo ristorante.</span><span class="rv-rot">del tuo negozio.</span><span class="rv-rot">del tuo talento.</span><span class="rv-rot">del tuo progetto.</span></em></span></h1>
+<p class="lead rv-hero-item">Che tu gestisca un ristorante, un negozio o una piccola impresa, ti aiutiamo a presentarti bene. Siti e contenuti chiari, a partire da ciò che ti serve.</p>
+<div class="actions rv-hero-item"><a class="btn" data-magnetic href="servizi.html">Scopri i servizi <span aria-hidden="true">→</span></a><a class="btn btn-outline" data-magnetic href="contatti.html#progetto">Presentaci il tuo progetto</a></div>
+</div></div>
+<div class="wrap rv-hero-foot rv-hero-item" aria-hidden="true"><span class="rv-hint"><i></i>Muovi il cursore per rivelare</span></div>
+</section>
+
+<div class="rv-marquee" aria-hidden="true"><div class="rv-marquee-track" data-marquee><span>Siti web</span><i class="rv-star" aria-hidden="true">✦</i><span>Restyling</span><i class="rv-star" aria-hidden="true">✦</i><span>Presentazioni</span><i class="rv-star" aria-hidden="true">✦</i><span>Dossier</span><i class="rv-star" aria-hidden="true">✦</i><span>Video con IA</span><i class="rv-star" aria-hidden="true">✦</i><span>Contenuti</span><i class="rv-star" aria-hidden="true">✦</i></div></div>
+
+<section class="rv-monument" id="metodo" aria-labelledby="rv-mon-title" data-monument>
+<div class="rv-mon-sticky">
+<div class="rv-mon-stage" aria-hidden="true"></div>
+<div class="wrap rv-mon-copy">
+<p class="rv-kicker">Benvenuti in Rivela</p>
+<h2 class="rv-title rv-mon-title" id="rv-mon-title"><span>Comunicazione,</span> <em>design e IA.</em></h2>
+<div class="rv-mon-big" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
+<div class="rv-mon-phases" aria-hidden="true"><span>Ascoltiamo</span><span>Diamo forma</span><span>Riveliamo</span></div>
+<ol class="rv-mon-steps">
+<li class="rv-mon-step"><span class="rv-mon-n">01</span><h3>Ascoltiamo.</h3><p>Prima di tutto capiamo chi sei: le persone, le competenze, ciò che ti rende diverso.</p></li>
+<li class="rv-mon-step"><span class="rv-mon-n">02</span><h3>Diamo forma.</h3><p>Togliamo il superfluo, un dettaglio alla volta: parole, immagini e design.</p></li>
+<li class="rv-mon-step"><span class="rv-mon-n">03</span><h3>Riveliamo.</h3><p>Il tuo valore, finalmente visibile: un sito e contenuti che ti somigliano.</p></li>
+</ol>
+</div>
+<div class="rv-mon-rail" aria-hidden="true"><p class="rv-mon-count"><b data-mon-num>01</b> / 03</p><div class="rv-mon-bar"><i></i></div><p class="rv-mon-scroll">Scorri</p></div>
+</div>
+</section>
+
+<section class="rv-section rv-explore" id="esplora" aria-labelledby="rv-explore-title">
+<div class="wrap">
+<div class="rv-head" data-reveal><p class="rv-kicker">Esplora Rivela</p><h2 class="rv-title" id="rv-explore-title"><span>Scegli</span> <em>da dove iniziare.</em></h2></div>
+<nav class="rv-explore-grid" aria-label="Pagine del sito" data-reveal-group>
+<a class="rv-door" href="servizi.html" data-spotlight><span class="rv-door-num">01</span><h3>Servizi</h3><p>Siti web, presentazioni, dossier e video con IA.</p><span class="rv-door-arrow" aria-hidden="true">→</span></a>
+<a class="rv-door" href="servizi.html#portfolio" data-spotlight><span class="rv-door-num">02</span><h3>Progetti</h3><p>Una selezione dei nostri progetti.</p><span class="rv-door-arrow" aria-hidden="true">→</span></a>
+<a class="rv-door" href="contatti.html" data-spotlight><span class="rv-door-num">03</span><h3>Contatti</h3><p>Raccontaci il tuo progetto: ti rispondiamo con una proposta chiara.</p><span class="rv-door-arrow" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+
+<section class="compact-section about-studio" id="chi-siamo" aria-labelledby="about-studio-title">
 <div class="wrap">
 <div class="about-studio-grid">
-<div class="about-studio-copy">
+<div class="about-studio-copy" data-reveal>
 <p class="eyebrow">LA NOSTRA ESPERIENZA</p>
 <h2 id="about-studio-title"><span>Prima di comunicare,</span><em>capiamo chi sei.</em></h2>
 <p class="about-studio-intro">Partiamo dalle persone, dalle competenze e da ciò che rende unica la tua attività. Lo trasformiamo in una presenza che ti rappresenta.</p>
 <div class="about-studio-method"><div><span>Ascolto e strategia</span><p>Mettiamo a fuoco ciò che conta.</p></div><div><span>Design e IA</span><p>Gli diamo una forma riconoscibile.</p></div></div>
 </div>
-<div class="about-studio-board" aria-hidden="true">
-<div class="studio-board-top"><span>RIVELA / STUDIO</span><span>IDENTITÀ · COMUNICAZIONE</span></div>
-<div class="studio-paper"><span class="studio-paper-label">IL PUNTO DI PARTENZA</span><p>La tua storia.</p><div class="studio-paper-lines"><i></i><i></i><i></i></div><span class="studio-paper-signature">Rivela</span></div>
-<div class="studio-swatch"><span>Il tuo valore,</span><strong>visibile.</strong><span class="studio-swatch-rule"></span><small>PAROLE · IMMAGINI · DESIGN</small></div>
-<div class="studio-board-bottom"><span>Ogni identità ha la sua forma.</span><span class="studio-color-dots"><i></i><i></i><i></i></span></div>
+<div class="rv-collage" aria-hidden="true" data-reveal><figure class="rv-collage-a rv-vis-frame" data-speed="-0.03"><div class="vis vis-slides"><div class="vs-main"><span class="vs-k"></span><b>Rivela</b><span class="vs-l"></span><span class="vs-l s"></span><i class="vs-n">01</i></div><div class="vs-thumbs"><i></i><i></i><i></i><i></i></div></div></figure><figure class="rv-collage-b rv-vis-frame" data-speed="0.04"><div class="vis vis-dossier"><div class="vd-page p3"></div><div class="vd-page p2"></div><div class="vd-page p1"><span class="vd-k"></span><b>Dossier</b><i class="vl"></i><i class="vl"></i><i class="vl"></i><i class="vl"></i><i class="vl"></i><span class="vd-chart"><i></i><i></i><i></i><i></i><i></i></span></div></div></figure><figure class="rv-collage-c rv-vis-frame" data-speed="0.06"><div class="vis vis-video"><div class="vv-frame"><span class="vv-play"></span><span class="vv-sub"></span></div><div class="vv-bar"><i></i></div><div class="vv-strip"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></figure><div class="rv-collage-card" data-speed="0.08"><span>Il tuo valore,</span><strong>visibile.</strong><small>PAROLE · IMMAGINI · DESIGN</small></div></div>
+</div>
+<div class="about-studio-credentials" data-reveal><p class="experience-note">Il nostro percorso cresce sotto la guida di Adattivia e comprende anche la gestione di SWITCHUP, agenzia di marketing sportivo.</p><div class="experience-references"><div><span>GUIDA E METODO</span><a class="experience-logo-link" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer"><img class="experience-logo adattivia-logo" src="images/adattivia.png" alt="Adattivia" width="288" height="64" loading="lazy"></a></div><div><span>ALTRI COLLEGAMENTI</span><a class="experience-logo-link" href="https://www.switchup-agency.it/" target="_blank" rel="noopener noreferrer"><img class="experience-logo" src="images/logo-switchup-full.png" alt="SWITCHUP" width="800" height="211" loading="lazy"></a></div></div></div>
+</div></section>
+
+<section class="rv-section rv-work rv-featured" id="progetti" aria-labelledby="rv-work-title">
+<div class="wrap">
+<div class="rv-head" data-reveal><p class="rv-kicker">Progetto in evidenza</p><h2 class="rv-title" id="rv-work-title"><span>Il valore prende forma.</span> <em>Una selezione dei nostri progetti.</em></h2><a class="rv-head-link" href="servizi.html#portfolio">Vedi alcuni dei nostri progetti<i aria-hidden="true">→</i></a></div>
+<div class="rv-work-grid" data-reveal-group>
+<article class="rv-case rv-case-feature"><a class="rv-case-media" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Visita il sito Adattivia"><div class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i><span>adattivia.it</span></div><img src="images/portfolio/adattivia.webp" alt="Anteprima del sito Adattivia" width="1200" height="675" loading="lazy" decoding="async"><span class="rv-case-badge">In evidenza</span></a><div class="rv-case-copy"><p class="rv-case-type">Sito aziendale</p><h3>Adattivia</h3><p>Identità, metodo e servizi di intelligenza artificiale per le imprese.</p><a class="text-link" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer">Visita il sito<span class="sr-only"> Adattivia</span></a></div></article>
 </div>
 </div>
-<div class="about-studio-credentials"><p class="experience-note">Il nostro percorso cresce sotto la guida di Adattivia e comprende anche la gestione di SWITCHUP, agenzia di marketing sportivo.</p><div class="experience-references"><div><span>GUIDA E METODO</span><a class="experience-logo-link" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer"><img class="experience-logo adattivia-logo" src="images/adattivia.png" alt="Adattivia" width="288" height="64"></a></div><div><span>ALTRI COLLEGAMENTI</span><a class="experience-logo-link" href="https://www.switchup-agency.it/" target="_blank" rel="noopener noreferrer"><img class="experience-logo" src="images/logo-switchup-full.png" alt="SWITCHUP" width="5012" height="1324"></a></div></div></div>
-</div></section></main><footer class="footer site-footer footer-slim"><div class="wrap">
+</section>
+
+<section class="rv-final rv-final-veil" aria-labelledby="rv-final-title" data-veil><div class="rv-stage" aria-hidden="true"><i class="rv-silk-fallback"></i><i class="rv-final-word">Rivela</i><i class="rv-grain"></i></div>
+<div class="wrap rv-final-inner" data-reveal>
+<p class="rv-kicker">IL PROSSIMO PASSO</p>
+<h2 class="rv-final-title" id="rv-final-title"><span>C’è valore nella tua azienda.</span> <em>Facciamolo emergere.</em></h2>
+<p>Partiamo da un sito da migliorare, un’idea da presentare o una storia da raccontare.</p>
+<div class="rv-final-actions"><a class="btn rv-btn-big" data-magnetic href="contatti.html#progetto">Presentaci il tuo progetto</a><a class="rv-wa-link" href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp<i aria-hidden="true">→</i></a></div>
+</div>
+</section>
+
+</main><footer class="footer site-footer footer-slim"><div class="wrap">
 <div class="footer-slim-main"><div class="footer-slim-brand"><a class="brand" href="index.html" aria-label="Rivela, homepage">Rivela</a><p class="footer-slogan">Il tuo valore, finalmente visibile.</p></div></div>
-<div class="footer-slim-base"><a class="footer-partner footer-partner-adattivia" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito Adattivia"><img src="images/adattivia.png" alt="Adattivia" width="288" height="64" loading="lazy"></a><div class="footer-social-icons" role="group" aria-label="Social Rivela"><a href="https://www.instagram.com/rivelaastudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595717500609" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.4c-.3-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9v2.4H7V13h3.2v9z"/></svg></a></div><a class="footer-partner footer-partner-switchup" href="https://www.switchup-agency.it/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito SWITCHUP"><img src="images/logo-switchup-full.png" alt="SWITCHUP" width="5012" height="1324" loading="lazy"></a></div>
+<div class="footer-slim-base"><a class="footer-partner footer-partner-adattivia" href="https://www.adattivia.it/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito Adattivia"><img src="images/adattivia.png" alt="Adattivia" width="288" height="64" loading="lazy"></a><div class="footer-social-icons" role="group" aria-label="Social Rivela"><a href="https://www.instagram.com/rivelaastudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595717500609" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.4c-.3-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9v2.4H7V13h3.2v9z"/></svg></a></div><a class="footer-partner footer-partner-switchup" href="https://www.switchup-agency.it/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito SWITCHUP"><img src="images/logo-switchup-full.png" alt="SWITCHUP" width="800" height="211" loading="lazy"></a></div>
 <a class="footer-slim-email" href="mailto:rivelaastudio@gmail.com">rivelaastudio@gmail.com</a>
-</div></footer><dialog class="example-dialog" aria-labelledby="example-title"><div class="dialog-top"><span>CONCEPT RIVELA</span><button type="button" class="dialog-close" aria-label="Chiudi esempio">Chiudi <span aria-hidden="true">×</span></button></div><div class="dialog-layout"><div class="dialog-art"></div><div class="dialog-copy"><p class="eyebrow" id="example-tag"></p><h2 id="example-title"></h2><p id="example-intro"></p><h3>Come può essere strutturato</h3><ul id="example-items"></ul><p id="example-use"></p><a class="btn" id="example-contact" href="contatti.html">Parliamo del tuo progetto </a><small>Concept dimostrativo Rivela, non un progetto cliente. Contenuti e perimetro del lavoro vengono concordati insieme.</small></div></div></dialog><a class="whatsapp-float" href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +39 380 219 2386" title="WhatsApp · +39 380 219 2386"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3A12.5 12.5 0 0 0 5.2 21.8l-1.7 6.7 7-1.7A12.5 12.5 0 1 0 16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9c-.8-.2-2 1.4-2 2.8 0 3.2 5.3 8.8 8.8 9.1 1.4.1 3.1-1.3 3.1-2 0-.4-3.1-2-3.5-2s-1.2 1.5-1.5 1.6c-.4.1-2-.6-3.1-1.8-1.2-1.2-1.6-2.6-1.5-2.9.1-.3 1.3-1 1.3-1.4 0-.5-1.2-3.3-1.6-3.4Z"/></svg></a>
+</div></footer><a class="whatsapp-float" href="https://wa.me/393802192386" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +39 380 219 2386" title="WhatsApp · +39 380 219 2386"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3A12.5 12.5 0 0 0 5.2 21.8l-1.7 6.7 7-1.7A12.5 12.5 0 1 0 16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9c-.8-.2-2 1.4-2 2.8 0 3.2 5.3 8.8 8.8 9.1 1.4.1 3.1-1.3 3.1-2 0-.4-3.1-2-3.5-2s-1.2 1.5-1.5 1.6c-.4.1-2-.6-3.1-1.8-1.2-1.2-1.6-2.6-1.5-2.9.1-.3 1.3-1 1.3-1.4 0-.5-1.2-3.3-1.6-3.4Z"/></svg></a>
 </body></html>

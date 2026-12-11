@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /demo/
+Disallow: /switchup-demo/
+
+Sitemap: https://profondosud.github.io/rivela-studio/sitemap.xml

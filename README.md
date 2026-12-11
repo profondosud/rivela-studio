@@ -2,26 +2,28 @@
 
 Il sito di Rivela: siti web, presentazioni, dossier e video con IA per aziende e attività locali.
 
-Questa è la versione aggiornata del 29 ottobre 2026, dedicata soltanto a Rivela.
+Versione dell'11 dicembre 2026.
 
-## Contenuti
+## Pagine
 
-- Home, Servizi e selezione di alcuni progetti, Come funziona e prezzi, Vantaggi, Contatti.
+- **Home**: hero con il "velo" animato (WebGL), il monumento 3D che racconta il metodo (Ascoltiamo, Diamo forma, Riveliamo), accesso alle sezioni, progetto in evidenza.
+- **Servizi**: i quattro servizi con prezzi, raccontati da un secondo monumento 3D; progetti; domande frequenti.
+- **Contatti**: modulo con invio a rivelaastudio@gmail.com tramite Web3Forms.
+- `come-funziona.html` e `vantaggi.html` rimandano a Servizi e alla Home (i vecchi link continuano a funzionare).
 - Italiano, inglese e spagnolo.
-- Stile bordeaux e avorio, menu a tutto schermo e impaginazione responsive.
-- Pulsante WhatsApp sul numero +39 380 219 2386.
-- Modulo con invio diretto a rivelaastudio@gmail.com tramite Web3Forms.
 
-Il modulo è stato verificato con una richiesta reale ricevuta in Gmail. Il piano Web3Forms attivo è gratuito e include 250 invii mensili. La chiave nel modulo è una chiave pubblica per gli invii, come previsto dal servizio; non è una password né una chiave di lettura della casella email.
+## File
+
+- `rivela.css`: tutto lo stile in un unico file.
+- `laip.js`: traduzioni, menu, modulo.
+- `rivela-motion.js`, `rivela-gsap.js`: animazioni (GSAP, ScrollTrigger, Lenis da CDN).
+- `rivela-hero-gl.js`, `rivela-monument.js`, `rivela-services-3d.js`: effetti WebGL (Three.js da CDN).
+- `rivela-intro.js`: intro, una volta per sessione.
+- `demo/`: copia di lavoro per provare le modifiche prima di pubblicarle (non indicizzata).
+
+Con "riduci movimento" attivo nel sistema, il sito resta completo e senza animazioni.
 
 ## Pubblicazione
 
-Sito statico HTML, CSS e JavaScript: non serve compilare il progetto.
-
-- **GitHub Pages:** branch `main`, cartella `/ (root)`.
-- **Altri hosting statici:** cartella del sito alla radice del repository, nessun comando di build.
-- **Dominio personale:** configurarlo nelle impostazioni dell'hosting scelto e poi nel pannello DNS del dominio. Nessun dominio è stato inserito in questo repository.
-
-Gli asset sono in `images/`. I nomi `laip.css` e `laip.js` sono mantenuti come nomi interni dei file condivisi.
-
-Il repository non comprende altre bozze, progetti sportivi, dati di accesso o file temporanei di lavoro.
+Sito statico, nessuna compilazione. GitHub Pages: branch `main`, cartella `/ (root)`.
+Per un dominio personale: impostarlo in Settings → Pages e nel pannello DNS del dominio, poi aggiornare gli indirizzi in `sitemap.xml`, nei tag `canonical` e `og:url`.
